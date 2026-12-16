@@ -854,6 +854,34 @@ function startSync(){
   on("ativ",l=>{AT=l.map(a=>({...a,mo:[...(a.mo||[])],sup:[...(a.sup||[])],dias:[...(a.dias||[])]}))});
   subs.push(db.doc("config/geral").onSnapshot(s=>{if(s.exists){const c=s.data();CFG={horas:+c.horas||8,feriados:[...(c.feriados||[])],base4x2:c.base4x2||"2026-12-07",fds6x1:[...(c.fds6x1||[])],folga6x1:[...(c.folga6x1||[])],ponte5x2:[...(c.ponte5x2||[])],pontes:[...(c.pontes||[])]};render()}},()=>{}));
 }
+/* Atalho para o Claude (ou o PCM, pelo console) ler e alterar registros sem preencher formulários.
+   Usa as mesmas funções de gravação do quadro, então respeita as regras do Firestore (precisa estar logado e liberado).
+   Ex.: planboard.listar("ativ",{sap:"159622"}) · planboard.atualizar("ativ","a019",{ordem:"3210...",status:"Programada"})
+        planboard.criar("ativ",{linha:"G010",sap:"159622",desc:"...",dias:["2027-01-04"],mo:["TEC-004Z"]}) · planboard.apagar("ativ","a019") */
+window.planboard=(()=>{
+  const COL={ativ:{get:()=>AT,set:v=>AT=v,put:x=>putAt(x),del:id=>delAt(id),pre:"a"},mo:{get:()=>MO,set:v=>MO=v,put:x=>putMo(x),del:null,pre:"MO-"},
+    aus:{get:()=>AUS,set:v=>AUS=v,put:x=>putAus(x),del:id=>delAus(id),pre:"u"},backlog:{get:()=>BL,set:v=>BL=v,put:x=>putBl(x),del:id=>delBl(id),pre:"b"}};
+  const C=c=>{if(!db)throw new Error("Não está logado no PlanBoard.");const k=COL[c];if(!k)throw new Error("Coleção inválida: "+c+" (use ativ, mo, aus ou backlog)");return k};
+  const cp=x=>JSON.parse(JSON.stringify(x));
+  const DEF={ativ:{linha:"",sap:"",equip:"",bu:"",desc:"",tipo:"Preventiva",ordem:"",mo:[],sup:[],ext:"",dias:[],horas:CFG.horas,status:"Programada",obs:""},
+    aus:{mo:"",tipo:"Outro",dias:[],obs:""},backlog:{data:today,linha:"",sap:"",equip:"",bu:"",desc:"",acao:"",urg:"Próxima parada",tipo:"Mecânico",mat:"",compra:false,rc:"",origem:"",ident:"",nota:"",status:"Aberto",horas:null,ativ:"",obs:""}};
+  function completar(c,x){if(c==="ativ"||c==="backlog"){if(x.sap&&!x.equip){const e=EQ.find(q=>q[0]===x.sap);if(e){x.equip=e[2];if(!x.linha)x.linha=e[1];if(!x.bu)x.bu=e[3]}}if(x.linha)x.linha=String(x.linha).toUpperCase()}
+    if(x.dias)x.dias=[...new Set(x.dias)].sort();return x}
+  const ok=(c,x)=>{fillSelects();render();return cp(x)};
+  return{
+    pronto:()=>!!db&&live,
+    usuario:()=>document.getElementById("sair").hidden?null:document.getElementById("sair").textContent.replace(/^Sair \(|\)$/g,""),
+    listar(c,f){const l=C(c).get();return cp(f?l.filter(x=>Object.entries(f).every(([k,v])=>Array.isArray(x[k])?x[k].includes(v):String(x[k]??"")===String(v))):l)},
+    ler(c,id){const x=C(c).get().find(x=>x.id===id);return x?cp(x):null},
+    atualizar(c,id,campos){const k=C(c),l=k.get(),i=l.findIndex(x=>x.id===id);if(i<0)throw new Error(c+"/"+id+" não existe");
+      const x=completar(c,{...cp(l[i]),...cp(campos),id});l[i]=x;k.put(x);return ok(c,x)},
+    criar(c,obj){const k=C(c);if(c==="mo"&&!obj.id)throw new Error("Técnico novo precisa de id (centro de trabalho, ex.: TEC-027Z)");
+      const id=obj.id||(k.pre+Date.now().toString(36)+Math.random().toString(36).slice(2,6));if(k.get().some(x=>x.id===id))throw new Error(c+"/"+id+" já existe");
+      const x=completar(c,{...cp(DEF[c]||{}),...cp(obj),id});k.get().push(x);k.put(x);return ok(c,x)},
+    apagar(c,id){const k=C(c);if(!k.del)throw new Error("Técnicos não são apagados: use atualizar(\"mo\",id,{ativo:false})");
+      if(!k.get().some(x=>x.id===id))throw new Error(c+"/"+id+" não existe");k.set(k.get().filter(x=>x.id!==id));k.del(id);fillSelects();render();return true},
+    equipamento:sap=>EQ.filter(e=>e[0]===String(sap)).map(e=>({sap:e[0],linha:e[1],equip:e[2],bu:e[3]}))
+  }})();
 /* Importação única dos dados que estavam no artefato do Claude: no console, planboardImportar(objetoDoJSON) */
 window.planboardImportar=async d=>{const F=await FB;if(!F.auth.currentUser)throw new Error("Entre primeiro.");
   const ops=[];for(const col of ["mo","ativ","aus","backlog"])for(const x of d[col]||[])ops.push([col+"/"+x.id,x]);if(d.config)ops.push(["config/geral",d.config]);
