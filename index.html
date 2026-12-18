@@ -299,8 +299,8 @@ dialog{border-radius:18px!important}
 <div id="login">
   <form id="fmLogin" autocomplete="on">
     <h2>PlanBoard SRC2</h2>
-    <p id="lgTxt">Programação da manutenção. Entre com seu usuário e senha.</p>
-    <label>Usuário<input id="lgUser" name="username" autocomplete="username" required autocapitalize="none" spellcheck="false" placeholder="nome.sobrenome"></label>
+    <p id="lgTxt">Programação da manutenção. Entre com seu código Z e senha.</p>
+    <label>Código Z<input id="lgUser" name="username" autocomplete="username" required autocapitalize="none" spellcheck="false" placeholder="Z0000000"></label>
     <label>Senha<input id="lgPass" name="password" type="password" autocomplete="current-password" required minlength="6"></label>
     <label id="lgPass2W" hidden>Repita a senha<input id="lgPass2" type="password" autocomplete="new-password" minlength="6"></label>
     <button type="submit" id="lgBtn">Entrar</button>
@@ -817,32 +817,34 @@ function fbAdapter(F){const docs=s=>({docs:s.docs.map(d=>({data:()=>d.data()}))}
     doc:p=>{const r=F.doc(F.fdb,...p.split("/"));return{set:d=>F.setDoc(r,JSON.parse(JSON.stringify(d))),delete:()=>F.deleteDoc(r),onSnapshot:(ok,er)=>F.onSnapshot(r,s=>ok({exists:s.exists(),data:()=>s.data()}),er)}}}}
 const userEmail=u=>u.trim().toLowerCase()+DOM;
 let tmo=null,subs=[];
-/* Usuários liberados (nome.sobrenome), guardados só como hash para não expor nomes no site público.
+/* Usuários liberados (código Z), guardados só como hash para não deixar a lista aberta no site público.
    A liberação de verdade está nas regras do Firestore; esta lista só evita criar conta com usuário errado. */
-const LIB=new Set(["671b8ea647b586e45c35","c4d5642f98f805cfc005","0cd995af9cb2093713d0","f249aacc815fda7e9926","b9b3c0a0f9511a9045ab","dde64f208d1fe38d1dcd","fef71d9794546200df8a","a3e36e0868bba288d564","7aac1334fe22961b4640","28c128096c6db8124684","c0af7a7e6a17f17648d6","c4f7dbc8b6dda5a0d3fe","c009128e8005d726224c","d378e311f58d3de9a367","ad579badb7cdda59072b","04eaaa2fad721350af8b","57548d3e4e4ba6efb2b7","84398c503dd101337c4c","5b1f90f287d559a01973","700999b5c275096da847","bc3285adca1462c5ac5c","3a0dd7be626b6e3919e8","7aeb1f8d0636cee1917b","2ab099c2b34d544326a5","6867a4a25fc9cb2cecd7","9ad895374a9139daeec9","6ac9ea8794678403cf52","865fb95273199862bb22","6e05fce8b560a793bfdc","1567cdee5846da3f2901","44e5a8c2828dda88a622","0d5f05385927849d91a0","d4277c0141093e1891bc"]);
+const LIB=new Set(["de727cc2ca9fed53221d","d57d5fa41a3288590a7b","b67430f265abdc8738a8","a13195bff70d3e00425d","cbd52ff3f1a505564daa","fcdc285808fb98643b10","bc36d20b72cacf3b3830","d78a21a63e1295dc1bf3","ff4564784a7493faa87f","33634275cacdb80f9ee2","4e1bc511e0bd8ee33839","2a519cfbf93cad0946eb","aa05209f6e29c53910ae","46287834d8db2dd9a65e","44d5a59a9fb92717e154","5de76249b667a64bd832","cb976a9d54c1e6555760","585753cdb2abbac9feef","23675730502404f3aefc","521a0e6516ede0414832","1917df7c3d97e38ae06b","cacdc3f2fcc821481cb4","bf7d6587935b9a6a1218","af2d80ed2b26a35a97ff","32112e56b8f20679a940","592dadd58ee4e06e0152","bf7ad7d3727d8db967b8","0d86c92977f28821b23b","49207daac387b18a4490","70a25d5270d37f10cecd","3f834fbaeee21785b695"]);
 const normU=u=>u.normalize("NFD").replace(/[̀-ͯ]/g,"").trim().toLowerCase();
 async function liberadoU(u){const b=await crypto.subtle.digest("SHA-256",new TextEncoder().encode("planboard-src2:"+u));return LIB.has([...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,"0")).join("").slice(0,20))}
 let CRIAR=false;
 $("lgMode").onclick=e=>{e.preventDefault();CRIAR=!CRIAR;$("lgPass2W").hidden=!CRIAR;$("lgPass2").required=CRIAR;$("lgErr").textContent="";
   $("lgBtn").textContent=CRIAR?"Criar conta e entrar":"Entrar";$("lgMode").textContent=CRIAR?"Já tenho senha: entrar":"Primeiro acesso? Crie sua senha";
   $("lgPass").autocomplete=CRIAR?"new-password":"current-password";
-  $("lgTxt").textContent=CRIAR?"Primeiro acesso: use seu usuário no formato nome.sobrenome (ex.: samuel.miranda) e escolha uma senha de pelo menos 6 caracteres.":"Programação da manutenção. Entre com seu usuário e senha."};
+  $("lgTxt").textContent=CRIAR?"Primeiro acesso: digite seu código Z (ex.: Z0000000) e escolha uma senha de pelo menos 6 caracteres.":"Programação da manutenção. Entre com seu código Z e senha."};
 $("fmLogin").addEventListener("submit",async e=>{e.preventDefault();$("lgErr").textContent="";$("lgBtn").disabled=true;
   const u=normU($("lgUser").value),p=$("lgPass").value;
   try{const F=await FB;
     if(CRIAR){
-      if(!/^[a-z]+\.[a-z]+$/.test(u)){$("lgErr").textContent="Use o formato nome.sobrenome, sem espaços (ex.: samuel.miranda).";return}
-      if(!await liberadoU(u)){$("lgErr").textContent="Esse usuário não está liberado. Fale com o PCM.";return}
+      if(!/^z\d+$/.test(u)){$("lgErr").textContent="Digite seu código Z: a letra Z e os números, sem espaços (ex.: Z0000000).";return}
+      if(!await liberadoU(u)){$("lgErr").textContent="Esse código Z não está liberado. Fale com o PCM.";return}
       if(p!==$("lgPass2").value){$("lgErr").textContent="As senhas não são iguais.";return}
       await F.createUserWithEmailAndPassword(F.auth,u+DOM,p)}
     else await F.signInWithEmailAndPassword(F.auth,userEmail(u),p)}
-  catch(err){const c=err&&err.code||"";$("lgErr").textContent=/email-already-in-use/.test(c)?"Esse usuário já tem senha. Use “Já tenho senha: entrar”. Se esqueceu a senha, fale com o PCM.":/weak-password/.test(c)?"Senha fraca: use pelo menos 6 caracteres.":/invalid-credential|wrong-password|user-not-found|invalid-email/.test(c)?"Usuário ou senha incorretos.":/too-many-requests/.test(c)?"Muitas tentativas. Espere alguns minutos.":/operation-not-allowed|admin-restricted/.test(c)?"O cadastro está desativado no Firebase. Fale com o PCM.":"Não foi possível entrar: "+(err.message||err)}
+  catch(err){const c=err&&err.code||"";$("lgErr").textContent=/email-already-in-use/.test(c)?"Esse código Z já tem senha. Use “Já tenho senha: entrar”. Se esqueceu a senha, fale com o PCM.":/weak-password/.test(c)?"Senha fraca: use pelo menos 6 caracteres.":/invalid-credential|wrong-password|user-not-found|invalid-email/.test(c)?"Código Z ou senha incorretos.":/too-many-requests/.test(c)?"Muitas tentativas. Espere alguns minutos.":/operation-not-allowed|admin-restricted/.test(c)?"O cadastro está desativado no Firebase. Fale com o PCM.":"Não foi possível entrar: "+(err.message||err)}
   finally{$("lgBtn").disabled=false}});
 $("sair").onclick=async()=>{const F=await FB;await F.signOut(F.auth)};
 FB.then(F=>F.onAuthStateChanged(F.auth,u=>{
+  /* contas antigas (nome.sobrenome) não valem mais: sai e pede o código Z */
+  if(u&&!/^z\d+@/.test(u.email||"")){F.signOut(F.auth);$("lgErr").textContent="O acesso agora é pelo código Z. Use “Primeiro acesso” para criar sua senha.";return}
   subs.forEach(f=>{try{f()}catch(e){}});subs=[];
   if(!u){db=null;live=false;MO=[];AT=[];AUS=[];BL=[];$("login").hidden=false;$("sair").hidden=true;$("lgPass").value="";render();return}
-  $("login").hidden=true;$("sair").hidden=false;$("sair").textContent="Sair ("+u.email.split("@")[0]+")";
+  $("login").hidden=true;$("sair").hidden=false;$("sair").textContent="Sair ("+u.email.split("@")[0].toUpperCase()+")";
   db=fbAdapter(F);startSync();
 })).catch(err=>{$("lgErr").textContent="Não foi possível carregar o Firebase: "+(err.message||err)});
 function startSync(){
