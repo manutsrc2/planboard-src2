@@ -100,6 +100,7 @@ button.kpi{border:0;text-align:left}
   <button role="tab" data-v="pr">Dados de produção</button>
   <button role="tab" data-v="pe">Carga por pessoa</button>
   <button role="tab" data-v="tu">Balanceamento por turno</button>
+  <button role="tab" data-v="an">Anotações<span class="n" id="anN" style="background:#3b6fb6" hidden></span></button>
   <button role="tab" data-v="cf">Conflitos<span class="n" id="tabN" hidden></span></button>
   <button role="tab" data-v="op">Oportunidades<span class="n" id="opN" style="background:var(--ok)" hidden></span></button>
   <button role="tab" data-v="bl">Backlog<span class="n" id="blN" style="background:#c46a10" hidden></span></button>
@@ -134,7 +135,7 @@ button.kpi{border:0;text-align:left}
 .t-Preventiva{background:#2b62c4}.t-Corretiva{background:#c0392b}.t-Backlog{background:#c46a10}.t-Melhoria{background:#1f8a5c}.t-Inspeção{background:#5b6fa8}.t-Serviço{background:#6b7a90}
 .chip.sp{background:transparent;color:light-dark(#3b4a63,#c4d0e3);border:1px dashed currentColor}
 .chip.cx{background:light-dark(#fff,#1a1f2a);color:var(--bad);border:1px solid var(--bad);text-decoration:line-through}
-.cxd{border:1px solid var(--ln);border-radius:8px;max-height:250px;overflow:auto;padding:4px 8px}.cxs{display:flex;flex-wrap:wrap;align-items:center;gap:6px;padding:0 0 6px 88px;font-size:12px;color:var(--mut);border-bottom:1px solid var(--ln)}.fm .cxs select{min-height:28px;font-size:12px;padding:2px 6px;width:auto;max-width:190px}.cxs button{border:1px dashed var(--mut);background:transparent;color:var(--ink);border-radius:6px;font-size:12px;min-height:26px;padding:0 7px;cursor:pointer}@media(max-width:600px){.cxr{flex-wrap:wrap}.cxr input[type=text]{flex-basis:100%}.cxs{padding-left:0}}.cxr{display:flex;align-items:center;gap:10px;padding:3px 0}.cxr b{min-width:78px;font-size:13px;font-weight:600}.fm .cxr label{display:flex;flex-direction:row;align-items:center;gap:5px;font-size:13px;color:var(--mut);cursor:pointer;white-space:nowrap}.cxr input[type=checkbox]{width:16px;height:16px;min-height:0}.cxr input[type=text]{flex:1;min-width:0;min-height:34px;font-size:14px}.cxr.on b{color:var(--bad);text-decoration:line-through}.fm .cxr.on label{color:var(--bad);font-weight:600}.cmt{display:block;width:100%;max-width:110px;border:0;background:transparent;text-align:left;padding:0 3px;font-size:10.5px;line-height:1.25;color:light-dark(#3b4a63,#c4d0e3);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.cxd{border:1px solid var(--ln);border-radius:8px;max-height:250px;overflow:auto;padding:4px 8px}.cxs{display:flex;flex-wrap:wrap;align-items:center;gap:6px;padding:0 0 6px 88px;font-size:12px;color:var(--mut);border-bottom:1px solid var(--ln)}.fm .cxs select{min-height:28px;font-size:12px;padding:2px 6px;width:auto;max-width:190px}.cxs button{border:1px dashed var(--mut);background:transparent;color:var(--ink);border-radius:6px;font-size:12px;min-height:26px;padding:0 7px;cursor:pointer}@media(max-width:600px){.cxr{flex-wrap:wrap}.cxr input[type=text]{flex-basis:100%}.cxs{padding-left:0}}.cxr{display:flex;align-items:center;gap:10px;padding:3px 0}.cxr b{min-width:78px;font-size:13px;font-weight:600}.fm .cxr label{display:flex;flex-direction:row;align-items:center;gap:5px;font-size:13px;color:var(--mut);cursor:pointer;white-space:nowrap}.cxr input[type=checkbox]{width:16px;height:16px;min-height:0}.cxr input[type=text]{flex:1;min-width:0;min-height:34px;font-size:14px}.cxr.on b{color:var(--bad);text-decoration:line-through}.fm .cxr.on label{color:var(--bad);font-weight:600}.atb{display:block;width:100%;max-width:110px;padding:0 3px;font-size:10.5px;font-weight:700;line-height:1.25;color:light-dark(#b35c00,#ffb15c);white-space:nowrap}.chip.at{box-shadow:inset 0 0 0 2px light-dark(#e07b00,#ff9a2e)}.cxr.lt b{color:light-dark(#b35c00,#ffb15c)}.fm .cxr label.lt{color:light-dark(#b35c00,#ffb15c)}.an td,.an th{padding:7px 8px;border-bottom:1px solid var(--ln);text-align:left;vertical-align:top}.an .tx{white-space:pre-wrap;min-width:240px}.cmt{display:block;width:100%;max-width:110px;border:0;background:transparent;text-align:left;padding:0 3px;font-size:10.5px;line-height:1.25;color:light-dark(#3b4a63,#c4d0e3);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .chip.cf{outline:2px solid var(--bad);outline-offset:-1px;box-shadow:0 0 0 1px #fff inset}
 .ld{min-width:86px;padding:6px;font-weight:600;text-align:right}
 .ld small{display:block;font-weight:400;color:var(--mut)}
@@ -185,7 +186,7 @@ dialog::backdrop{background:#0b111bb3}
       <label>Horas por dia<input id="aHrs" type="number" min="0.5" max="24" step="0.5" value="8"></label>
       <label>Status<select id="aSt"><option>Programada</option><option>Em execução</option><option>Concluída</option><option>Cancelada</option></select></label>
       <div class="s4 chk"><label class="chk"><input type="checkbox" id="aSab"> incluir sábados</label><label class="chk"><input type="checkbox" id="aDom"> incluir domingos, feriados e pontes</label><span class="dias" id="aDias"></span></div>
-      <div class="s4"><div style="font-size:12px;color:var(--mut);margin-bottom:3px">Dias da atividade · comentário, cancelamento (fica riscado e não conta na carga) e suporte de cada dia (se não escolher, vale o suporte marcado na lista abaixo)</div><div class="cxd" id="aCx"></div></div>
+      <div class="s4"><div style="font-size:12px;color:var(--mut);margin-bottom:3px">Dias da atividade · anotação do dia, atrasado, cancelamento (fica riscado e não conta na carga) e suporte de cada dia (se não escolher, vale o suporte marcado na lista abaixo)</div><div class="cxd" id="aCx"></div></div>
       <div class="s4"><div style="font-size:12px;color:var(--mut);margin-bottom:3px;display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap"><span>Mão de obra ZF (disponibilidade nos dias da atividade) · marque “suporte” para quem só acompanha o terceiro</span><b id="aExe" style="color:var(--zf)"></b></div><div class="mol" id="aMo"></div></div>
       <label class="s2">Serviço externo (empresa)<input id="aExt" placeholder="Ex.: KUKA, GH, Asman"></label>
       <label class="s2">Observação<input id="aObs"></label>
@@ -377,8 +378,9 @@ let ALOC={},CF=[],SUP={},CXM={};
 /* a.dias = dias que valem; a.canc = dias cancelados ("C" do cronograma). Status "Cancelada" cancela todos. */
 const atDias=a=>a.status==="Cancelada"?[]:(a.dias||[]);
 const cxDias=a=>a.status==="Cancelada"?[...new Set([...(a.dias||[]),...(a.canc||[])])]:(a.canc||[]).filter(d=>!(a.dias||[]).includes(d));
-/* a.com = {"2026-12-17":"texto"}: comentário do dia naquela atividade */
-const cmt=(a,d)=>{const s=a.com&&a.com[d];return s?`<button type="button" class="cmt" data-ed="${esc(a.id)}" title="${esc(a.linha+" · "+a.sap+" · "+br(d)+": "+s)}">💬 ${esc(s)}</button>`:""};
+/* a.com = {"2026-12-17":"texto"}: anotação do dia naquela atividade. a.atr = dias atrasados ("AT" do cronograma), continuam valendo e contando na carga */
+const isAtr=(a,d)=>(a.atr||[]).includes(d)&&(a.dias||[]).includes(d)&&a.status!=="Cancelada";
+const cmt=(a,d)=>{const s=a.com&&a.com[d];return (isAtr(a,d)?`<span class="atb" title="${esc(a.linha+" · "+a.sap+" · "+br(d)+": atrasado")}">⏱ atrasado</span>`:"")+(s?`<button type="button" class="cmt" data-ed="${esc(a.id)}" title="${esc(a.linha+" · "+a.sap+" · "+br(d)+": "+s)}">💬 ${esc(s)}</button>`:"")};
 /* a.supd = {"2026-12-21":["TEC-008Z"]}: suporte só daquele dia, no lugar do suporte geral (lista vazia = sem suporte no dia) */
 const supOn=(a,d)=>(a.supd&&a.supd[d])||a.sup||[];
 const supAll=a=>[...new Set((a.sup||[]).concat(...Object.values(a.supd||{})))];
@@ -446,11 +448,12 @@ function render(){
   $("kCf").textContent=cfP.length;$("kCfBtn").classList.toggle("al",cfP.length>0);
   $("tabN").hidden=!cfP.length;$("tabN").textContent=cfP.length;
   {const no=S.f.ori==="Terceiro"?0:opData(ds,mv).filter(o=>o.full).length;$("opN").hidden=!no;$("opN").textContent=no;}
+  {const na=anData(ds,av).length;$("anN").hidden=!na;$("anN").textContent=na;}
   {const nb=BL.filter(b=>blOpen(b)&&blMatch(b)).length;$("blN").hidden=!nb;$("blN").textContent=nb;}
   document.querySelectorAll(".tabs button").forEach(b=>b.setAttribute("aria-selected",b.dataset.v===S.view));
   const v=$("view");
   if(!live&&!MO.length){v.innerHTML=`<div class="empty">${db?"Carregando programação…":"Sem conexão com o banco compartilhado."}</div>`;return}
-  v.innerHTML=({mo:vMo,eq:vEq,pe:vPe,tu:vTu,cf:vCf,op:vOp,bl:vBl,au:vAu,ca:vCal,eqp:vEqp,pr:vPr})[S.view](ds,mv,av,cfP);
+  v.innerHTML=({an:vAn,mo:vMo,eq:vEq,pe:vPe,tu:vTu,cf:vCf,op:vOp,bl:vBl,au:vAu,ca:vCal,eqp:vEqp,pr:vPr})[S.view](ds,mv,av,cfP);
 }
 const ATm=()=>Object.fromEntries(AT.map(a=>[a.id,a]));
 function terRows(av){const r={};for(const a of AT){if(!av.has(a.id)||!a.ext)continue;for(const n of a.ext.split(/\s*,\s*/)){if(n)(r[n]=r[n]||[]).push(a)}}return r}
@@ -462,7 +465,7 @@ function vTer(ds,av){const A=ATm(),R=terRows(av),inP=new Set(ds),moN=Object.from
   for(const k of ks){const[n,emp]=terLab(k);let nd=0;
     h+=`<tr><th class="who"><b>${esc(n)}</b><span class="sub"><span class="esp e-x">${esc(emp==="Empresa"?"Empresa":emp)}</span>${emp==="Empresa"?"serviço externo":"técnico terceiro"}</span></th>`;
     for(const d of ds){const w=pd(d).getDay();const on=R[k].filter(a=>atDias(a).includes(d)),cx=R[k].filter(a=>cxDias(a).includes(d));if(on.length)nd++;
-      h+=`<td><div class="c ${w===0||isHol(d)?"off":""}" data-neweq="${esc(on[0]?on[0].linha:"")}|${esc(on[0]?on[0].sap:"")}|${d}">${on.map(a=>`<button type="button" class="chip ${tipoCls(a.tipo)} ${cfIds.has(a.id+"|"+d)?"cf":""}" data-ed="${esc(a.id)}" title="${esc(a.linha+" · "+a.sap+" "+a.equip+" — "+a.desc+((a.mo||[]).length?" · ZF: "+a.mo.map(i=>moN[i]||i).join(", "):"")+(supOn(a,d).length?" · suporte ZF: "+supOn(a,d).map(i=>moN[i]||i).join(", "):""))}">${esc(chipTxt(a))}</button>`+cmt(a,d)).join("")}${cx.map(a=>cxChip(a,chipTxt(a),d)).join("")}</div></td>`}
+      h+=`<td><div class="c ${w===0||isHol(d)?"off":""}" data-neweq="${esc(on[0]?on[0].linha:"")}|${esc(on[0]?on[0].sap:"")}|${d}">${on.map(a=>`<button type="button" class="chip ${tipoCls(a.tipo)} ${cfIds.has(a.id+"|"+d)?"cf":""}${isAtr(a,d)?" at":""}" data-ed="${esc(a.id)}" title="${esc(a.linha+" · "+a.sap+" "+a.equip+" — "+a.desc+((a.mo||[]).length?" · ZF: "+a.mo.map(i=>moN[i]||i).join(", "):"")+(supOn(a,d).length?" · suporte ZF: "+supOn(a,d).map(i=>moN[i]||i).join(", "):""))}">${esc(chipTxt(a))}</button>`+cmt(a,d)).join("")}${cx.map(a=>cxChip(a,chipTxt(a),d)).join("")}</div></td>`}
     h+=`<td class="ld">${nd}<small>dia(s)</small></td></tr>`}
   return h+`</tbody></table></div><div class="leg"><span>Linhas = empresas ou técnicos terceiros como estão no cronograma (ex.: “Claudemir (JMP)”). Passe o mouse no chip para ver a M.O. ZF de apoio.</span></div>`}
 function vMo(ds,mv,av){
@@ -479,13 +482,13 @@ function vMo(ds,mv,av){
       for(const d of ds){const ab=absOf(m,d);const w=works(m,d);const e=eff(m,d);const co=fun(e)==="Corretiva";if(w&&!ab&&!co)mc+=CFG.horas;const dif=fun(e)!==m._f||e.turno!==m._t||e.regime!==m._r;const x=ALOC[m.id+"|"+d];const ids=x?x.a.filter(id=>av.has(id)):[];
         const hrs=ids.reduce((s,id)=>s+(+A[id].horas||0),0);ma+=hrs;
         const ov=x&&(x.h>CFG.horas||((!w||ab||co)&&x.h>0));
-        h+=`<td><div class="c ${w?"":"off"} ${co&&w?"co":""} ${ab?"ab":""} ${ov?"ov":""}" data-new="${esc(m.id)}|${d}" title="${ab?esc(ab.tipo)+" — ":w?(co?"Corretiva — ":""):"Folga — "}${esc(m.curto)} ${br(d)} · ${esc(FLAB[fun(e)]+", "+tLab(e.turno)+", "+e.regime)}">${w&&e.turno==="ADM"?`<span class="tn adm">ADM</span>`:dif?`<span class="tn">${esc(fun(e)==="Corretiva"?"corr.":fun(e)==="Preventiva"?"prev.":"")} ${esc(e.turno)}</span>`:""}${ab?`<button type="button" class="abl" data-aus="${esc(ab.id)}" title="${esc(ab.tipo+(ab.obs?" · "+ab.obs:""))}">${esc(ABV[ab.tipo]||ab.tipo)}</button>`:""}${ids.map(id=>{const a=A[id];return `<button type="button" class="chip ${tipoCls(a.tipo)} ${cfIds.has(id+"|"+d)?"cf":""}" data-ed="${esc(id)}" title="${esc(a.linha+" · "+a.sap+" "+a.equip+" — "+a.desc+" ("+a.horas+" h)")}">${esc(chipTxt(a))}</button>`+cmt(a,d)}).join("")}${(SUP[m.id+"|"+d]||[]).filter(id=>av.has(id)).map(id=>{const a=A[id];return `<button type="button" class="chip sp ${cfIds.has(id+"|"+d)?"cf":""}" data-ed="${esc(id)}" title="${esc("Suporte ao serviço externo "+(a.ext||"")+" — "+a.linha+" · "+a.sap+" "+a.equip+" (não conta na carga)")}">sup. ${esc(chipTxt(a))}</button>`+cmt(a,d)}).join("")}${(CXM[m.id+"|"+d]||[]).filter(id=>av.has(id)).map(id=>cxChip(A[id],chipTxt(A[id]),d)).join("")}</div></td>`}
+        h+=`<td><div class="c ${w?"":"off"} ${co&&w?"co":""} ${ab?"ab":""} ${ov?"ov":""}" data-new="${esc(m.id)}|${d}" title="${ab?esc(ab.tipo)+" — ":w?(co?"Corretiva — ":""):"Folga — "}${esc(m.curto)} ${br(d)} · ${esc(FLAB[fun(e)]+", "+tLab(e.turno)+", "+e.regime)}">${w&&e.turno==="ADM"?`<span class="tn adm">ADM</span>`:dif?`<span class="tn">${esc(fun(e)==="Corretiva"?"corr.":fun(e)==="Preventiva"?"prev.":"")} ${esc(e.turno)}</span>`:""}${ab?`<button type="button" class="abl" data-aus="${esc(ab.id)}" title="${esc(ab.tipo+(ab.obs?" · "+ab.obs:""))}">${esc(ABV[ab.tipo]||ab.tipo)}</button>`:""}${ids.map(id=>{const a=A[id];return `<button type="button" class="chip ${tipoCls(a.tipo)} ${cfIds.has(id+"|"+d)?"cf":""}${isAtr(a,d)?" at":""}" data-ed="${esc(id)}" title="${esc(a.linha+" · "+a.sap+" "+a.equip+" — "+a.desc+" ("+a.horas+" h)")}">${esc(chipTxt(a))}</button>`+cmt(a,d)}).join("")}${(SUP[m.id+"|"+d]||[]).filter(id=>av.has(id)).map(id=>{const a=A[id];return `<button type="button" class="chip sp ${cfIds.has(id+"|"+d)?"cf":""}" data-ed="${esc(id)}" title="${esc("Suporte ao serviço externo "+(a.ext||"")+" — "+a.linha+" · "+a.sap+" "+a.equip+" (não conta na carga)")}">sup. ${esc(chipTxt(a))}</button>`+cmt(a,d)}).join("")}${(CXM[m.id+"|"+d]||[]).filter(id=>av.has(id)).map(id=>cxChip(A[id],chipTxt(A[id]),d)).join("")}</div></td>`}
       const p=mc?Math.round(ma/mc*100):0;
       h+=`<td class="ld ${p>100?"hi":p<30?"lo":""}">${p}%<small>${ma}/${mc} h</small></td></tr>`}
   }
   return h+`</tbody></table></div>`+legend();
 }
-function legend(){return `<div class="leg">${TIPOS.map(t=>`<span><i class="${tipoCls(t)}"></i>${t}</span>`).join("")}<span><i style="background:repeating-linear-gradient(135deg,var(--off) 0 3px,transparent 3px 6px);border:1px solid var(--ln)"></i>Folga / feriado / ponte (só em caso muito necessário)</span><span><i style="border:1px dashed currentColor"></i>sup. = suporte a serviço externo (responsável: serviço externo; não conta na carga)</span><span><i style="background:light-dark(#fff3e0,#2e2210);border:1px solid var(--ln)"></i>Escalado na corretiva (não conta como disponível para programar)</span><span><i style="border:1px dashed #7c4fc4"></i>Ausência (treinamento, férias, médico, banco de horas)</span><span><i style="box-shadow:inset 0 0 0 2px var(--bad)"></i>Conflito</span><span><b style="color:var(--bad)">✕ <s>riscado</s></b> = cancelado (não conta na carga)</span><span>💬 = comentário do dia (passe o mouse ou clique para ler inteiro)</span><span>Clique num espaço vazio para lançar · clique num chip para editar · “escala” muda turno, escala e função por período · ↻ muda dentro do período · ★ líder</span></div>`}
+function legend(){return `<div class="leg">${TIPOS.map(t=>`<span><i class="${tipoCls(t)}"></i>${t}</span>`).join("")}<span><i style="background:repeating-linear-gradient(135deg,var(--off) 0 3px,transparent 3px 6px);border:1px solid var(--ln)"></i>Folga / feriado / ponte (só em caso muito necessário)</span><span><i style="border:1px dashed currentColor"></i>sup. = suporte a serviço externo (responsável: serviço externo; não conta na carga)</span><span><i style="background:light-dark(#fff3e0,#2e2210);border:1px solid var(--ln)"></i>Escalado na corretiva (não conta como disponível para programar)</span><span><i style="border:1px dashed #7c4fc4"></i>Ausência (treinamento, férias, médico, banco de horas)</span><span><i style="box-shadow:inset 0 0 0 2px var(--bad)"></i>Conflito</span><span><b style="color:var(--bad)">✕ <s>riscado</s></b> = cancelado (não conta na carga)</span><span>💬 = anotação do dia (passe o mouse ou clique para ler inteiro; todas na aba “Anotações”)</span><span><b style="color:light-dark(#b35c00,#ffb15c)">⏱ atrasado</b> = dia em atraso (“AT” do cronograma)</span><span>Clique num espaço vazio para lançar · clique num chip para editar · “escala” muda turno, escala e função por período · ↻ muda dentro do período · ★ líder</span></div>`}
 function vEq(ds,mv,av){
   const A=ATm();const inP=new Set(ds);const f=S.f;
   const list=AT.filter(a=>av.has(a.id)&&(a.dias||[]).concat(a.canc||[]).some(d=>inP.has(d)));
@@ -504,7 +507,7 @@ function vEq(ds,mv,av){
       const p=prodOf(r.s,r.l,d);const pw=p&&p.on&&on.length;
       const tip=p?("Produção: "+PRLAB[p.v]+(p.n?" · "+p.n:"")+(pw?" — CONFLITO: atividade programada com a célula produzindo":"")):"";
       const pb=p?(p.on?`<span class="pv">▶ ${esc(p.v)}</span>`:p.n?`<span class="pv nt">! obs.</span>`:""):"";
-      h+=`<td><div class="c ${w===0||isHol(d)?"off":""} ${p?(p.on?"pr":"pl"):""} ${pw?"pw":""} ${cf?"ov":""}" data-neweq="${esc(r.l)}|${esc(r.s)}|${d}"${tip?` title="${esc(tip)}"`:""}>${pb}${on.map(a=>`<button type="button" class="chip ${tipoCls(a.tipo)} ${cfIds.has(a.id+"|"+d)?"cf":""}" data-ed="${esc(a.id)}" title="${esc(a.desc)}">${esc((a.mo||[]).map(i=>moN[i]||i).concat(a.ext?["EXT: "+a.ext]:[]).concat(supOn(a,d).map(i=>"sup. "+(moN[i]||i))).join(", ")||"sem M.O.")}</button>`+cmt(a,d)).join("")}${cx.map(a=>cxChip(a,"cancelado",d)).join("")}</div></td>`}
+      h+=`<td><div class="c ${w===0||isHol(d)?"off":""} ${p?(p.on?"pr":"pl"):""} ${pw?"pw":""} ${cf?"ov":""}" data-neweq="${esc(r.l)}|${esc(r.s)}|${d}"${tip?` title="${esc(tip)}"`:""}>${pb}${on.map(a=>`<button type="button" class="chip ${tipoCls(a.tipo)} ${cfIds.has(a.id+"|"+d)?"cf":""}${isAtr(a,d)?" at":""}" data-ed="${esc(a.id)}" title="${esc(a.desc)}">${esc((a.mo||[]).map(i=>moN[i]||i).concat(a.ext?["EXT: "+a.ext]:[]).concat(supOn(a,d).map(i=>"sup. "+(moN[i]||i))).join(", ")||"sem M.O.")}</button>`+cmt(a,d)).join("")}${cx.map(a=>cxChip(a,"cancelado",d)).join("")}</div></td>`}
     h+=`</tr>`}
   return h+`</tbody></table></div>`+legend()+`${prLeg()}`;
 }
@@ -521,7 +524,7 @@ function vPr(ds){
     for(const d of ds){const w=pd(d).getDay();const p=prodOf(sap,lin,d);const on=mine.filter(a=>(a.dias||[]).includes(d));const cf=p&&p.on&&on.length;
       if(p){if(p.on)nP++;else nL++}if(cf)nC++;
       const tip=(p?"Produção: "+PRLAB[p.v]+(p.n?" · "+p.n:""):"Sem dado de produção")+(on.length?" · Programado: "+on.map(a=>a.desc).join("; "):"")+(cf?" — CONFLITO":"");
-      body+=`<td><div class="c ${w===0||isHol(d)?"off":""} ${p?(p.on?"pr":"pl"):""} ${cf?"pw":""}" data-neweq="${esc(lin)}|${esc(sap)}|${d}" title="${esc(tip)}">${p?(p.on?`<span class="pv">▶ ${esc(p.v)}</span>`:`<span class="pv ok">livre</span>`):""}${p&&p.n?`<span class="pv nt">! obs.</span>`:""}${on.map(a=>`<button type="button" class="chip ${tipoCls(a.tipo)} ${cf?"cf":""}" data-ed="${esc(a.id)}" title="${esc(a.desc)}">${esc(a.tipo)}</button>`+cmt(a,d)).join("")}${mcx.filter(a=>cxDias(a).includes(d)).map(a=>cxChip(a,"cancelado",d)).join("")}</div></td>`}
+      body+=`<td><div class="c ${w===0||isHol(d)?"off":""} ${p?(p.on?"pr":"pl"):""} ${cf?"pw":""}" data-neweq="${esc(lin)}|${esc(sap)}|${d}" title="${esc(tip)}">${p?(p.on?`<span class="pv">▶ ${esc(p.v)}</span>`:`<span class="pv ok">livre</span>`):""}${p&&p.n?`<span class="pv nt">! obs.</span>`:""}${on.map(a=>`<button type="button" class="chip ${tipoCls(a.tipo)} ${cf?"cf":""}${isAtr(a,d)?" at":""}" data-ed="${esc(a.id)}" title="${esc(a.desc)}">${esc(a.tipo)}</button>`+cmt(a,d)).join("")}${mcx.filter(a=>cxDias(a).includes(d)).map(a=>cxChip(a,"cancelado",d)).join("")}</div></td>`}
     body+=`</tr>`}
   const top=`<div style="padding:10px 14px;display:flex;gap:18px;align-items:center;flex-wrap:wrap;font-size:13px"><span><b style="font-size:18px">${rows.length}</b> equipamentos</span><span><b style="font-size:18px;color:var(--bad)">${nC}</b> dias com conflito de produção</span><span style="color:var(--mut);flex:1;min-width:260px">Produção por célula, aplicada a todos os equipamentos da célula — planilhas CC (${fmt(PROD.range.CC)}) e TR (${fmt(PROD.range.TR)}) da pasta “Dados de produção”. Os filtros de BU, linha e equipamento valem aqui. Clique num dia para programar.</span></div>`;
   if(!rows.length)return top+`<div class="empty">Nenhum equipamento com esses filtros.</div>`;
@@ -551,6 +554,21 @@ function vCf(ds,mv,av,cfP){
   const A=ATm();
   return `<div class="scroll"><table class="board" style="width:100%"><thead><tr><th style="text-align:left;padding:8px">Data</th><th style="text-align:left;padding:8px">Tipo</th><th style="text-align:left;padding:8px">O que acontece</th><th style="text-align:left;padding:8px">Atividades</th></tr></thead><tbody>${cfP.map(c=>`<tr><td style="padding:8px;white-space:nowrap">${WD[pd(c.d).getDay()]} ${br(c.d)}</td><td style="padding:8px"><b style="color:${c.tipo==="Escala"||c.tipo==="Ausência"?"var(--warn)":"var(--bad)"}">${c.tipo}</b></td><td style="padding:8px">${esc(c.txt)}</td><td style="padding:8px">${c.a.map(id=>A[id]?`<button type="button" class="chip ${tipoCls(A[id].tipo)}" style="max-width:240px;display:inline-block;width:auto;margin:2px" data-ed="${esc(id)}">${esc(A[id].linha+" "+A[id].sap+" · "+A[id].desc)}</button>`:"").join("")}</td></tr>`).join("")}</tbody></table></div>`;
 }
+/* ---------- anotações ---------- */
+function anData(ds,av){const inP=new Set(ds),out=[];
+  for(const a of AT){if(!av.has(a.id))continue;
+    for(const d in (a.com||{}))if(inP.has(d)&&String(a.com[d]).trim())out.push({a,d,tx:a.com[d],k:"dia"});
+    const ad=[...new Set((a.dias||[]).concat(a.canc||[]))].sort();
+    const ob=String(a.obs||"").split(/\n/).filter(l=>!/^\s*Respons[aá]vel:[^.;]*$/i.test(l)).join("\n").trim();
+    if(ob&&ad.some(d=>inP.has(d)))out.push({a,d:ad.find(d=>inP.has(d)),tx:ob,k:"geral",ad})}
+  return out.sort((x,y)=>x.d.localeCompare(y.d)||(x.k==="dia"?0:1)-(y.k==="dia"?0:1)||(x.a.linha+x.a.sap).localeCompare(y.a.linha+y.a.sap))}
+function vAn(ds,mv,av){const l=anData(ds,av),moN=Object.fromEntries(MO.map(m=>[m.id,m.curto])),nm=id=>moN[id]||id;
+  const top=`<div style="padding:10px 14px;font-size:13px;color:var(--mut)">Anotações do dia e observações das atividades com dias entre <b>${br(ds[0])}</b> e <b>${br(ds[ds.length-1])}</b> (período do cabeçalho; os filtros também valem). Clique na linha para abrir a atividade.</div>`;
+  if(!l.length)return top+`<div class="empty">Nenhuma anotação no período com esses filtros.</div>`;
+  return top+`<div class="scroll" style="max-height:72vh"><table class="an" style="width:100%;border-collapse:collapse;font-size:14px"><thead><tr><th>Dia</th><th>Linha · equipamento</th><th>Atividade</th><th>Quem</th><th>Anotação</th></tr></thead><tbody>${l.map(x=>{const a=x.a,w=WD[pd(x.d).getDay()];
+    const st=x.k==="dia"?(a.status==="Cancelada"||(a.canc||[]).includes(x.d)?` <span style="color:var(--bad);font-weight:600">cancelado</span>`:isAtr(a,x.d)?` <span style="color:light-dark(#b35c00,#ffb15c);font-weight:700">⏱ atrasado</span>`:""):"";
+    const who=x.k==="dia"?(a.mo||[]).map(nm).concat(a.ext?[a.ext]:[]).concat(supOn(a,x.d).map(i=>"sup. "+nm(i))):(a.mo||[]).map(nm).concat(a.ext?[a.ext]:[]).concat(supAll(a).map(i=>"sup. "+nm(i)));
+    return `<tr data-ed="${esc(a.id)}" style="cursor:pointer"><td style="white-space:nowrap">${x.k==="dia"?`<b>${w} ${br(x.d)}</b>${st}`:`<span style="color:var(--mut)">obs. da atividade</span><br><small>${x.ad.length>1?br(x.ad[0])+" a "+br(x.ad[x.ad.length-1]):br(x.ad[0])}</small>`}</td><td><b>${esc(a.linha)} · ${esc(a.sap||"geral")}</b><br><small style="color:var(--mut)">${esc(a.equip||"")}</small></td><td>${esc(a.desc||"")}<br><small style="color:var(--mut)">${esc(a.tipo||"")}${a.ordem?" · OM "+esc(a.ordem):""}</small></td><td>${esc(who.join(", ")||"—")}</td><td class="tx">${x.k==="dia"?"💬 ":""}${esc(x.tx)}</td></tr>`}).join("")}</tbody></table></div>`}
 /* ---------- oportunidades ---------- */
 let OPM="prev";
 function opData(ds,mv){const out=[];
@@ -724,15 +742,15 @@ function eqOpts(lin,sap){const l=EQ.filter(e=>e[1]===lin);const has=l.some(e=>e[
 function genDias(){const i=$("aIni").value,f=$("aFim").value;if(!i||!f||f<i)return[];const out=[];
   const g=S.edit?._g;if(g&&g.i===i&&g.f===f&&g.s===$("aSab").checked&&g.d===$("aDom").checked)return[...g.dias];
   for(let d=pd(i);ymd(d)<=f;d=add(d,1)){const s=ymd(d),w=d.getDay();if(w===6&&!$("aSab").checked)continue;if((w===0||isHol(s))&&!$("aDom").checked)continue;out.push(s);if(out.length>400)break}return out}
-let CXS=new Set(),COM={},SPD={};
+let CXS=new Set(),COM={},SPD={},ATS=new Set();
 function supRow(d,sel,ssel){const nm=id=>(MO.find(m=>m.id===id)||{}).curto||id,o=SPD[d],l=o?o.filter(id=>!sel.has(id)):null,g=[...ssel].filter(id=>!sel.has(id));
   const ops=MO.filter(m=>m.ativo&&!sel.has(m.id)&&!(l||[]).includes(m.id)).sort((a,b)=>a.curto.localeCompare(b.curto));
   return `<div class="cxs"><span>Suporte:</span>${l?(l.length?l.map(id=>`<button type="button" data-rs="${d}|${esc(id)}" title="Tirar ${esc(nm(id))} deste dia">${esc(nm(id))} ✕</button>`).join(""):"<b>sem suporte neste dia</b>"):`<span>${g.length?esc(g.map(nm).join(", "))+" (geral)":"nenhum"}</span>`}<select data-sd="${d}" aria-label="Suporte de ${br(d)}"><option value="">${l&&l.length?"+ outro suporte…":"+ suporte só deste dia…"}</option>${ops.map(m=>`<option value="${esc(m.id)}">${esc(m.curto)}</option>`).join("")}${l&&!l.length?"":`<option value="0">— sem suporte neste dia</option>`}${l?`<option value="=">↺ voltar ao suporte geral</option>`:""}</select></div>`}
 function dlgMo(){
   const all=genDias(),ds=all.filter(d=>!CXS.has(d)),sel=new Set([...document.querySelectorAll("#aMo input.exk:checked")].map(i=>i.value).concat(S.edit?._mo||[])),ssel=new Set([...document.querySelectorAll("#aMo input.spk:checked")].map(i=>i.value).concat(S.edit?._sup||[]));S.edit&&(S.edit._mo=null,S.edit._sup=null);
   const self=S.edit?.id;
-  {const nc=all.length-ds.length;$("aDias").textContent=all.length?`${ds.length} dia(s)${ds.length?": "+ds.slice(0,8).map(br).join(", "):""}${ds.length>8?"…":""}${nc?` · ${nc} cancelado(s)`:""}`:"Defina início e fim";
-  $("aCx").innerHTML=all.map(d=>`<div class="cxr${CXS.has(d)?" on":""}"><b>${WD[pd(d).getDay()]} ${br(d)}</b><label><input type="checkbox" value="${d}"${CXS.has(d)?" checked":""}> cancelado</label><input type="text" data-cm="${d}" maxlength="300" placeholder="Comentário do dia" aria-label="Comentário de ${br(d)}" value="${esc(COM[d]||"")}"></div>${CXS.has(d)?"":supRow(d,sel,ssel)}`).join("");}
+  {const nc=all.length-ds.length;$("aDias").textContent=all.length?`${ds.length} dia(s)${ds.length?": "+ds.slice(0,8).map(br).join(", "):""}${ds.length>8?"…":""}${nc?` · ${nc} cancelado(s)`:""}${ds.filter(d=>ATS.has(d)).length?` · ${ds.filter(d=>ATS.has(d)).length} atrasado(s)`:""}`:"Defina início e fim";
+  $("aCx").innerHTML=all.map(d=>`<div class="cxr${CXS.has(d)?" on":ATS.has(d)?" lt":""}"><b>${WD[pd(d).getDay()]} ${br(d)}</b><label><input type="checkbox" value="${d}"${CXS.has(d)?" checked":""}> cancelado</label>${CXS.has(d)?"":`<label class="${ATS.has(d)?"lt":""}"><input type="checkbox" data-at="${d}"${ATS.has(d)?" checked":""}> atrasado</label>`}<input type="text" data-cm="${d}" maxlength="300" placeholder="Anotação do dia" aria-label="Anotação de ${br(d)}" value="${esc(COM[d]||"")}"></div>${CXS.has(d)?"":supRow(d,sel,ssel)}`).join("");}
   const hrs=+$("aHrs").value||0;
   if(ds.length)modes(ds);
   $("aMo").innerHTML=GRP.map(([f,t])=>{const g=MO.filter(m=>m.ativo&&m._f===f&&m._t===t);if(!g.length)return"";
@@ -754,7 +772,7 @@ function openDlg(a,pre){
   $("aLin").value=lin;$("aEq").innerHTML=eqOpts(lin,a?.sap||pre?.sap||"");$("aBu").value=a?.bu||"";
   $("aDesc").value=a?.desc||"";$("aTipo").innerHTML=TIPOS.map(t=>`<option${t===(a?.tipo||"Preventiva")?" selected":""}>${t}</option>`).join("");
   $("aOrd").value=a?.ordem||"";$("aHrs").value=a?.horas??CFG.horas;$("aSt").value=a?.status||"Programada";$("aExt").value=a?.ext||"";$("aObs").value=a?.obs||"";
-  CXS=new Set(a?.canc||[]);COM={...(a?.com||{})};SPD=JSON.parse(JSON.stringify(a?.supd||{}));$("aCanA").hidden=!a;$("aCanA").textContent=a?.status==="Cancelada"?"↺ Reativar atividade":"✕ Cancelar atividade";const du=[...new Set([...(a?.dias||[]),...CXS])].sort(),dd=du.length?du:[d0];$("aIni").value=dd[0];$("aFim").value=dd[dd.length-1];
+  CXS=new Set(a?.canc||[]);ATS=new Set(a?.atr||[]);COM={...(a?.com||{})};SPD=JSON.parse(JSON.stringify(a?.supd||{}));$("aCanA").hidden=!a;$("aCanA").textContent=a?.status==="Cancelada"?"↺ Reativar atividade":"✕ Cancelar atividade";const du=[...new Set([...(a?.dias||[]),...CXS])].sort(),dd=du.length?du:[d0];$("aIni").value=dd[0];$("aFim").value=dd[dd.length-1];
   $("aSab").checked=dd.some(d=>pd(d).getDay()===6);$("aDom").checked=dd.some(d=>pd(d).getDay()===0||isHol(d));
   if(a&&du.length)S.edit._g={i:dd[0],f:dd[dd.length-1],s:$("aSab").checked,d:$("aDom").checked,dias:du};
   if(!a&&pre?.d){const w=pd(pre.d).getDay();$("aSab").checked=w===6;$("aDom").checked=w===0||isHol(pre.d)}
@@ -770,7 +788,8 @@ $("aCanA").onclick=()=>{$("aSt").value=$("aSt").value==="Cancelada"?"Programada"
 $("aCx").addEventListener("click",e=>{const b=e.target.closest("[data-rs]");if(!b)return;const[d,id]=b.dataset.rs.split("|");SPD[d]=SPD[d].filter(x=>x!==id);dlgMo()});
 $("aCx").addEventListener("change",e=>{const i=e.target;
   if(i.dataset.sd){const d=i.dataset.sd,v=i.value;if(v==="=")delete SPD[d];else if(v==="0")SPD[d]=[];else if(v)SPD[d]=[...(SPD[d]||[]),v];dlgMo();return}
-  if(i.type!=="checkbox")return;i.checked?CXS.add(i.value):CXS.delete(i.value);dlgMo()});
+  if(i.type!=="checkbox")return;if(i.dataset.at){i.checked?ATS.add(i.dataset.at):ATS.delete(i.dataset.at);dlgMo();return}
+  i.checked?CXS.add(i.value):CXS.delete(i.value);dlgMo()});
 $("aMo").addEventListener("change",e=>{const i=e.target;if(i.checked){const o=i.closest(".mrow").querySelector(i.classList.contains("exk")?".spk":".exk");if(o)o.checked=false}dlgMo()});
 $("dX").onclick=$("aCan").onclick=()=>$("dlg").close();
 $("fmA").addEventListener("submit",e=>{e.preventDefault();
@@ -778,7 +797,7 @@ $("fmA").addEventListener("submit",e=>{e.preventDefault();
   const sap=$("aEq").value,eq=EQ.find(x=>x[0]===sap);
   const a={id:S.edit.id||("a"+Date.now().toString(36)+Math.random().toString(36).slice(2,6)),linha:$("aLin").value.trim().toUpperCase(),sap,equip:sap?(eq?eq[2]:(S.edit.equip||"")):"Várias / geral",
     bu:$("aBu").value,desc:$("aDesc").value.trim(),tipo:$("aTipo").value,ordem:$("aOrd").value.trim(),mo:[...document.querySelectorAll("#aMo input.exk:checked")].map(i=>i.value),sup:[...document.querySelectorAll("#aMo input.spk:checked")].map(i=>i.value),
-    ext:$("aExt").value.trim(),dias,canc,com:Object.fromEntries(todos.filter(d=>(COM[d]||"").trim()).map(d=>[d,COM[d].trim()])),supd:Object.fromEntries(todos.filter(d=>SPD[d]).map(d=>[d,SPD[d].filter(id=>!document.querySelector(`#aMo input.exk:checked[value="${CSS.escape(id)}"]`))])),horas:+$("aHrs").value||CFG.horas,status:$("aSt").value,obs:$("aObs").value.trim(),atualizado:new Date().toISOString()};
+    ext:$("aExt").value.trim(),dias,canc,atr:dias.filter(d=>ATS.has(d)),com:Object.fromEntries(todos.filter(d=>(COM[d]||"").trim()).map(d=>[d,COM[d].trim()])),supd:Object.fromEntries(todos.filter(d=>SPD[d]).map(d=>[d,SPD[d].filter(id=>!document.querySelector(`#aMo input.exk:checked[value="${CSS.escape(id)}"]`))])),horas:+$("aHrs").value||CFG.horas,status:$("aSt").value,obs:$("aObs").value.trim(),atualizado:new Date().toISOString()};
   const i=AT.findIndex(x=>x.id===a.id);if(i>=0)AT[i]=a;else AT.push(a);putAt(a);
   if(S.blLink){const b=BL.find(x=>x.id===S.blLink);if(b){b.ativ=a.id;if(["Aberto","Nota SAP criada","Aguardando material"].includes(b.status))b.status="Programado";putBl(b)}S.blLink=null}
   if(a.status==="Concluída")for(const b of BL)if(b.ativ===a.id&&blOpen(b)){b.status="Concluído";putBl(b)}
@@ -786,7 +805,7 @@ $("fmA").addEventListener("submit",e=>{e.preventDefault();
 });
 $("aDel").onclick=()=>{const id=S.edit.id,old=AT.find(a=>a.id===id);AT=AT.filter(a=>a.id!==id);delAt(id);$("dlg").close();render();flash("Atividade excluída",()=>{AT.push(old);putAt(old);render()})};
 $("aBl").onclick=()=>{const lin=$("aLin").value.trim().toUpperCase(),sap=$("aEq").value,ord=$("aOrd").value.trim();$("dlg").close();openBl(null,{lin,sap,origem:(ord?ord+" · ":"")+$("aDesc").value.trim()})};
-$("aDup").onclick=()=>{S.edit={...S.edit,id:null,_mo:[...document.querySelectorAll("#aMo input.exk:checked")].map(i=>i.value),_sup:[...document.querySelectorAll("#aMo input.spk:checked")].map(i=>i.value)};$("dTit").textContent="Nova atividade (cópia)";$("aDel").hidden=true;$("aDup").hidden=true;$("aCanA").hidden=true;CXS=new Set();COM={};SPD={};dlgMo()};
+$("aDup").onclick=()=>{S.edit={...S.edit,id:null,_mo:[...document.querySelectorAll("#aMo input.exk:checked")].map(i=>i.value),_sup:[...document.querySelectorAll("#aMo input.spk:checked")].map(i=>i.value)};$("dTit").textContent="Nova atividade (cópia)";$("aDel").hidden=true;$("aDup").hidden=true;$("aCanA").hidden=true;CXS=new Set();ATS=new Set();COM={};SPD={};dlgMo()};
 
 /* ---------- eventos ---------- */
 $("view").addEventListener("click",e=>{
@@ -891,10 +910,10 @@ window.planboard=(()=>{
     aus:{get:()=>AUS,set:v=>AUS=v,put:x=>putAus(x),del:id=>delAus(id),pre:"u"},backlog:{get:()=>BL,set:v=>BL=v,put:x=>putBl(x),del:id=>delBl(id),pre:"b"}};
   const C=c=>{if(!db)throw new Error("Não está logado no PlanBoard.");const k=COL[c];if(!k)throw new Error("Coleção inválida: "+c+" (use ativ, mo, aus ou backlog)");return k};
   const cp=x=>JSON.parse(JSON.stringify(x));
-  const DEF={ativ:{linha:"",sap:"",equip:"",bu:"",desc:"",tipo:"Preventiva",ordem:"",mo:[],sup:[],ext:"",dias:[],canc:[],com:{},supd:{},horas:CFG.horas,status:"Programada",obs:""},
+  const DEF={ativ:{linha:"",sap:"",equip:"",bu:"",desc:"",tipo:"Preventiva",ordem:"",mo:[],sup:[],ext:"",dias:[],canc:[],atr:[],com:{},supd:{},horas:CFG.horas,status:"Programada",obs:""},
     aus:{mo:"",tipo:"Outro",dias:[],obs:""},backlog:{data:today,linha:"",sap:"",equip:"",bu:"",desc:"",acao:"",urg:"Próxima parada",tipo:"Mecânico",mat:"",compra:false,rc:"",origem:"",ident:"",nota:"",status:"Aberto",horas:null,ativ:"",obs:""}};
   function completar(c,x){if(c==="ativ"||c==="backlog"){if(x.sap&&!x.equip){const e=EQ.find(q=>q[0]===x.sap);if(e){x.equip=e[2];if(!x.linha)x.linha=e[1];if(!x.bu)x.bu=e[3]}}if(x.linha)x.linha=String(x.linha).toUpperCase()}
-    if(x.dias)x.dias=[...new Set(x.dias)].sort();if(x.canc)x.canc=[...new Set(x.canc)].sort();return x}
+    if(x.dias)x.dias=[...new Set(x.dias)].sort();if(x.canc)x.canc=[...new Set(x.canc)].sort();if(x.atr)x.atr=[...new Set(x.atr)].sort();return x}
   const ok=(c,x)=>{fillSelects();render();return cp(x)};
   return{
     pronto:()=>!!db&&live,
