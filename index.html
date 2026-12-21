@@ -114,6 +114,10 @@ button.kpi{border:0;text-align:left}
 .board th,.board td{border-right:1px solid var(--ln);border-bottom:1px solid var(--ln);padding:0;vertical-align:top}
 .board thead th{position:sticky;top:0;background:var(--pn);z-index:2;font:600 13px Sora,sans-serif;padding:4px 2px;text-align:center;min-width:64px}
 .board thead th.we{color:var(--mut)}.board thead th.hd{color:var(--bad)}.board thead th.td{box-shadow:inset 0 -3px 0 var(--zf)}
+.board thead th[data-dd]{cursor:pointer}.board thead th[data-dd]:hover{background:color-mix(in srgb,#1e6fd9 14%,var(--pn))}
+.board thead th.sel,.board thead th.sel:hover{background:#1e6fd9;color:#fff}.board td.sel{position:relative}
+.board td.sel::after{content:"";position:absolute;inset:0;pointer-events:none;background:rgba(30,111,217,.10);border-left:2px solid #1e6fd9;border-right:2px solid #1e6fd9}
+.board tbody tr:last-child td.sel::after{border-bottom:2px solid #1e6fd9}
 .board .who{position:sticky;left:0;background:var(--pn);z-index:1;min-width:230px;max-width:230px;padding:6px 8px;text-align:left}
 .board thead .who{z-index:3}
 .who b{display:block;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
@@ -430,7 +434,7 @@ function fillSelects(){
    if(S.f.eq&&!eqs.some(e=>e[0]===S.f.eq)){if(EQ.some(e=>e[0]===S.f.eq)){const e=EQ.find(x=>x[0]===S.f.eq);$("fEq").insertAdjacentHTML("beforeend",`<option value="${esc(e[0])}">${esc(e[0]+" · "+e[1]+" · "+e[2])}</option>`)}else S.f.eq=""}}
   for(const k of ["bu","lin","eq","mo","esp","tur","reg","fun","ori","tipo"]){const el=$("f"+k[0].toUpperCase()+k.slice(1));if(el)el.value=S.f[k]}
 }
-function header(ds){return ds.map(d=>{const w=pd(d).getDay();return `<th class="${w===0||w===6?"we":""} ${isHol(d)?"hd":""} ${d===today?"td":""}"${isHol(d)?` title="${isPonte(d)?"Ponte — não trabalhado (só em caso muito necessário)":"Feriado"}"`:""}>${WD[w]}<br>${br(d)}${isPonte(d)?"<br><small>ponte</small>":isHol(d)?"<br><small>feriado</small>":""}</th>`}).join("")}
+function header(ds){return ds.map(d=>{const w=pd(d).getDay();return `<th class="${w===0||w===6?"we":""} ${isHol(d)?"hd":""} ${d===today?"td":""}" data-dd="${d}"${isHol(d)?` title="${isPonte(d)?"Ponte — não trabalhado (só em caso muito necessário)":"Feriado"}"`:""}>${WD[w]}<br>${br(d)}${isPonte(d)?"<br><small>ponte</small>":isHol(d)?"<br><small>feriado</small>":""}</th>`}).join("")}
 function chipTxt(a){return (a.linha||"")+(a.sap?" "+a.sap:"")}
 function render(){
   compute();cfIds.clear();
@@ -454,7 +458,15 @@ function render(){
   const v=$("view");
   if(!live&&!MO.length){v.innerHTML=`<div class="empty">${db?"Carregando programação…":"Sem conexão com o banco compartilhado."}</div>`;return}
   v.innerHTML=({an:vAn,mo:vMo,eq:vEq,pe:vPe,tu:vTu,cf:vCf,op:vOp,bl:vBl,au:vAu,ca:vCal,eqp:vEqp,pr:vPr})[S.view](ds,mv,av,cfP);
+  markSel();
 }
+let SELD=null;try{SELD=sessionStorage.getItem("pbSelDia")}catch(e){}
+function markSel(){document.querySelectorAll("#view .sel").forEach(x=>x.classList.remove("sel"));
+  document.querySelectorAll("#view table.board").forEach(t=>{const hr=t.tHead&&t.tHead.rows[0];if(!hr)return;
+    const i=[...hr.cells].findIndex(c=>c.dataset.dd&&c.dataset.dd===SELD);
+    [...hr.cells].forEach(c=>{if(c.dataset.dd&&!c.title.includes("destacar"))c.title=(c.title?c.title+" · ":"")+"Clique para destacar o dia (de novo para tirar)"});
+    if(i<0)return;hr.cells[i].classList.add("sel");
+    for(const r of t.tBodies[0]?.rows||[]){if(r.classList.contains("grp"))continue;const c=r.cells[i];if(c)c.classList.add("sel")}})}
 const ATm=()=>Object.fromEntries(AT.map(a=>[a.id,a]));
 function terRows(av){const r={};for(const a of AT){if(!av.has(a.id)||!a.ext)continue;for(const n of a.ext.split(/\s*,\s*/)){if(n)(r[n]=r[n]||[]).push(a)}}return r}
 const terLab=n=>{const m=n.match(/^(.+?)\s*\((.+)\)$/);return m?[m[1],m[2]]:[n,"Empresa"]};
@@ -488,7 +500,7 @@ function vMo(ds,mv,av){
   }
   return h+`</tbody></table></div>`+legend();
 }
-function legend(){return `<div class="leg">${TIPOS.map(t=>`<span><i class="${tipoCls(t)}"></i>${t}</span>`).join("")}<span><i style="background:repeating-linear-gradient(135deg,var(--off) 0 3px,transparent 3px 6px);border:1px solid var(--ln)"></i>Folga / feriado / ponte (só em caso muito necessário)</span><span><i style="border:1px dashed currentColor"></i>sup. = suporte a serviço externo (responsável: serviço externo; não conta na carga)</span><span><i style="background:light-dark(#fff3e0,#2e2210);border:1px solid var(--ln)"></i>Escalado na corretiva (não conta como disponível para programar)</span><span><i style="border:1px dashed #7c4fc4"></i>Ausência (treinamento, férias, médico, banco de horas)</span><span><i style="box-shadow:inset 0 0 0 2px var(--bad)"></i>Conflito</span><span><b style="color:var(--bad)">✕ <s>riscado</s></b> = cancelado (não conta na carga)</span><span>💬 = anotação do dia (passe o mouse ou clique para ler inteiro; todas na aba “Anotações”)</span><span><b style="color:light-dark(#b35c00,#ffb15c)">⏱ atrasado</b> = dia em atraso (“AT” do cronograma)</span><span>Clique num espaço vazio para lançar · clique num chip para editar · “escala” muda turno, escala e função por período · ↻ muda dentro do período · ★ líder</span></div>`}
+function legend(){return `<div class="leg">${TIPOS.map(t=>`<span><i class="${tipoCls(t)}"></i>${t}</span>`).join("")}<span><i style="background:repeating-linear-gradient(135deg,var(--off) 0 3px,transparent 3px 6px);border:1px solid var(--ln)"></i>Folga / feriado / ponte (só em caso muito necessário)</span><span><i style="border:1px dashed currentColor"></i>sup. = suporte a serviço externo (responsável: serviço externo; não conta na carga)</span><span><i style="background:light-dark(#fff3e0,#2e2210);border:1px solid var(--ln)"></i>Escalado na corretiva (não conta como disponível para programar)</span><span><i style="border:1px dashed #7c4fc4"></i>Ausência (treinamento, férias, médico, banco de horas)</span><span><i style="box-shadow:inset 0 0 0 2px var(--bad)"></i>Conflito</span><span><b style="color:var(--bad)">✕ <s>riscado</s></b> = cancelado (não conta na carga)</span><span>💬 = anotação do dia (passe o mouse ou clique para ler inteiro; todas na aba “Anotações”)</span><span><b style="color:light-dark(#b35c00,#ffb15c)">⏱ atrasado</b> = dia em atraso (“AT” do cronograma)</span><span>Clique no dia do cabeçalho para destacar a coluna em azul (de novo para tirar) · clique num espaço vazio para lançar · clique num chip para editar · “escala” muda turno, escala e função por período · ↻ muda dentro do período · ★ líder</span></div>`}
 function vEq(ds,mv,av){
   const A=ATm();const inP=new Set(ds);const f=S.f;
   const list=AT.filter(a=>av.has(a.id)&&(a.dias||[]).concat(a.canc||[]).some(d=>inP.has(d)));
@@ -809,6 +821,7 @@ $("aDup").onclick=()=>{S.edit={...S.edit,id:null,_mo:[...document.querySelectorA
 
 /* ---------- eventos ---------- */
 $("view").addEventListener("click",e=>{
+  const sd=e.target.closest("table.board thead th[data-dd]");if(sd){SELD=SELD===sd.dataset.dd?null:sd.dataset.dd;try{SELD?sessionStorage.setItem("pbSelDia",SELD):sessionStorage.removeItem("pbSelDia")}catch(x){}markSel();return}
   const es=e.target.closest("[data-esc]");if(es){openEsc(MO.find(m=>m.id===es.dataset.esc));return}
   const au=e.target.closest("[data-aus]");if(au){openAus(AUS.find(a=>a.id===au.dataset.aus));return}
   if(e.target.id==="addAus"){openAus(null,{});return}
