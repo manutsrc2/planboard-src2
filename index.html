@@ -265,6 +265,7 @@ dialog::backdrop{background:#0b111bb3}
       <label>Data sugerida<input id="gQd" type="date" required></label>
       <label class="s2">Quem está solicitando<input id="gSol" required maxlength="80" placeholder="Nome de quem pediu"></label>
       <label class="s2">Criado por<input id="gAut" disabled></label>
+      <label class="s4">E-mail do solicitante (para receber a resposta)<input id="gMail" type="email" maxlength="120" autocomplete="off" placeholder="Opcional. Sem e-mail, a resposta aparece só aqui no PlanBoard"></label>
       <label class="s4">O que precisa ser feito (mínimo de 15 caracteres)<textarea id="gDesc" rows="4" required minlength="15" maxlength="600" placeholder="Ex.: alimentador de pinos travando no início do turno, precisa verificar o sensor"></textarea></label>
       <div class="s4 dias" id="gInfo"></div>
       <div class="s4 warn" id="gWarn"></div>
@@ -370,7 +371,7 @@ const REG=["6x1","5x2","4x2"];
 const FUNC=["Preventiva","Mista","Corretiva"];
 const FLAB={Preventiva:"Preventiva / programada",Mista:"Operação normal",Corretiva:"Corretiva"};
 const WD=["dom","seg","ter","qua","qui","sex","sáb"];
-let PRODU=false,ZU="";/* PRODU = acesso limitado da produção; ZU = código Z de quem entrou */
+let PRODU=false,ZU="",ZN="";/* ZN = nome da pessoa, do documento config/nome-Z... (fica no banco, nunca neste arquivo) *//* PRODU = acesso limitado da produção; ZU = código Z de quem entrou */
 let BL=[],BLF="abertos",MO=[],AT=[],AUS=[],CFG={horas:8,feriados:["2026-12-25","2027-01-01"],base4x2:"2026-12-07",fds6x1:[],folga6x1:[],ponte5x2:[]},db=null,live=false;
 const S={start:null,span:28,view:"mo",f:{bu:"",lin:"",eq:"",mo:"",esp:"",tur:"",reg:"",fun:"",ori:"",tipo:""},edit:null};
 const $=id=>document.getElementById(id);
@@ -683,18 +684,28 @@ function vSg(){const A=ATm(),base=BL.filter(b=>b.prod&&blMatch(b)),n=k=>base.fil
   let h=`<div style="padding:12px 14px;display:flex;gap:10px;align-items:end;flex-wrap:wrap"><button class="btn pri" id="addSg">+ Nova sugestão</button><label style="display:grid;font-size:12px;color:var(--mut)">Mostrar<select id="sgF" style="min-height:40px;border:1px solid var(--ln);border-radius:8px;background:var(--pn);padding:0 8px">${Object.entries(F).map(([k,[x,f]])=>`<option value="${k}"${k===SGF?" selected":""}>${x} (${n(f)})</option>`).join("")}</select></label><span style="color:var(--mut);font-size:13px;flex:1;min-width:240px">${PRODU?"Peça aqui o que a manutenção pode fazer quando a máquina estiver disponível. A resposta do PCM aparece na coluna Situação.":"Pedidos da produção. “Aceitar” abre o backlog para completar criticidade, material e horas; “Recusar” e “Reagendar” pedem o motivo."}</span></div>`;
   if(!l.length)return h+`<div class="empty">Nenhuma sugestão aqui com esses filtros.</div>`;
   return h+`<div class="scroll"><table class="sgt" style="width:100%;border-collapse:collapse"><thead><tr><th>Data sugerida</th><th>Linha · equipamento</th><th>O que precisa ser feito</th><th>Solicitante</th><th>Situação</th>${PRODU?"":"<th>Triagem</th>"}</tr></thead><tbody>${l.map(b=>{const s=sgSt(b),p=b.quando&&prodOf(b.sap,b.linha,b.quando),a=b.ativ&&A[b.ativ];
-    return `<tr><td style="white-space:nowrap"><b>${b.quando?WD[pd(b.quando).getDay()]+" "+br(b.quando):"–"}</b>${p?`<div class="mu" style="color:${p.on?"var(--bad)":"var(--ok)"}">${p.on?"célula produzindo ("+esc(p.v)+")":"célula livre"}</div>`:""}</td><td><b>${esc(b.linha)}${b.sap?" · "+esc(b.sap):""}</b><div class="mu">${esc(b.equip||"")}</div></td><td style="min-width:260px;white-space:pre-wrap">${esc(b.sdesc||b.desc)}</td><td>${esc(b.solic||"")}<div class="mu">criado por ${esc(b.autor||"")}${b.data?" em "+br(b.data):""}</div></td><td><span class="sgb" style="background:${s[1]}">${s[0]}</span>${a&&atDias(a).length?`<div class="mu">${atDias(a).slice(0,4).map(br).join(", ")}${atDias(a).length>4?"…":""}</div>`:""}${b.motivo?`<div class="mu">${esc(b.motivo)}</div>`:""}</td>${PRODU?"":`<td style="white-space:nowrap">${b.status==="Sugestão"?`<button type="button" class="btn pri" style="min-height:34px" data-sgo="ok|${esc(b.id)}">Aceitar</button> <button type="button" class="btn" style="min-height:34px" data-sgo="re|${esc(b.id)}">Reagendar</button> <button type="button" class="btn bad" style="min-height:34px" data-sgo="no|${esc(b.id)}">Recusar</button>`:b.status==="Recusada"?`<button type="button" class="btn" style="min-height:34px" data-sgo="volta|${esc(b.id)}">Voltar para pendente</button>`:`<button type="button" class="btn" style="min-height:34px" data-bl="${esc(b.id)}">Ver backlog</button>`}</td>`}</tr>`}).join("")}</tbody></table></div>`}
+    return `<tr><td style="white-space:nowrap"><b>${b.quando?WD[pd(b.quando).getDay()]+" "+br(b.quando):"–"}</b>${p?`<div class="mu" style="color:${p.on?"var(--bad)":"var(--ok)"}">${p.on?"célula produzindo ("+esc(p.v)+")":"célula livre"}</div>`:""}</td><td><b>${esc(b.linha)}${b.sap?" · "+esc(b.sap):""}</b><div class="mu">${esc(b.equip||"")}</div></td><td style="min-width:260px;white-space:pre-wrap">${esc(b.sdesc||b.desc)}</td><td>${esc(b.solic||"")}<div class="mu">criado por ${esc((b.autor||"")+(b.autorNome?" - "+b.autorNome:""))}${b.data?" em "+br(b.data):""}</div></td><td><span class="sgb" style="background:${s[1]}">${s[0]}</span>${a&&atDias(a).length?`<div class="mu">${atDias(a).slice(0,4).map(br).join(", ")}${atDias(a).length>4?"…":""}</div>`:""}${b.motivo?`<div class="mu">${esc(b.motivo)}</div>`:""}</td>${PRODU?"":`<td style="white-space:nowrap">${b.status==="Sugestão"?`<button type="button" class="btn pri" style="min-height:34px" data-sgo="ok|${esc(b.id)}">Aceitar</button> <button type="button" class="btn" style="min-height:34px" data-sgo="re|${esc(b.id)}">Reagendar</button> <button type="button" class="btn bad" style="min-height:34px" data-sgo="no|${esc(b.id)}">Recusar</button>`:b.status==="Recusada"?`<button type="button" class="btn" style="min-height:34px" data-sgo="volta|${esc(b.id)}">Voltar para pendente</button>`:`<button type="button" class="btn" style="min-height:34px" data-bl="${esc(b.id)}">Ver backlog</button>`}${sgMail(b)}</td>`}</tr>`}).join("")}</tbody></table></div>`}
+/* Avisar por e-mail: abre o programa de e-mail com o texto pronto; quem envia é a pessoa. Para tirar: apagar este bloco, o ${sgMail(b)} da triagem, o clique em [data-sgm] e o campo gMail. */
+const sgMk=b=>sgSt(b)[0]+"|"+(b.quando||"")+"|"+(b.motivo||"");
+function sgMailUrl(b){const s=sgSt(b)[0],a=b.ativ&&AT.find(x=>x.id===b.ativ),ds=a?atDias(a):[],eq=b.linha+(b.sap?" · "+b.sap:"")+(b.equip&&b.sap?" ("+b.equip+")":""),f=d=>br(d)+"/"+d.slice(0,4),tx=String(b.sdesc||b.desc||"");
+  const l=["Olá, "+(b.solic||"")+".","","Resposta da manutenção para a sua sugestão no PlanBoard SRC2:","","Equipamento: "+eq,"Pedido: "+(tx.length>300?tx.slice(0,300)+"…":tx),"Situação: "+s];
+  if(ds.length)l.push("Data programada: "+ds.slice(0,8).map(f).join(", ")+(ds.length>8?"…":""));else if(b.status==="Sugestão"&&b.quando)l.push("Nova data sugerida: "+f(b.quando));
+  if(b.motivo)l.push("Motivo: "+b.motivo);l.push("","Atenciosamente,","Manutenção SRC2");
+  return "mailto:"+encodeURIComponent(b.email).replace(/%40/g,"@")+"?subject="+encodeURIComponent("PlanBoard SRC2 - Sugestão "+s.toLowerCase()+" - "+b.linha+(b.sap?" "+b.sap:""))+"&body="+encodeURIComponent(l.join("\r\n"))}
+function sgMail(b){if(!b.email||(b.status==="Sugestão"&&!b.motivo))return "";const ja=b.avis&&b.avis.k===sgMk(b);
+  return `<div style="margin-top:6px"><a class="btn" style="min-height:34px;display:inline-flex;align-items:center;text-decoration:none;color:inherit" href="${esc(sgMailUrl(b))}" data-sgm="${esc(b.id)}" title="${esc("Abre o e-mail pronto para "+b.email)}">✉ ${ja?"Avisar de novo":"Avisar por e-mail"}</a>${ja?`<div class="mu">e-mail aberto em ${br(b.avis.em)}</div>`:""}</div>`}
 function sgInfo(){const lin=$("gLin").value.trim().toUpperCase(),d=$("gQd").value,p=lin&&d&&prodOf($("gEq").value,lin,d);
   $("gInfo").textContent=!p?"":p.on?`Atenção: nesse dia a célula está programada para produzir (${PRLAB[p.v]||p.v}).`:"Nesse dia a célula não tem produção programada."}
-function openSg(){const l=S.f.lin||"";$("gLin").value=l;$("gEq").innerHTML=eqOpts(l,S.f.eq||"");$("gQd").min=today;$("gQd").value="";$("gSol").value="";$("gAut").value=ZU;$("gDesc").value="";$("gWarn").textContent="";sgInfo();$("dlgSg").showModal()}
+function openSg(){const l=S.f.lin||"";$("gLin").value=l;$("gEq").innerHTML=eqOpts(l,S.f.eq||"");$("gQd").min=today;$("gQd").value="";$("gSol").value="";$("gMail").value="";$("gAut").value=ZU+(ZN?" - "+ZN:"");$("gDesc").value="";$("gWarn").textContent="";sgInfo();$("dlgSg").showModal()}
 $("gLin").addEventListener("change",()=>{$("gLin").value=$("gLin").value.trim().toUpperCase();$("gEq").innerHTML=eqOpts($("gLin").value,"");sgInfo()});
 $("gEq").addEventListener("change",sgInfo);$("gQd").addEventListener("change",sgInfo);
 $("sgX").onclick=$("sgCan").onclick=()=>$("dlgSg").close();
 $("fmSg").addEventListener("submit",e=>{e.preventDefault();const lin=$("gLin").value.trim().toUpperCase(),sap=$("gEq").value,desc=$("gDesc").value.trim(),solic=$("gSol").value.trim(),eq=EQ.find(x=>x[0]===sap),le=EQ.find(x=>x[1]===lin);
   if(!le&&!eq){$("gWarn").textContent="Linha não encontrada. Escolha uma da lista.";return}
   if(!solic){$("gWarn").textContent="Informe quem está solicitando.";return}
+  if(!$("gMail").checkValidity()){$("gWarn").textContent="Confira o e-mail do solicitante.";return}
   if(desc.length<15){$("gWarn").textContent=`Detalhe mais: a descrição tem ${desc.length} de no mínimo 15 caracteres.`;return}
-  const b={id:"s"+Date.now().toString(36)+Math.random().toString(36).slice(2,6),prod:true,status:"Sugestão",autor:ZU,solic,quando:$("gQd").value,data:today,linha:lin,sap,equip:sap?(eq?eq[2]:""):"Geral",bu:(eq||le)[3],desc,sdesc:desc,acao:"",urg:"Próxima parada",tipo:"Mecânico",mat:"",compra:false,rc:"",origem:"Produção",ident:solic,nota:"",horas:null,ativ:"",obs:"",motivo:""};
+  const b={id:"s"+Date.now().toString(36)+Math.random().toString(36).slice(2,6),prod:true,status:"Sugestão",autor:ZU,autorNome:ZN,solic,email:$("gMail").value.trim(),quando:$("gQd").value,data:today,linha:lin,sap,equip:sap?(eq?eq[2]:""):"Geral",bu:(eq||le)[3],desc,sdesc:desc,acao:"",urg:"Próxima parada",tipo:"Mecânico",mat:"",compra:false,rc:"",origem:"Produção",ident:solic,nota:"",horas:null,ativ:"",obs:"",motivo:""};
   BL.push(b);putBl(b);SGF="pend";$("dlgSg").close();render();flash("Sugestão enviada")});
 let TRS=null;
 function sgAcao(k,b){if(!b)return;if(k==="ok"){openBl(b);return}
@@ -955,6 +966,7 @@ $("view").addEventListener("click",e=>{
   const sd=e.target.closest("table.board thead th[data-dd]");if(sd){SELD=SELD===sd.dataset.dd?null:sd.dataset.dd;try{SELD?sessionStorage.setItem("pbSelDia",SELD):sessionStorage.removeItem("pbSelDia")}catch(x){}markSel();return}
   if(e.target.id==="addSg"){openSg();return}
   if(PRODU)return;
+  const sm=e.target.closest("[data-sgm]");if(sm){const b=BL.find(x=>x.id===sm.dataset.sgm);setTimeout(()=>{b.avis={k:sgMk(b),em:today};putBl(b);render()},400);return}
   const so=e.target.closest("[data-sgo]");if(so){const[k,id]=so.dataset.sgo.split("|");sgAcao(k,BL.find(b=>b.id===id));return}
   if(e.target.closest("[data-gosg]")){SGF="pend";S.view="sg";savePref();render();return}
   const es=e.target.closest("[data-esc]");if(es){openEsc(MO.find(m=>m.id===es.dataset.esc));return}
@@ -1039,7 +1051,7 @@ FB.then(F=>F.onAuthStateChanged(F.auth,async u=>{const nl=++LOGN;
   /* contas antigas (nome.sobrenome) não valem mais: sai e pede o código Z */
   if(u&&!/^z\d+@/.test(u.email||"")){F.signOut(F.auth);$("lgErr").textContent="O acesso agora é pelo código Z. Use “Primeiro acesso” para criar sua senha.";return}
   const z=u?u.email.split("@")[0]:"",pr=!!u&&await liberadoU(z,LIBP);if(nl!==LOGN)return;
-  subs.forEach(f=>{try{f()}catch(e){}});subs=[];PRODU=pr;ZU=z.toUpperCase();
+  subs.forEach(f=>{try{f()}catch(e){}});subs=[];PRODU=pr;ZU=z.toUpperCase();ZN="";
   if(!u){db=null;live=false;MO=[];AT=[];AUS=[];BL=[];$("login").hidden=false;$("sair").hidden=true;$("lgPass").value="";render();return}
   $("login").hidden=true;$("sair").hidden=false;$("sair").textContent="Sair ("+u.email.split("@")[0].toUpperCase()+")";
   db=fbAdapter(F);startSync();
@@ -1047,6 +1059,7 @@ FB.then(F=>F.onAuthStateChanged(F.auth,async u=>{const nl=++LOGN;
 function startSync(){
   clearTimeout(tmo);tmo=setTimeout(()=>{if(!live){$("banner").hidden=false;$("banner").textContent="O banco compartilhado está demorando para responder. Recarregue a página se a programação não aparecer.";}},10000);
   const on=(col,fn)=>{HAND[col]=l=>{fn(overlay(col,l));live=true;fillSelects();render()};subs.push(db.collection(col).onSnapshot(s=>{clearTimeout(tmo);$("banner").hidden=true;HAND[col](s.docs.map(d=>d.data()))},err=>{$("banner").hidden=false;$("banner").textContent="Erro ao ler o banco: "+(err&&err.message||err)}))};
+  subs.push(db.doc("config/nome-"+ZU).onSnapshot(s=>{ZN=s.exists?String(s.data().nome||""):"";if($("dlgSg").open)$("gAut").value=ZU+(ZN?" - "+ZN:"")},()=>{}));
   if(!PRODU)on("mo",l=>{MO=l.map(m=>({...m,periodos:(m.periodos||[]).map(p=>({...p}))}))});
   if(!PRODU)on("aus",l=>{AUS=l.map(a=>({...a,dias:[...(a.dias||[])]}))});
   on("backlog",l=>{BL=l.map(b=>({...b}))});
@@ -1079,6 +1092,7 @@ window.planboard=(()=>{
       const x=completar(c,{...cp(DEF[c]||{}),...cp(obj),id});k.get().push(x);k.put(x);return ok(c,x)},
     apagar(c,id){const k=C(c);if(!k.del)throw new Error("Técnicos não são apagados: use atualizar(\"mo\",id,{ativo:false})");
       if(!k.get().some(x=>x.id===id))throw new Error(c+"/"+id+" não existe");k.set(k.get().filter(x=>x.id!==id));k.del(id);fillSelects();render();return true},
+    definirNome:async(z,nome)=>{if(!db)throw new Error("Não está logado no PlanBoard.");if(!/^Z\d+$/.test(z))throw new Error("Código Z inválido");await db.doc("config/nome-"+z).set({nome:String(nome).trim()});return z},
     equipamento:sap=>EQ.filter(e=>e[0]===String(sap)).map(e=>({sap:e[0],linha:e[1],equip:e[2],bu:e[3]}))
   }})();
 /* Importação única dos dados que estavam no artefato do Claude: no console, planboardImportar(objetoDoJSON) */
