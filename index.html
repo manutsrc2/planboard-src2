@@ -695,9 +695,9 @@ function sgMailUrl(b){const s=sgSt(b)[0],a=b.ativ&&AT.find(x=>x.id===b.ativ),ds=
 function sgMail(b){if(!b.email||(b.status==="Sugestão"&&!b.motivo))return "";const ja=b.avis&&b.avis.k===sgMk(b);
   return `<div style="margin-top:6px"><a class="btn" style="min-height:34px;display:inline-flex;align-items:center;text-decoration:none;color:inherit" href="${esc(sgMailUrl(b))}" data-sgm="${esc(b.id)}" title="${esc("Abre o e-mail pronto para "+b.email)}">✉ ${ja?"Avisar de novo":"Avisar por e-mail"}</a>${ja?`<div class="mu">e-mail aberto em ${br(b.avis.em)}</div>`:""}</div>`}
 function sgInfo(){const lin=$("gLin").value.trim().toUpperCase(),sap=$("gEq").value,d=$("gQd").value,p=lin&&d&&prodOf(sap,lin,d),m=[];
-  if(p)m.push(p.on?`<div style="color:light-dark(#b35c00,#ffb15c)">⚠ Nesse dia a célula está programada para produzir (${esc(PRLAB[p.v]||p.v)}).</div>`:`<div>Nesse dia a célula não tem produção programada.</div>`);
+  if(p)m.push(p.on?`<div style="color:var(--bad);font-weight:600">⚠ Nesse dia a célula está programada para produzir (${esc(PRLAB[p.v]||p.v)}).</div>`:`<div>Nesse dia a célula não tem produção programada.</div>`);
   if(lin&&d){const l=AT.filter(a=>a.linha===lin&&a.status!=="Concluída"&&atDias(a).includes(d)),nm=a=>esc((a.desc||a.tipo||"")+(a.ext?" ("+a.ext+")":"")),eq=sap?l.filter(a=>a.sap===sap):l,ou=sap?l.filter(a=>a.sap!==sap):[];
-    if(eq.length)m.push(`<div style="color:light-dark(#b35c00,#ffb15c);font-weight:600">⚠ ${sap?"Esse equipamento":"Essa linha"} já tem atividade programada em ${br(d)}: ${eq.map(a=>(sap?"":esc(a.sap||"geral")+" · ")+nm(a)).join("; ")}.</div>`);
+    if(eq.length)m.push(`<div style="color:var(--bad);font-weight:600">⚠ ${sap?"Esse equipamento":"Essa linha"} já tem atividade programada em ${br(d)}: ${eq.map(a=>(sap?"":esc(a.sap||"geral")+" · ")+nm(a)).join("; ")}.</div>`);
     if(ou.length)m.push(`<div>Na mesma linha, em ${br(d)}: ${ou.map(a=>esc(a.sap||"geral")+" · "+nm(a)).join("; ")}.</div>`);
     if(!l.length)m.push(`<div>Nenhuma atividade de manutenção programada nessa linha em ${br(d)}.</div>`)}
   $("gInfo").innerHTML=m.join("")}
