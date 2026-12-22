@@ -207,6 +207,8 @@ dialog::backdrop{background:#0b111bb3}
       <div class="s4" id="cnTx" style="font-size:15px"></div>
       <label class="s4">Motivo do cancelamento (opcional)<textarea id="cnMot" rows="3" maxlength="200" placeholder="Ex.: falta de peça, máquina não liberada pela produção"></textarea></label>
       <div class="s4 dias" id="cnInf"></div>
+      <label class="s4 chk" id="cnBlL"><input type="checkbox" id="cnBl"> Copiar para o backlog</label>
+      <div class="s4 dias" id="cnBlI"></div>
     </div>
     <div class="df"><button type="button" class="btn" id="cnVol">Voltar</button><button class="btn bad" id="cnOk">Confirmar cancelamento</button></div>
   </form>
@@ -951,7 +953,7 @@ function openDlg(a,pre){if(PRODU)return;
   $("aLin").value=lin;$("aEq").innerHTML=eqOpts(lin,a?.sap||pre?.sap||"");$("aBu").value=a?.bu||"";
   $("aDesc").value=a?.desc||"";$("aTipo").innerHTML=TIPOS.map(t=>`<option${t===(a?.tipo||"Preventiva")?" selected":""}>${t}</option>`).join("");
   $("aOrd").value=a?.ordem||"";$("aHrs").value=a?.horas??CFG.horas;$("aSt").value=a?.status||"Programada";$("aExt").value=a?.ext||"";$("aObs").value=a?.obs||"";
-  CNM={};CNOK=false;CXS=new Set(a?.canc||[]);ATS=new Set(a?.atr||[]);COM={...(a?.com||{})};SPD=JSON.parse(JSON.stringify(a?.supd||{}));$("aCanA").hidden=!a;$("aCanA").textContent=a?.status==="Cancelada"?"↺ Reativar atividade":"✕ Cancelar atividade";const du=[...new Set([...(a?.dias||[]),...CXS])].sort(),dd=du.length?du:[d0];$("aIni").value=dd[0];$("aFim").value=dd[dd.length-1];
+  CNM={};CNB={};CNT=null;CNOK=false;CXS=new Set(a?.canc||[]);ATS=new Set(a?.atr||[]);COM={...(a?.com||{})};SPD=JSON.parse(JSON.stringify(a?.supd||{}));$("aCanA").hidden=!a;$("aCanA").textContent=a?.status==="Cancelada"?"↺ Reativar atividade":"✕ Cancelar atividade";const du=[...new Set([...(a?.dias||[]),...CXS])].sort(),dd=du.length?du:[d0];$("aIni").value=dd[0];$("aFim").value=dd[dd.length-1];
   $("aSab").checked=dd.some(d=>pd(d).getDay()===6);$("aDom").checked=dd.some(d=>pd(d).getDay()===0||isHol(d));
   if(a&&du.length)S.edit._g={i:dd[0],f:dd[dd.length-1],s:$("aSab").checked,d:$("aDom").checked,dias:du};
   if(!a&&pre?.d){const w=pd(pre.d).getDay();$("aSab").checked=w===6;$("aDom").checked=w===0||isHol(pre.d)}
@@ -964,14 +966,23 @@ $("aEq").addEventListener("change",()=>{autoBu();dlgMo()});
 ["aIni","aFim","aSab","aDom","aHrs","aOrd","aExt"].forEach(id=>$(id).addEventListener("change",dlgMo));
 $("aCx").addEventListener("input",e=>{const d=e.target.dataset.cm;if(d)COM[d]=e.target.value});
 /* motivo do cancelamento: abre sempre que um dia ou a atividade inteira é cancelada; o texto vai para a anotação do dia (a.com) */
-let CNF=null,CNOK=false,CNM={};
-function cnAbre(ds,toda,sim,nao){CNF={ds,sim,nao};const n=ds.length;
+/* CNB = o que copiar para o backlog quando a atividade for salva: {dia:motivo}; CNT = motivo quando é a atividade inteira */
+let CNF=null,CNOK=false,CNM={},CNB={},CNT=null;
+function cnCopia(a){const cb=a.canc.filter(d=>d in CNB),ds=CNT!==null?(a.dias.length?[...a.dias,...cb].sort():a.canc):cb;if(!ds.length)return false;
+  const mot=[...new Set([CNT,...cb.map(d=>CNB[d])].filter(Boolean))].join(" · "),ls=ds.slice(0,10).map(br).join(", ")+(ds.length>10?"…":"");
+  const b={id:"b"+Date.now().toString(36)+Math.random().toString(36).slice(2,5),data:today,linha:a.linha,sap:a.sap,equip:a.sap?a.equip:"Geral",bu:a.bu,desc:a.desc.replace(/^Backlog: /,""),acao:"",urg:"Próxima parada",tipo:"Mecânico",mat:"",compra:false,rc:"",
+    origem:(a.ordem?a.ordem+" · ":"")+"Atividade cancelada",ident:ZN||ZU,nota:"",status:"Aberto",horas:a.horas||null,ativ:"",motivo:"",obs:"Cancelado em "+br(today)+(CNT!==null?" (atividade inteira: ":" (dia: ")+ls+")"+(mot?". Motivo: "+mot:"")};
+  if(CNT!==null)b.ativAnt=a.id;/* se a atividade for reativada, este backlog volta a ficar ligado a ela */
+  BL.push(b);putBl(b);return true}
+function cnAbre(ds,toda,sim,nao){CNF={ds,sim,nao,toda};const n=ds.length,id=S.edit.id,lg=toda&&id&&BL.some(b=>blOpen(b)&&(b.ativ===id||b.ativAnt===id));
+  $("cnBl").checked=false;$("cnBlL").style.display=lg?"none":"";$("cnBlI").textContent=lg?"Essa atividade já tem um registro no backlog, que continua em aberto.":"";
   $("cnTit").textContent=toda?"Cancelar atividade":"Cancelar o dia "+br(ds[0]);
   $("cnTx").innerHTML=`<b>${esc($("aLin").value)}${$("aEq").value?" · "+esc($("aEq").value):""}</b> — ${esc($("aDesc").value)}`;
   $("cnInf").textContent=(n>1?`O motivo fica na anotação dos ${n} dias cancelados`:"O motivo fica na anotação do dia "+br(ds[0]))+(ds.some(d=>(COM[d]||"").trim())?", junto com o que já estava escrito.":".")+(toda?"":" Depois clique em Salvar na atividade.");
   $("cnMot").value="";$("dlgCn").showModal();$("cnMot").focus()}
 $("fmCn").addEventListener("submit",e=>{e.preventDefault();const m=$("cnMot").value.trim().replace(/\s+/g," ");
-  if(m)for(const d of CNF.ds){const o=(COM[d]||"").trim();COM[d]=o?o+" · "+m:m;CNM[d]={o,n:COM[d]}}cnFim("sim")});
+  if(m)for(const d of CNF.ds){const o=(COM[d]||"").trim();COM[d]=o?o+" · "+m:m;CNM[d]={o,n:COM[d]}}
+  if($("cnBl").checked){if(CNF.toda)CNT=m;else CNB[CNF.ds[0]]=m}cnFim("sim")});
 function cnFim(k){const c=CNF;CNF=null;$("dlgCn").close();if(c)c[k]()}
 $("dlgCn").addEventListener("cancel",e=>{e.preventDefault();cnFim("nao")});
 $("cnX").onclick=$("cnVol").onclick=()=>cnFim("nao");
@@ -981,7 +992,7 @@ $("aCx").addEventListener("change",e=>{const i=e.target;
   if(i.dataset.sd){const d=i.dataset.sd,v=i.value;if(v==="=")delete SPD[d];else if(v==="0")SPD[d]=[];else if(v)SPD[d]=[...(SPD[d]||[]),v];dlgMo();return}
   if(i.type!=="checkbox")return;if(i.dataset.at){i.checked?ATS.add(i.dataset.at):ATS.delete(i.dataset.at);dlgMo();return}
   const d=i.value;if(i.checked){cnAbre([d],false,()=>{CXS.add(d);dlgMo()},dlgMo);return}
-  CXS.delete(d);if(CNM[d]&&COM[d]===CNM[d].n)COM[d]=CNM[d].o;delete CNM[d];dlgMo()});
+  CXS.delete(d);if(CNM[d]&&COM[d]===CNM[d].n)COM[d]=CNM[d].o;delete CNM[d];delete CNB[d];dlgMo()});
 $("aMo").addEventListener("change",e=>{const i=e.target;if(i.checked){const o=i.closest(".mrow").querySelector(i.classList.contains("exk")?".spk":".exk");if(o)o.checked=false}dlgMo()});
 $("dX").onclick=$("aCan").onclick=()=>$("dlg").close();
 $("fmA").addEventListener("submit",e=>{e.preventDefault();
@@ -997,8 +1008,9 @@ $("fmA").addEventListener("submit",e=>{e.preventDefault();
   if(S.blLink){const b=BL.find(x=>x.id===S.blLink);if(b){b.ativ=a.id;if(["Aberto","Nota SAP criada","Aguardando material"].includes(b.status))b.status="Programado";putBl(b)}S.blLink=null}
   if(a.status==="Concluída")for(const b of BL)if(b.ativ===a.id&&blOpen(b)){b.status="Concluído";putBl(b)}
   if(a.status==="Cancelada"||!dias.length)blSolta(a.id);else blReata(a.id);
+  const cp=cnCopia(a);CNB={};CNT=null;
   $("dlg").close();render();{const vis=days(),fora=dias.length&&!dias.some(d=>vis.includes(d)),dt=d=>br(d)+"/"+d.slice(0,4);
-    flash((i>=0?(a.status==="Cancelada"?"Atividade cancelada":"Atividade atualizada"):"Atividade lançada")+(a.status!=="Cancelada"&&dias.length&&(i<0||fora)?" para "+dt(dias[0])+(dias.length>1?" a "+dt(dias[dias.length-1]):""):"")+(fora&&a.status!=="Cancelada"?" — fora do período que está na tela":""))}
+    flash((i>=0?(a.status==="Cancelada"?"Atividade cancelada":"Atividade atualizada"):"Atividade lançada")+(a.status!=="Cancelada"&&dias.length&&(i<0||fora)?" para "+dt(dias[0])+(dias.length>1?" a "+dt(dias[dias.length-1]):""):"")+(fora&&a.status!=="Cancelada"?" — fora do período que está na tela":"")+(cp?" · copiada para o backlog":""))}
   if(lk&&a.status!=="Cancelada")mlAbre(BL.find(x=>x.id===lk&&x.ativ===a.id));
 });
 $("aDel").onclick=()=>{const id=S.edit.id,old=AT.find(a=>a.id===id);AT=AT.filter(a=>a.id!==id);delAt(id);blSolta(id);$("dlg").close();render();flash("Atividade excluída",()=>{AT.push(old);putAt(old);blReata(id);render()})};
