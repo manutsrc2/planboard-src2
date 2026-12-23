@@ -399,6 +399,21 @@ body.prtad .top,body.prtad .kpis,body.prtad .filt,body.prtad .tabs,body.prtad .t
 body.prtad{background:#fff;color-scheme:light;-webkit-print-color-adjust:exact;print-color-adjust:exact}body.prtad .view{margin:0;border:0;box-shadow:none;overflow:visible;border-radius:0}body.prtad .ad{padding:0}body.prtad .adr button,body.prtad .adk,body.prtad .adb,body.prtad .ad tr{break-inside:avoid}body.prtad .ad h3{break-after:avoid}body.prtad .adr button{padding:4px}body.prtad .abar{height:13px}
 @media print{@page{size:A4 landscape;margin:10mm}body.prtad .adk{grid-template-columns:1fr 1.4fr}}
 </style>
+<style>
+.plsw{display:flex;align-items:center;justify-content:flex-end;gap:10px;padding:10px 14px;border-bottom:1px solid var(--ln);font-size:14px;font-weight:600;color:var(--mut)}.plsw .on{color:var(--ink)}
+#plSw{position:relative;width:64px;height:32px;padding:0;border:1px solid light-dark(#8f9bad,#5a6678);border-radius:9px;background:light-dark(#cfd6e0,#0d1118);box-shadow:inset 0 2px 5px #0004;transition:background .16s}
+#plSw i{position:absolute;top:2px;left:2px;width:30px;height:26px;border-radius:7px;border:1px solid light-dark(#a9b3c2,#6d7a8e);background:repeating-linear-gradient(90deg,transparent 0 3px,#0003 3px 4px) center/12px 12px no-repeat,linear-gradient(light-dark(#fff,#5b687c),light-dark(#e2e7ee,#3b4657));box-shadow:0 1px 3px #0006;transition:transform .16s}
+#plSw[aria-checked=true]{background:var(--zf)}#plSw[aria-checked=true] i{transform:translateX(28px)}
+.pl{padding:14px}.pl .mu{color:var(--mut)}.plt{display:flex;gap:12px 20px;align-items:end;flex-wrap:wrap}.plt p{margin:0;font-size:15px;flex:1;min-width:240px}.plt label{display:grid;font-size:12px;color:var(--mut)}.plt select{min-height:40px;border:1px solid var(--ln);border-radius:8px;background:var(--pn);color:var(--ink);padding:0 8px;font-size:15px}
+.plg{display:flex;flex-wrap:wrap;gap:6px 16px;align-items:center;margin:10px 0;font-size:13px}.plg span{display:inline-flex;align-items:center;gap:6px}.plg i{width:20px;height:14px;border-radius:3px;background:var(--hf);border:1px solid var(--hb)}
+.pl svg{display:block;width:100%;min-width:1000px;height:auto;font-family:Manrope,sans-serif}.pl svg text{text-anchor:middle;dominant-baseline:central;font-weight:600;pointer-events:none}
+.pb{fill:light-dark(#eef1f5,#1c232e)}.par{fill:none;stroke:light-dark(#b9c2cf,#3f4b5d);stroke-width:.7;stroke-dasharray:3 2}.pl svg .pa{fill:var(--mut);font-weight:500}.pl svg .pll{fill:var(--mut);font-weight:700}
+.h0{--hf:var(--pn);--ht:var(--mut);--hb:light-dark(#b9c2cf,#465266)}
+.h1{--hf:light-dark(#fde3d3,#4a2a1a);--ht:light-dark(#0f1b2d,#fff);--hb:light-dark(#e3a582,#7a4a30)}.h2{--hf:light-dark(#fbbd98,#7a3c1a);--ht:light-dark(#0f1b2d,#fff);--hb:light-dark(#dd8f60,#9c5530)}.h3{--hf:light-dark(#f08c55,#ab521c);--ht:light-dark(#0f1b2d,#fff);--hb:light-dark(#cf6a32,#c96a30)}.h4{--hf:light-dark(#bf4a10,#e67e3c);--ht:light-dark(#fff,#0f1b2d);--hb:light-dark(#9a3a0b,#f39a60)}.h5{--hf:light-dark(#862c04,#ffb886);--ht:light-dark(#fff,#0f1b2d);--hb:light-dark(#6a2203,#ffd0ae)}
+.pc rect{fill:var(--hf);stroke:var(--hb);stroke-width:.7}.pl svg .pc text{fill:var(--ht)}.pl svg .pc .pn{font-weight:800}.pc[data-pc]{cursor:pointer}.pc[data-pc]:hover rect,.pc.on rect,.pc:focus-visible rect{stroke:var(--ink);stroke-width:2}.pc:focus{outline:none}
+.plf{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:12px;font-size:14px}.plf button{min-height:34px;padding:0 12px;border-radius:8px;border:1px solid var(--hb);background:var(--hf);color:var(--ht);font-weight:600}.plf button.on{box-shadow:0 0 0 2px var(--ink)}
+.pld{display:flex;align-items:center;gap:12px;padding:12px 14px;border-top:1px solid var(--ln)}.pld h3{margin:0;font-size:18px;flex:1}.pld small{font:500 14px Manrope,sans-serif;color:var(--mut)}
+</style>
 <div id="login">
   <form id="fmLogin" autocomplete="on">
     <h2>PlanBoard SRC2</h2>
@@ -440,8 +455,8 @@ const tipoCls=t=>"t-"+(t||"Preventiva").split(" ")[0];
 const today=ymd(new Date());
 const monday=d=>{const x=new Date(d);const w=(x.getDay()+6)%7;return add(x,-w)};
 S.start=monday(new Date());
-try{const p=JSON.parse(localStorage.getItem("progSRC2")||"{}");if(p.span)S.span=p.span;if(p.view)S.view=p.view;if(p.f)Object.assign(S.f,p.f)}catch(e){}
-const savePref=()=>{try{localStorage.setItem("progSRC2",JSON.stringify({span:S.span,view:S.view,f:S.f}))}catch(e){}};
+try{const p=JSON.parse(localStorage.getItem("progSRC2")||"{}");if(p.span)S.span=p.span;if(p.view)S.view=p.view;S.pl=!!p.pl;if(p.f)Object.assign(S.f,p.f)}catch(e){}
+const savePref=()=>{try{localStorage.setItem("progSRC2",JSON.stringify({span:S.span,view:S.view,f:S.f,pl:!!S.pl}))}catch(e){}};
 
 /* ---------- calendário de trabalho ---------- */
 const isPonte=d=>(CFG.pontes||[]).includes(d);
@@ -585,7 +600,9 @@ function render(){
   document.querySelectorAll(".tabs button").forEach(b=>b.setAttribute("aria-selected",b.dataset.v===S.view));
   const v=$("view");
   if(!live&&!MO.length){v.innerHTML=`<div class="empty">${db?"Carregando programação…":"Sem conexão com o banco compartilhado."}</div>`;return}
-  v.innerHTML=({ad:vAd,an:vAn,sg:vSg,mo:vMo,eq:vEq,pe:vPe,tu:vTu,cf:vCf,op:vOp,bl:vBl,au:vAu,ca:vCal,eqp:vEqp,pr:vPr})[S.view](ds,mv,av,cfP);
+  const VW={ad:vAd,an:vAn,sg:vSg,mo:vMo,eq:vEq,pe:vPe,tu:vTu,cf:vCf,op:vOp,bl:vBl,au:vAu,ca:vCal,eqp:vEqp,pr:vPr},rol=v.querySelector(".pl .scroll")?.scrollLeft||0;
+  v.innerHTML=PLT&&PLV[S.view]?plSw()+(S.pl?vPl(VW,ds,mv,av,cfP):VW[S.view](ds,mv,av,cfP)):VW[S.view](ds,mv,av,cfP);
+  if(rol){const x=v.querySelector(".pl .scroll");if(x)x.scrollLeft=rol}
   markSel();if(!PRODU)document.querySelectorAll("#view table.board td .chip[data-ed]:not(.cx)").forEach(c=>c.draggable=true);
 }
 let SELD=null;try{SELD=sessionStorage.getItem("pbSelDia")}catch(e){}
@@ -687,13 +704,61 @@ function vTu(ds,mv,av){
   for(const x of st){h+=`<tr><th>${esc(x.lab)}</th>`+ds.map(d=>{const l=load(x.g,[d],A,av);const p=l.c?l.a/l.c:(l.a?2:0);const bg=l.c===0&&!l.a?"var(--off)":p>1?"var(--bad)":`color-mix(in srgb,var(--zf) ${Math.round(Math.min(p,1)*85)}%,transparent)`;return `<td style="background:${bg};color:${p>.55?"#fff":"inherit"}" title="${l.a}/${l.c} h">${l.c||l.a?Math.round(p*100)+"%":"–"}</td>`}).join("")+`</tr>`}
   return h+`</table></div>`;
 }
-function vCf(ds,mv,av,cfP){
+function cfFil(cfP,mv,av){
   if(S.f.ori)cfP=cfP.filter(c=>c.a.some(id=>av.has(id)));
   if(S.f.mo||S.f.esp||S.f.tur||S.f.reg){const ms=new Set(mv.map(m=>m.id));cfP=cfP.filter(c=>c.mo?ms.has(c.mo):c.a.some(id=>av.has(id)))}
-  if(!cfP.length)return `<div class="empty">Nenhum conflito no período. 👍</div>`.replace(" 👍","");
+  return cfP}
+function vCf(ds,mv,av,cfP){
+  cfP=cfFil(cfP,mv,av);
+  if(!cfP.length)return `<div class="empty">Nenhum conflito no período.</div>`;
   const A=ATm();
   return `<div class="scroll"><table class="board" style="width:100%"><thead><tr><th style="text-align:left;padding:8px">Data</th><th style="text-align:left;padding:8px">Tipo</th><th style="text-align:left;padding:8px">O que acontece</th><th style="text-align:left;padding:8px">Atividades</th></tr></thead><tbody>${cfP.map(c=>`<tr><td style="padding:8px;white-space:nowrap">${WD[pd(c.d).getDay()]} ${br(c.d)}</td><td style="padding:8px"><b style="color:${c.tipo==="Escala"||c.tipo==="Ausência"?"var(--warn)":"var(--bad)"}">${c.tipo}</b></td><td style="padding:8px">${esc(c.txt)}</td><td style="padding:8px">${c.a.map(id=>A[id]?`<button type="button" class="chip ${tipoCls(A[id].tipo)}" style="max-width:240px;display:inline-block;width:auto;margin:2px" data-ed="${esc(id)}">${esc(A[id].linha+" "+A[id].sap+" · "+A[id].desc)}</button>`:"").join("")}</td></tr>`).join("")}</tbody></table></div>`;
 }
+/* ---------- planta (mapa de calor por célula) ----------
+   O desenho vem de config/planta {j:JSON}: fica no banco, atrás do login, nunca neste arquivo. */
+let PLT=null,PCS="",PCV="";
+const PLV={eq:["atividade","atividades"],an:["anotação","anotações"],cf:["conflito","conflitos"],bl:["backlog","backlogs"]};
+const plN=n=>n+" "+PLV[S.view][n===1?0:1];
+const plSw=()=>`<div class="plsw"><span class="${S.pl?"":"on"}">Lista</span><button type="button" role="switch" id="plSw" aria-checked="${!!S.pl}" aria-label="Ver na planta"><i></i></button><span class="${S.pl?"on":""}">Planta</span></div>`;
+/* itens da aba atual por célula: {célula:[resumos]}. Um conflito que envolve duas células conta nas duas. */
+function plItens(ds,mv,av,cfP){const o={},A=ATm(),inP=new Set(ds),pt=(l,x)=>(o[l||"Sem célula"]=o[l||"Sem célula"]||[]).push(x);let n=0;
+  if(S.view==="eq")for(const a of AT){if(av.has(a.id)&&(a.dias||[]).concat(a.canc||[]).some(d=>inP.has(d))){n++;pt(a.linha,(a.sap||"geral")+" · "+(a.desc||a.tipo||""))}}
+  if(S.view==="an")for(const x of anData(ds,av)){n++;pt(x.a.linha,br(x.d)+" · "+String(x.tx).slice(0,60))}
+  if(S.view==="cf")for(const c of cfFil(cfP,mv,av)){n++;for(const l of new Set(c.a.map(id=>A[id]?.linha)))pt(l,br(c.d)+" · "+c.tipo)}
+  if(S.view==="bl")for(const b of blLst(BL.filter(b=>!isSug(b)&&blMatch(b)))){n++;pt(b.linha,(b.urg?b.urg+" · ":"")+String(b.desc||"").slice(0,60))}
+  return{o,n}}
+/* quebra o texto em linhas que cabem na largura (medida aproximada) */
+function plQb(s,w,f){const c=Math.max(4,Math.floor(w/(f*.55))),l=[];for(const p of s.split(" ")){const u=l[l.length-1];if(u!==undefined&&(u+" "+p).length<=c)l[l.length-1]=u+" "+p;else l.push(p)}return l}
+function plTx(s,x,y,f,cl){const l=s;return l.map((q,i)=>`<text class="${cl}" x="${x}" y="${(y+(i-(l.length-1)/2)*f*1.12).toFixed(1)}" font-size="${f}">${esc(q)}</text>`).join("")}
+function vPl(VW,ds,mv,av,cfP){
+  if(PCV!==S.view){PCV=S.view;PCS=""}
+  const{o,n}=plItens(ds,mv,av,cfP),mx=Math.max(0,...Object.values(o).map(l=>l.length)),q=mx>5?5:mx;
+  /* até 5 itens: uma cor por quantidade; acima disso, 5 faixas iguais */
+  const fx=k=>mx>5?Math.ceil(k/mx*5):k,cor=k=>k?(q<5?[0,[4],[2,4],[1,3,5],[1,2,4,5]][q][fx(k)-1]:fx(k)):0;
+  const no=new Set(PLT.celulas.map(c=>c.k)),fora=Object.keys(o).filter(k=>!no.has(k)).sort(),cs=Object.keys(o).filter(k=>k!=="Sem célula"),nc=cs.length;
+  const top=cs.sort((a,b)=>o[b].length-o[a].length||a.localeCompare(b)).slice(0,3);
+  const per=S.view==="bl"?"":` de ${br(ds[0])} a ${br(ds[ds.length-1])}`;
+  const fil=S.view==="bl"?`<label>Mostrar<select id="blF">${[["abertos","Abertos"],["todos","Todos"]].concat(BST.map(s=>[s,s])).map(([v,t])=>`<option value="${esc(v)}"${v===BLF?" selected":""}>${esc(t)}</option>`).join("")}</select></label>`:"";
+  const tip=(k,nm)=>{const l=o[k]||[];return k+(nm?" · "+nm:"")+"\n"+(l.length?plN(l.length)+"\n"+l.slice(0,6).map(x=>"• "+x).join("\n")+(l.length>6?`\n… e mais ${l.length-6}`:""):"nada aqui"+per)};
+  const[X,Y,W,H]=PLT.caixa;
+  let g=PLT.blocos.map(([x,y,w,h])=>`<rect class="pb" x="${x}" y="${y}" width="${w}" height="${h}" rx="3"/>`).join("");
+  g+=PLT.areas.map(({n:s,r:[x,y,w,h]})=>{const ex=/^(Expedi|Estoque)/.test(s),v=h>w*1.6,f=6.5,cx=x+w/2,cy=y+h/2,t=plTx(plQb(s,v?h:w,f),cx,cy,f,"pa");
+    return(ex?"":`<rect class="par" x="${x}" y="${y}" width="${w}" height="${h}" rx="2"/>`)+(v?`<g transform="rotate(-90 ${cx} ${cy})">${t}</g>`:t)}).join("");
+  g+=PLT.letras.map(l=>`<text class="pll" x="${l.p[0]}" y="${l.p[1]}" font-size="9">${esc(l.n)}</text>`).join("");
+  g+=PLT.celulas.map(c=>{const[x,y,w,h]=c.r,k=(o[c.k]||[]).length,m=Math.min(h,w*1.1),fc=m<21?7:8.5,fn=k?Math.min(20,Math.max(9.5,m*.42)):0,cy=y+h/2;
+    const alt=fn?(fc+fn)*.98:0,yc=fn?cy-alt/2+fc*.5:cy,yn=cy+alt/2-fn*.45;
+    return `<g class="pc h${cor(k)}${PCS===c.k?" on":""}"${k?` role="button" tabindex="0" data-pc="${esc(c.k)}" aria-label="${esc(c.k+", "+plN(k))}"`:""}><title>${esc(tip(c.k,c.n))}</title><rect x="${x}" y="${y}" width="${w}" height="${h}" rx="2.5"/><text x="${x+w/2}" y="${yc.toFixed(1)}" font-size="${fc}">${esc(c.k)}</text>${k?`<text class="pn" x="${x+w/2}" y="${yn.toFixed(1)}" font-size="${fn.toFixed(1)}">${k}</text>`:""}</g>`}).join("");
+  const lg=mx?Array.from({length:q},(_,i)=>{const a=mx>5?Math.floor(i*mx/5)+1:i+1,b=mx>5?Math.floor((i+1)*mx/5):i+1;return `<span><i class="h${cor(b)}"></i>${a===b?a:a+" a "+b}</span>`}).join(""):"";
+  let h=`<div class="pl"><div class="plt"><p>${n?`<b>${plN(n)}</b> em <b>${nc} ${nc===1?"célula":"células"}</b>${per}. ${top.length?"Mais concentradas: ":""}${top.map(k=>`<b>${esc(k)}</b> (${o[k].length})`).join(", ")}${top.length?".":""}${S.view==="cf"&&Object.values(o).reduce((s,l)=>s+l.length,0)>n?" Um conflito entre duas células aparece nas duas.":""}`:`Nenhum item${per} com esses filtros.`}</p>${fil}</div>
+  <div class="plg">${lg?`<span class="mu">${PLV[S.view][1][0].toUpperCase()+PLV[S.view][1].slice(1)} por célula:</span>${lg}`:""}<span><i class="h0"></i>nenhum</span>${n?`<span class="mu">Clique numa célula colorida para ver os itens dela.</span>`:""}</div>
+  <div class="scroll"><svg viewBox="${X} ${Y} ${W} ${H}" role="group" aria-label="Planta da SRC2 com a quantidade de ${PLV[S.view][1]} em cada célula">${g}</svg></div>`;
+  if(fora.length)h+=`<div class="plf"><span class="mu">Fora do desenho:</span>${fora.map(k=>`<button type="button" class="h${cor(o[k].length)}${PCS===k?" on":""}" data-pc="${esc(k)}" title="${esc(tip(k,""))}">${esc(k)} <b>${o[k].length}</b></button>`).join("")}</div>`;
+  h+=`</div>`;
+  if(PCS){const k=PCS,l=o[k]||[],nm=(PLT.celulas.find(c=>c.k===k)||{}).n,lin=S.f.lin,q=k==="Sem célula"?"":k;
+    h+=`<div class="pld" id="plD"><h3>${esc(k)}${nm?` <small>${esc(nm)}</small>`:""} · ${l.length?plN(l.length):"nenhum item"}</h3><button type="button" class="btn" id="plX">Fechar</button></div>`;
+    if(l.length&&q){const A=ATm();S.f.lin=q;try{h+=VW[S.view](ds,mv,new Set([...av].filter(id=>A[id]?.linha===q)),cfP.filter(c=>c.a.some(id=>A[id]?.linha===q)),true)}finally{S.f.lin=lin}}}
+  return h}
+const plSel=k=>{PCS=PCS===k?"":k;render();document.querySelector(`#view [data-pc="${CSS.escape(k)}"]`)?.focus({preventScroll:true});if(PCS)$("plD")?.scrollIntoView({block:"nearest",behavior:matchMedia("(prefers-reduced-motion:reduce)").matches?"auto":"smooth"})};
 /* ---------- andamento ---------- */
 let ADT="tudo",ADG="cel";
 const adN=h=>(Math.round(h*10)/10).toLocaleString("pt-BR")+" h";
@@ -729,8 +794,9 @@ function anData(ds,av){const inP=new Set(ds),out=[];
     const ob=String(a.obs||"").split(/\n/).filter(l=>!/^\s*Respons[aá]vel:[^.;]*$/i.test(l)).join("\n").trim();
     if(ob&&ad.some(d=>inP.has(d)))out.push({a,d:ad.find(d=>inP.has(d)),tx:ob,k:"geral",ad})}
   return out.sort((x,y)=>x.d.localeCompare(y.d)||(x.k==="dia"?0:1)-(y.k==="dia"?0:1)||(x.a.linha+x.a.sap).localeCompare(y.a.linha+y.a.sap))}
-function vAn(ds,mv,av){const l=anData(ds,av),moN=Object.fromEntries(MO.map(m=>[m.id,m.curto])),nm=id=>moN[id]||id;
-  const top=`<div style="padding:10px 14px;font-size:13px;color:var(--mut)">Anotações do dia e observações das atividades com dias entre <b>${br(ds[0])}</b> e <b>${br(ds[ds.length-1])}</b> (período do cabeçalho; os filtros também valem). Clique na linha para abrir a atividade.</div>`;
+function vAn(ds,mv,av,cfP,so){const l=anData(ds,av),moN=Object.fromEntries(MO.map(m=>[m.id,m.curto])),nm=id=>moN[id]||id;
+  let top=`<div style="padding:10px 14px;font-size:13px;color:var(--mut)">Anotações do dia e observações das atividades com dias entre <b>${br(ds[0])}</b> e <b>${br(ds[ds.length-1])}</b> (período do cabeçalho; os filtros também valem). Clique na linha para abrir a atividade.</div>`;
+  if(so)top="";
   if(!l.length)return top+`<div class="empty">Nenhuma anotação no período com esses filtros.</div>`;
   return top+`<div class="scroll" style="max-height:72vh"><table class="an" style="width:100%;border-collapse:collapse;font-size:14px"><thead><tr><th>Dia</th><th>Linha · equipamento</th><th>Atividade</th><th>Quem</th><th>Anotação</th></tr></thead><tbody>${l.map(x=>{const a=x.a,w=WD[pd(x.d).getDay()];
     const st=x.k==="dia"?(a.status==="Cancelada"||(a.canc||[]).includes(x.d)?` <span style="color:var(--bad);font-weight:600">cancelado</span>`:isAtr(a,x.d)?` <span style="color:light-dark(#b35c00,#ffb15c);font-weight:700">⏱ atrasado</span>`:""):"";
@@ -862,13 +928,15 @@ $("fmTr").addEventListener("submit",e=>{e.preventDefault();const{k,b}=TRS,m=$("t
 function blSolta(id){for(const b of BL)if(b.ativ===id&&blOpen(b)){b.ativ="";b.ativAnt=id;b.status=b.nota?"Nota SAP criada":"Aberto";putBl(b)}}
 function blReata(id){for(const b of BL)if(!b.ativ&&b.ativAnt===id&&blOpen(b)){b.ativ=id;b.status="Programado";putBl(b)}}
 function blMatch(b){const f=S.f;if(f.bu&&b.bu!==f.bu)return false;if(f.lin&&b.linha!==f.lin)return false;if(f.eq&&b.sap!==f.eq)return false;return true}
-function vBl(){
+const blLst=l=>l.filter(b=>BLF==="abertos"?blOpen(b):(BLF==="todos"||b.status===BLF));
+function vBl(ds,mv,av,cfP,so){
   const base=BL.filter(b=>!isSug(b)&&blMatch(b)),ab=base.filter(blOpen),A=ATm(),n=k=>ab.filter(k).length;
-  const l=base.filter(b=>BLF==="abertos"?blOpen(b):(BLF==="todos"||b.status===BLF)).sort((a,b)=>(blOpen(b)-blOpen(a))||BURG.indexOf(a.urg)-BURG.indexOf(b.urg)||(b.data||"").localeCompare(a.data||""));
+  const l=blLst(base).sort((a,b)=>(blOpen(b)-blOpen(a))||BURG.indexOf(a.urg)-BURG.indexOf(b.urg)||(b.data||"").localeCompare(a.data||""));
   const UC={"Imediato":"var(--bad)","Próxima parada":"var(--warn)","Monitorar":"var(--mut)"};
   let h=`<style>.bls{display:flex;flex-wrap:wrap;gap:10px;padding:14px 14px 0}.bls div{border:1px solid var(--ln);border-radius:10px;padding:8px 14px;min-width:140px}.bls b{font:700 30px/1 Sora,sans-serif;display:block}.blt td,.blt th{padding:7px 8px;border-bottom:1px solid var(--ln);text-align:left;vertical-align:top;font-size:14px}.blt th{font:600 14px Sora,sans-serif;color:var(--mut);white-space:nowrap}.blt tr[data-bl]:hover td{background:light-dark(#eaf2ff,#1b2b47)}.blt .mu{color:var(--mut);font-size:12px}.bst{display:inline-block;border:1px solid var(--ln);border-radius:12px;padding:1px 8px;font-size:12px;font-weight:600;white-space:nowrap}</style>
   <div class="bls"><div><b>${ab.length}</b>abertos</div><div><b style="color:var(--bad)">${n(b=>b.urg==="Imediato")}</b>imediatos</div><div><b style="color:var(--warn)">${n(b=>!b.nota)}</b>sem nota SAP</div><div><b>${n(b=>b.compra)}</b>precisam de compra${n(b=>b.compra&&!b.rc)?` <span style="color:var(--warn)">(${n(b=>b.compra&&!b.rc)} sem RC)</span>`:""}</div><div><b style="color:var(--zf)">${n(b=>b.status==="Programado")}</b>programados</div><div><b style="color:var(--ok)">${base.filter(b=>b.status==="Concluído").length}</b>concluídos</div></div>
   <div style="padding:12px 14px;display:flex;gap:10px;align-items:end;flex-wrap:wrap"><button class="btn pri" id="addBl">+ Novo backlog</button><label style="display:grid;font-size:12px;color:var(--mut)">Mostrar<select id="blF" style="min-height:40px;border:1px solid var(--ln);border-radius:8px;background:var(--pn);padding:0 8px">${[["abertos","Abertos"],["todos","Todos"]].concat(BST.map(s=>[s,s])).map(([v,t])=>`<option value="${esc(v)}"${v===BLF?" selected":""}>${esc(t)}</option>`).join("")}</select></label><span style="color:var(--mut);font-size:13px;flex:1;min-width:240px">Pontos de atenção encontrados na execução. Os filtros de BU, linha e equipamento valem aqui. “Programar” cria uma atividade do tipo Backlog no quadro; quando ela for concluída, o backlog fecha junto; se for cancelada ou excluída, o backlog volta a ficar aberto. Sugestões aceitas da produção entram aqui.</span></div>`;
+  if(so)h=h.slice(0,h.indexOf("</style>")+8);
   if(!l.length)return h+`<div class="empty">Nenhum backlog ${BLF==="abertos"?"aberto ":""}com esses filtros.</div>`;
   return h+`<div class="scroll"><table class="blt" style="width:100%;border-collapse:collapse"><thead><tr><th>Data</th><th>Linha · equipamento</th><th>Ponto de atenção → ação</th><th>Urgência</th><th>Tipo</th><th>Material / compra</th><th>Origem</th><th>Nota SAP</th><th>Status</th><th>Programação</th></tr></thead><tbody>${l.map(b=>`<tr data-bl="${esc(b.id)}" style="cursor:pointer;${blOpen(b)?"":"opacity:.6"}"><td style="white-space:nowrap">${b.data?br(b.data)+"/"+b.data.slice(2,4):""}</td><td style="white-space:nowrap"><b>${esc(b.linha)}${b.sap?" · "+esc(b.sap):""}</b><div class="mu">${esc(b.equip||"")}</div></td><td style="min-width:260px">${esc(b.desc)}${b.acao?`<div class="mu">→ ${esc(b.acao)}</div>`:""}${b.obs?`<div class="mu">${esc(b.obs)}</div>`:""}</td><td><b style="color:${UC[b.urg]||"inherit"}">${esc(b.urg||"")}</b>${b.crit?`<div style="margin-top:4px">${critB(b.crit)}</div>`:""}</td><td>${esc(b.tipo||"")}</td><td>${esc(b.mat||"")}${b.compra?`<div class="mu" style="color:var(--warn)">compra${b.rc?" · RC "+esc(b.rc):" · sem RC"}</div>`:""}</td><td>${b.prod?`<span class="sgb" style="background:#7c4fc4">Produção</span>`:esc(b.origem||"")}${b.ident?`<div class="mu">por ${esc(b.ident)}</div>`:""}</td><td>${esc(b.nota||"–")}</td><td><span class="bst">${esc(b.status)}</span></td><td>${b.ativ&&A[b.ativ]?`<button type="button" class="chip ${tipoCls(A[b.ativ].tipo)}" style="display:inline-block;width:auto" data-ed="${esc(b.ativ)}">${esc((A[b.ativ].dias||[]).slice(0,3).map(br).join(", ")+((A[b.ativ].dias||[]).length>3?"…":""))}</button>`:blOpen(b)?`<button type="button" class="btn" style="min-height:32px;padding:0 10px" data-blp="${esc(b.id)}">Programar</button>`:""}${b.prod?sgMail(b):""}</td></tr>`).join("")}</tbody></table></div>`;
 }
@@ -1148,7 +1216,11 @@ $("view").addEventListener("drop",e=>{if(!DRG)return;const c=e.target.closest(".
   if(a.dias.includes(t)&&a.dias.length===1)return;mvAbre(a,d,t,c.closest("tr")!==row)});
 
 /* ---------- eventos ---------- */
+$("view").addEventListener("keydown",e=>{const g=e.target.closest("g[data-pc]");if(g&&(e.key==="Enter"||e.key===" ")){e.preventDefault();plSel(g.dataset.pc)}});
 $("view").addEventListener("click",e=>{
+  if(e.target.closest("#plSw")){const b=$("plSw");S.pl=!S.pl;savePref();b.setAttribute("aria-checked",S.pl);const ok=()=>{render();$("plSw")?.focus({preventScroll:true})};if(matchMedia("(prefers-reduced-motion:reduce)").matches)ok();else setTimeout(ok,170);return}
+  if(e.target.id==="plX"){PCS="";render();return}
+  const pc=e.target.closest("[data-pc]");if(pc){plSel(pc.dataset.pc);return}
   if(e.target.id==="adPdf"){adPdf();return}
   const ab=e.target.closest("[data-adbu]");if(ab){S.f.bu=S.f.bu===ab.dataset.adbu?"":ab.dataset.adbu;fillSelects();savePref();render();return}
   const al=e.target.closest("[data-adl]");if(al){const[l,s]=al.dataset.adl.split("|");if(s)S.f.eq=s;else S.f.lin=l==="—"?"":l;ADG=s?"atv":"eq";fillSelects();savePref();render();return}
@@ -1259,6 +1331,7 @@ function startSync(){
   if(!PRODU)on("aus",l=>{AUS=l.map(a=>({...a,dias:[...(a.dias||[])]}))});
   on("backlog",l=>{BL=l.map(b=>({...b}))});
   on("ativ",l=>{AT=l.map(a=>({...a,mo:[...(a.mo||[])],sup:[...(a.sup||[])],dias:[...(a.dias||[])]}))});
+  if(!PRODU)subs.push(db.doc("config/planta").onSnapshot(s=>{try{PLT=s.exists?JSON.parse(s.data().j):null}catch(e){PLT=null}render()},()=>{}));
   if(!PRODU)subs.push(db.doc("config/recursos").onSnapshot(s=>{const l=s.exists?s.data().itens:null;RECS=(Array.isArray(l)?l:RECPAD).map(x=>({id:String(x.id),nome:String(x.nome||""),qtd:Math.max(1,+x.qtd||1)}));render();if($("dlg").open)dlgMo()},()=>{}));
   subs.push(db.doc("config/geral").onSnapshot(s=>{if(s.exists){const c=s.data();CFG={horas:+c.horas||8,feriados:[...(c.feriados||[])],base4x2:c.base4x2||"2026-12-07",fds6x1:[...(c.fds6x1||[])],folga6x1:[...(c.folga6x1||[])],ponte5x2:[...(c.ponte5x2||[])],pontes:[...(c.pontes||[])]};render()}},()=>{}));
 }
@@ -1288,6 +1361,7 @@ window.planboard=(()=>{
       const x=completar(c,{...cp(DEF[c]||{}),...cp(obj),id});k.get().push(x);k.put(x);return ok(c,x)},
     apagar(c,id){const k=C(c);if(!k.del)throw new Error("Técnicos não são apagados: use atualizar(\"mo\",id,{ativo:false})");
       if(!k.get().some(x=>x.id===id))throw new Error(c+"/"+id+" não existe");k.set(k.get().filter(x=>x.id!==id));k.del(id);fillSelects();render();return true},
+    definirPlanta:async p=>{if(!db)throw new Error("Não está logado no PlanBoard.");if(!Array.isArray(p?.celulas)||!Array.isArray(p?.caixa))throw new Error("Desenho da planta inválido");await db.doc("config/planta").set({j:JSON.stringify(p),atualizado:new Date().toISOString()});return p.celulas.length},
     definirNome:async(z,nome)=>{if(!db)throw new Error("Não está logado no PlanBoard.");if(!/^Z\d+$/.test(z))throw new Error("Código Z inválido");await db.doc("config/nome-"+z).set({nome:String(nome).trim()});return z},
     equipamento:sap=>EQ.filter(e=>e[0]===String(sap)).map(e=>({sap:e[0],linha:e[1],equip:e[2],bu:e[3]}))
   }})();
