@@ -1311,9 +1311,10 @@ $("fmLogin").addEventListener("submit",async e=>{e.preventDefault();$("lgErr").t
   try{const F=await FB;
     if(CRIAR){
       if(!/^z\d+$/.test(u)){$("lgErr").textContent="Digite seu código Z: a letra Z e os números, sem espaços (ex.: Z0000000).";return}
-      if(!await liberadoU(u)&&!await liberadoU(u,LIBP)){$("lgErr").textContent="Esse código Z não está liberado. Fale com o PCM.";return}
       if(p!==$("lgPass2").value){$("lgErr").textContent="As senhas não são iguais.";return}
-      await F.createUserWithEmailAndPassword(F.auth,u+DOM,p)}
+      const cr=await F.createUserWithEmailAndPassword(F.auth,u+DOM,p);
+      /* fora da lista fixa: só vale se foi incluído na Gestão de usuários do portal (config/usuarios). Quem responde são as regras; sem permissão, a conta é desfeita */
+      if(!await liberadoU(u)&&!await liberadoU(u,LIBP))try{await F.getDoc(F.doc(F.fdb,"config","geral"))}catch(x){if(!/permission/.test(x.code||""))throw x;await F.deleteUser(cr.user);$("lgErr").textContent="Esse código Z não está liberado. Fale com o PCM."}}
     else await F.signInWithEmailAndPassword(F.auth,userEmail(u),p)}
   catch(err){const c=err&&err.code||"";$("lgErr").textContent=/email-already-in-use/.test(c)?"Esse código Z já tem senha. Use “Já tenho senha: entrar”. Se esqueceu a senha, fale com o PCM.":/weak-password/.test(c)?"Senha fraca: use pelo menos 6 caracteres.":/invalid-credential|wrong-password|user-not-found|invalid-email/.test(c)?"Código Z ou senha incorretos.":/too-many-requests/.test(c)?"Muitas tentativas. Espere alguns minutos.":/operation-not-allowed|admin-restricted/.test(c)?"O cadastro está desativado no Firebase. Fale com o PCM.":"Não foi possível entrar: "+(err.message||err)}
   finally{$("lgBtn").disabled=false}});
