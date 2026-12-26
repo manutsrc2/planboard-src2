@@ -54,11 +54,8 @@ button.kpi{border:0;text-align:left}
 <header class="top">
   <div class="brand"><svg class="zflogo" role="img" aria-label="ZF" xmlns="http://www.w3.org/2000/svg" viewBox="695 30 65 65"><path fill-rule="nonzero" fill="#fff" fill-opacity="1" d="M 760 62.5 C 760 44.550781 745.449219 30 727.496094 30 C 709.546875 30 695 44.550781 695 62.5 C 695 80.449219 709.546875 95 727.496094 95 C 745.449219 95 760 80.449219 760 62.5 M 701.785156 48.351562 L 717.605469 48.351562 L 704.566406 80.621094 L 750.578125 80.621094 C 745.203125 87.453125 736.863281 91.84375 727.496094 91.84375 C 711.289062 91.84375 698.15625 78.707031 698.15625 62.5 C 698.15625 57.367188 699.472656 52.550781 701.785156 48.351562 M 746.320312 62.382812 L 746.320312 58.40625 L 738.367188 58.40625 L 738.367188 48.351562 L 753.210938 48.351562 C 755.523438 52.550781 756.839844 57.367188 756.839844 62.5 C 756.839844 67.632812 755.527344 72.449219 753.210938 76.648438 L 715.628906 76.648438 L 728.667969 44.378906 L 704.417969 44.378906 C 709.789062 37.546875 718.132812 33.15625 727.496094 33.15625 C 736.863281 33.15625 745.203125 37.546875 750.578125 44.378906 L 729.597656 44.378906 L 729.605469 73.722656 L 738.367188 73.722656 L 738.367188 62.382812 Z M 746.320312 62.382812 "/></svg><span class="sep"></span><h1>PlanBoard SRC2 <small>Maintenance scheduling, workload &amp; production availability · ZF Sorocaba</small></h1></div>
   <div class="per">
-    <button id="prev" aria-label="Período anterior">◀</button>
-    <span class="lbl" id="perLbl">—</span>
-    <button id="next" aria-label="Próximo período">▶</button>
-    <button id="hoje">Hoje</button>
-    <select id="span" aria-label="Tamanho do período"><option value="7">1 semana</option><option value="14">2 semanas</option><option value="28" selected>4 semanas</option><option value="42">6 semanas</option></select>
+    <button type="button" class="lbl" id="perLbl" aria-haspopup="dialog" aria-expanded="false" title="Escolher a data inicial e final"><svg width="17" height="17" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><rect x="1.5" y="3" width="13" height="11.5" rx="2"/><path d="M1.5 6.5h13M5 1v3.5M11 1v3.5"/></svg><span id="perTx">—</span></button>
+    <button id="hoje" title="Voltar para as 4 semanas a partir da semana atual">Hoje</button>
     <button class="btn pri" id="novo">+ Nova atividade</button>
     <a class="btn" href="https://manutsrc2.github.io/manutencao-src2/" title="Voltar ao Portal da Manutenção" style="display:inline-flex;align-items:center;gap:7px;background:#0b1e3a73;border-color:#ffffff40;border-radius:999px;color:#fff;text-decoration:none"><svg viewBox="0 0 24 24" width="17" height="17" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l9-8 9 8M5 9.5V21h14V9.5M10 21v-6h4v6"/></svg>Portal</a>
     <button class="btn" id="sair" hidden title="Sair da conta">Sair</button>
@@ -405,9 +402,9 @@ dialog{border-radius:18px!important}
 .abar{display:flex;gap:2px;height:18px;min-width:3px}.abar i{display:block;height:100%;min-width:2px}.abar i:last-child{border-radius:0 4px 4px 0}
 .adr button{display:grid;grid-template-columns:minmax(110px,220px) 1fr 130px;gap:12px;align-items:center;width:100%;border:0;border-top:1px solid var(--ln);background:none;text-align:left;padding:7px 4px;cursor:pointer;color:var(--ink)}.adr button:hover{background:color-mix(in srgb,var(--zf) 7%,transparent)}
 .adl{min-width:0}.adl b,.adl small{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.adl b{font-size:14px}.adl small,.adp small{font-size:12px}.adp b{font-size:15px;display:block}.adn{font-size:13px;color:var(--mut)}
-.adpr{display:flex;align-items:center;gap:8px;flex-wrap:wrap;font-size:14px}.adpr>span{color:var(--mut)}.adpr small{color:var(--mut)}#adPer{display:inline-flex;align-items:center;gap:8px;min-height:40px;padding:0 12px;border:1px solid var(--ln);border-radius:9px;background:var(--pn);color:var(--ink);font:600 14px Manrope,sans-serif;cursor:pointer}#adPer svg{color:var(--zf)}#adPer:hover,#adPer[aria-expanded=true]{border-color:var(--zf)}
-#dcal{position:absolute;z-index:40;display:flex;background:var(--pn);color:var(--ink);border:1px solid var(--ln);border-radius:12px;box-shadow:var(--sh);font-size:14px;max-width:calc(100vw - 16px);overflow:hidden}#dcal[hidden]{display:none}#dcal button{font:600 14px Manrope,sans-serif;color:inherit;cursor:pointer}.dcs{display:flex;flex-direction:column;gap:2px;padding:12px 8px;background:var(--bg);min-width:176px}.dcs button{border:0;background:none;text-align:left;padding:0 10px;min-height:40px;border-radius:8px}.dcs button:hover{background:var(--pn)}#dcal .dcs .on{background:var(--zf);color:var(--pn)}.dcc{padding:12px 14px}.dci{display:flex;gap:10px;align-items:flex-end}.dci label{display:grid;gap:3px;font-size:13px;color:var(--mut)}.dci input{width:122px;min-height:40px;border:1px solid var(--ln);border-radius:8px;padding:0 10px;font:600 14px Manrope,sans-serif;background:var(--pn);color:var(--ink)}#dcal .dci .btn{color:#fff}.dcc p{margin:8px 0 0;color:var(--mut);font-size:13px}.dcn{display:flex;gap:4px;margin-bottom:-34px;position:relative;pointer-events:none}.dcn span{flex:1}#dcal .dcn button{pointer-events:auto;width:34px;height:34px;border:0;background:none;border-radius:8px;font-size:20px;line-height:1;color:var(--zf)}#dcal .dcn button:hover{background:var(--bg)}.dcw{display:flex;gap:22px}.dcm>b{display:block;text-align:center;line-height:34px;font:600 15px/34px Sora,sans-serif}.dcg{display:grid;grid-template-columns:repeat(7,38px);row-gap:2px}.dcg abbr{text-align:center;color:var(--mut);font-size:12px;line-height:24px;text-decoration:none}.dcg button{height:36px;border:2px solid transparent;border-radius:8px;background:none;padding:0;background-clip:padding-box}.dcg .fe,.dcl .fe{color:var(--bad)!important}.dcg .in{background-color:light-dark(#dbe9fa,#1c3350);border-radius:0}.dcg .sb,.dcl .sb{background:light-dark(#ffe07a,#6b5500)}.dcg .sb.pv,.dcl .sb.pv{background:light-dark(#fff6d6,#3b3110);border:2px dashed light-dark(#d9a900,#a88a1a)}.dcg .hj{text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:2px}.dcg button:hover{border:2px solid var(--zf)}#dcal .dcg .pt{background:var(--zf);color:var(--pn)!important;border-radius:8px}#dcal .dcg .pt.sb{border:2px solid light-dark(#ffc400,#ffd84d)}.dcl{display:flex;flex-wrap:wrap;gap:6px 14px;margin-top:10px;font-size:12px;color:var(--mut)}.dcl span{display:inline-flex;align-items:center;gap:6px}.dcl i{width:18px;height:18px;border-radius:5px;box-sizing:border-box;font:700 13px/18px Manrope,sans-serif;text-align:center}
-@media(max-width:760px){#dcal{flex-direction:column;width:calc(100vw - 16px)}.dcs{flex-direction:row;flex-wrap:wrap;padding:8px;gap:4px}#dcal .dcs button{padding:0 10px;font-size:13px}.dcs button{border:1px solid var(--ln)}.dcm+.dcm{display:none}.dcm{flex:1}.dcg{grid-template-columns:repeat(7,1fr)}.dcg button{height:40px}.dci{flex-wrap:wrap}.dci input{width:112px}}body.prtad #dcal{display:none}.csb{position:relative}#csv{display:block;width:100%;height:auto;touch-action:pan-y;font:600 12px Manrope,sans-serif}#csv text{fill:var(--mut)}.csg{stroke:var(--ln);stroke-width:1}.csh{stroke:var(--mut);stroke-width:1}.csp,.cse{fill:none;stroke-width:2;stroke-linejoin:round}.csp{stroke:var(--mut);stroke-dasharray:6 4}.cse{stroke:var(--ok);stroke-width:3}.csd,.csq{stroke:var(--pn);stroke-width:2;fill:var(--ok)}.csq{fill:var(--mut)}#cst{position:absolute;top:24px;background:var(--pn);border:1px solid var(--ln);border-radius:8px;box-shadow:var(--sh);padding:6px 10px;font-size:13px;pointer-events:none;white-space:nowrap}.cstb{margin-top:6px;font-size:14px}.cstb summary{cursor:pointer;color:var(--zf);font-weight:600;min-height:32px}@media(max-width:760px){.csb{min-width:620px}}body.prtad #csS{break-inside:avoid}body.prtad .cstb,body.prtad #cst{display:none}.ad table.an{width:100%;border-collapse:collapse;font-size:14px}
+.per button.lbl{display:inline-flex;align-items:center;gap:9px;padding:0 16px;font:600 16px Sora,sans-serif;white-space:nowrap;cursor:pointer}.per button.lbl[aria-expanded=true]{background:#ffffff33}
+#dcal{position:absolute;z-index:40;display:flex;background:var(--pn);color:var(--ink);border:1px solid var(--ln);border-radius:12px;box-shadow:var(--sh);font-size:14px;max-width:calc(100vw - 16px);overflow:hidden}#dcal[hidden]{display:none}#dcal button{font:600 14px Manrope,sans-serif;color:inherit;cursor:pointer}.dcs{display:flex;flex-direction:column;gap:2px;padding:12px 8px;background:var(--bg);min-width:176px}.dcs button{border:0;background:none;text-align:left;padding:0 10px;min-height:40px;border-radius:8px}.dcs button:hover{background:var(--pn)}#dcal .dcs .on{background:var(--zf);color:var(--pn)}.dcc{padding:12px 14px}.dci{display:flex;gap:10px;align-items:flex-end}.dci label{display:grid;gap:3px;font-size:13px;color:var(--mut)}.dci input{width:122px;min-height:40px;border:1px solid var(--ln);border-radius:8px;padding:0 10px;font:600 14px Manrope,sans-serif;background:var(--pn);color:var(--ink)}#dcal .dci .btn{color:#fff}.dcc p{margin:8px 0 0;color:var(--mut);font-size:13px}.dcn{display:flex;gap:4px;margin-bottom:-34px;position:relative;pointer-events:none}.dcn span{flex:1}#dcal .dcn button{pointer-events:auto;width:34px;height:34px;border:0;background:none;border-radius:8px;font-size:20px;line-height:1;color:var(--zf)}#dcal .dcn button:hover{background:var(--bg)}.dcw{display:flex;gap:22px}.dcm>b{display:block;text-align:center;line-height:34px;font:600 15px/34px Sora,sans-serif}.dcg{display:grid;grid-template-columns:36px repeat(7,37px);row-gap:2px}.dcg em{font:600 12px/36px Manrope,sans-serif;color:var(--mut);text-align:center;background:var(--bg);margin-right:5px;border-radius:5px}.dcg abbr:first-child{margin-right:5px}.dcg abbr{text-align:center;color:var(--mut);font-size:12px;line-height:24px;text-decoration:none}.dcg button{height:36px;border:2px solid transparent;border-radius:8px;background:none;padding:0;background-clip:padding-box}.dcg .fe,.dcl .fe{color:var(--bad)!important}.dcg .in{background-color:light-dark(#dbe9fa,#1c3350);border-radius:0}.dcg .sb,.dcl .sb{background:light-dark(#ffe07a,#6b5500)}.dcg .sb.pv,.dcl .sb.pv{background:light-dark(#fff6d6,#3b3110);border:2px dashed light-dark(#d9a900,#a88a1a)}.dcg .hj{text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:2px}.dcg button:hover{border:2px solid var(--zf)}#dcal .dcg .pt{background:var(--zf);color:var(--pn)!important;border-radius:8px}#dcal .dcg .pt.sb{border:2px solid light-dark(#ffc400,#ffd84d)}.dcl{display:flex;flex-wrap:wrap;gap:6px 14px;margin-top:10px;font-size:12px;color:var(--mut)}.dcl span{display:inline-flex;align-items:center;gap:6px}.dcl i{width:18px;height:18px;border-radius:5px;box-sizing:border-box;font:700 13px/18px Manrope,sans-serif;text-align:center}
+@media(max-width:760px){#dcal{flex-direction:column;width:calc(100vw - 16px)}.dcs{flex-direction:row;flex-wrap:wrap;padding:8px;gap:4px}#dcal .dcs button{padding:0 10px;font-size:13px}.dcs button{border:1px solid var(--ln)}.dcm+.dcm{display:none}.dcm{flex:1}.dcg{grid-template-columns:34px repeat(7,1fr)}.dcg button{height:40px}.dcg em{line-height:40px}.dci{flex-wrap:wrap}.dci input{width:112px}}body.prtad #dcal{display:none}.csb{position:relative}#csv{display:block;width:100%;height:auto;touch-action:pan-y;font:600 12px Manrope,sans-serif}#csv text{fill:var(--mut)}.csg{stroke:var(--ln);stroke-width:1}.csh{stroke:var(--mut);stroke-width:1}.csp,.cse{fill:none;stroke-width:2;stroke-linejoin:round}.csp{stroke:var(--mut);stroke-dasharray:6 4}.cse{stroke:var(--ok);stroke-width:3}.csd,.csq{stroke:var(--pn);stroke-width:2;fill:var(--ok)}.csq{fill:var(--mut)}#cst{position:absolute;top:24px;background:var(--pn);border:1px solid var(--ln);border-radius:8px;box-shadow:var(--sh);padding:6px 10px;font-size:13px;pointer-events:none;white-space:nowrap}.cstb{margin-top:6px;font-size:14px}.cstb summary{cursor:pointer;color:var(--zf);font-weight:600;min-height:32px}@media(max-width:760px){.csb{min-width:620px}}body.prtad #csS{break-inside:avoid}body.prtad .cstb,body.prtad #cst{display:none}.ad table.an{width:100%;border-collapse:collapse;font-size:14px}
 @media(max-width:760px){.adk{grid-template-columns:1fr}.adr button{grid-template-columns:90px 1fr 96px;gap:8px}.ad section{overflow-x:auto}}
 #marca{position:fixed;right:12px;bottom:8px;z-index:5;pointer-events:none;user-select:none;font-size:12px;font-weight:600;color:light-dark(#0b1e3a,#fff);opacity:.42;text-shadow:0 0 3px light-dark(#fff,#000)}@media(max-width:900px){#marca{position:static;text-align:center;padding:10px 12px 18px;opacity:.6}}#marca:empty{display:none}
 body.prtad .top,body.prtad .kpis,body.prtad .filt,body.prtad .tabs,body.prtad .toast,body.prtad #banner,body.prtad .adc{display:none!important}
@@ -475,8 +472,8 @@ const tipoCls=t=>"t-"+(t||"Preventiva").split(" ")[0];
 const today=ymd(new Date());
 const monday=d=>{const x=new Date(d);const w=(x.getDay()+6)%7;return add(x,-w)};
 S.start=monday(new Date());
-try{const p=JSON.parse(localStorage.getItem("progSRC2")||"{}");if(p.span)S.span=p.span;if(p.view)S.view=p.view;S.pl=!!p.pl;if(p.f)Object.assign(S.f,p.f)}catch(e){}
-const savePref=()=>{try{localStorage.setItem("progSRC2",JSON.stringify({span:S.span,view:S.view,f:S.f,pl:!!S.pl}))}catch(e){}};
+try{const p=JSON.parse(localStorage.getItem("progSRC2")||"{}");if(p.view)S.view=p.view;S.pl=!!p.pl;if(p.f)Object.assign(S.f,p.f)}catch(e){}
+const savePref=()=>{try{localStorage.setItem("progSRC2",JSON.stringify({view:S.view,f:S.f,pl:!!S.pl}))}catch(e){}};
 
 /* ---------- calendário de trabalho ---------- */
 const isPonte=d=>(CFG.pontes||[]).includes(d);
@@ -604,7 +601,7 @@ function render(){
   compute();cfIds.clear();
   const ds=days();modes(ds);const inP=new Set(ds);const cfP=CF.filter(c=>inP.has(c.d));
   for(const c of cfP)for(const id of c.a)cfIds.add(id+"|"+c.d);
-  $("perLbl").textContent=br(ds[0])+" a "+br(ds[ds.length-1])+"/"+ds[ds.length-1].slice(0,4);
+  $("perTx").textContent=brA(ds[0])+" a "+brA(ds[ds.length-1]);
   const mv=moVis(),av=new Set(atVis().map(a=>a.id));
   let cap=0,alo=0;
   for(const m of mv)for(const d of ds){if(avail(m,d))cap+=hm(m);const x=ALOC[m.id+"|"+d];if(x)for(const id of x.a)if(av.has(id)){const a=AT.find(t=>t.id===id);alo+=+a.horas||0}}
@@ -613,7 +610,7 @@ function render(){
   else{$("kCapL").textContent="horas disponíveis no período";$("kAloL").textContent="horas programadas";$("kPctL").textContent="carga da mão de obra";
   $("kCap").textContent=cap.toLocaleString("pt-BR")+" h";$("kAlo").textContent=alo.toLocaleString("pt-BR")+" h";
   $("kPct").textContent=cap?Math.round(alo/cap*100)+"%":"—";}
-  {const o=adZero(),qd=adDs(ds),q=ADT==="per"?inP:qd&&new Set(qd);for(const a of AT)if(av.has(a.id))adMais(o,adSoma(a,q));$("kAd").textContent=o.t?adPc(o.e,o.t)+"%":"—";$("kAdL").textContent=(q?"executado no período":"executado, toda a programação")+" · ver andamento"}
+  {const o=adZero(),q=inP;for(const a of AT)if(av.has(a.id))adMais(o,adSoma(a,q));$("kAd").textContent=o.t?adPc(o.e,o.t)+"%":"—";$("kAdL").textContent="executado no período · ver andamento"}
   $("kCf").textContent=cfP.length;$("kCfBtn").classList.toggle("al",cfP.length>0);
   $("tabN").hidden=!cfP.length;$("tabN").textContent=cfP.length;
   {const no=PRODU?0:opMaq(ds).ok.length;$("opN").hidden=!no;$("opN").textContent=no;}
@@ -693,6 +690,8 @@ function vEq(ds,mv,av){
 }
 function prLeg(){return `<div class="leg"><span><i style="background:light-dark(#fbe1df,#3a1715);border:1px solid var(--ln)"></i>▶ célula produzindo (1T, 2T, 3T ou 4x2) — indesejado para a manutenção</span><span><i style="background:light-dark(#e2f3e9,#10301e);border:1px solid var(--ln)"></i>sem produção — livre para a manutenção (inclui célula parada “P” e dias de “Manutenção Preventiva” da planilha)</span><span><i style="box-shadow:inset 0 0 0 2px var(--bad)"></i>Conflito: atividade programada com a célula produzindo</span><span>Sem cor = célula fora das planilhas ou dia fora do período delas</span></div>`}
 function vPr(ds){
+  /* equipamentos x dias: um ano inteiro trava o navegador, por isso esta aba desenha até 62 dias */
+  const corte=ds.length>62;if(corte)ds=ds.slice(0,62);
   const f=S.f,q=(f.eq||"").toLowerCase();
   const rows=EQ.filter(e=>(!f.bu||e[3]===f.bu)&&(!f.lin||e[1]===f.lin)&&(!f.eq||e[0]===f.eq)).sort((a,b)=>(a[1]+a[0]).localeCompare(b[1]+b[0]));
   const fmt=r=>r[0].slice(8)+"/"+r[0].slice(5,7)+" a "+r[1].slice(8)+"/"+r[1].slice(5,7);
@@ -708,7 +707,7 @@ function vPr(ds){
     body+=`</tr>`}
   const top=`<div style="padding:10px 14px;display:flex;gap:18px;align-items:center;flex-wrap:wrap;font-size:13px"><span><b style="font-size:18px">${rows.length}</b> equipamentos</span><span><b style="font-size:18px;color:var(--bad)">${nC}</b> dias com conflito de produção</span><span style="color:var(--mut);flex:1;min-width:260px">Produção por célula, aplicada a todos os equipamentos da célula — planilhas CC (${fmt(PROD.range.CC)}) e TR (${fmt(PROD.range.TR)}) da pasta “Dados de produção”. Os filtros de BU, linha e equipamento valem aqui. Clique num dia para programar.</span></div>`;
   if(!rows.length)return top+`<div class="empty">Nenhum equipamento com esses filtros.</div>`;
-  return top+`<div class="scroll pd" style="max-height:72vh"><table class="board"><thead><tr><th class="who">Linha · equipamento</th>${header(ds)}</tr></thead><tbody>${body}</tbody></table></div>`+prLeg();
+  return (corte?`<div style="padding:10px 14px;font-size:14px;color:var(--mut)">Período longo: esta aba mostra só de <b>${brA(ds[0])}</b> a <b>${brA(ds[ds.length-1])}</b>. Escolha outra data no topo para ver mais.</div>`:"")+top+`<div class="scroll pd" style="max-height:72vh"><table class="board"><thead><tr><th class="who">Linha · equipamento</th>${header(ds)}</tr></thead><tbody>${body}</tbody></table></div>`+prLeg();
 }
 function load(ms,ds,A,av){let c=0,a=0;for(const m of ms)for(const d of ds){if(avail(m,d))c+=hm(m);const x=ALOC[m.id+"|"+d];if(x)a+=x.a.filter(id=>!av||av.has(id)).reduce((s,id)=>s+(+A[id].horas||0),0)}return{c,a,p:c?Math.round(a/c*100):0}}
 function vTu(ds,mv,av){
@@ -784,48 +783,52 @@ function vPl(VW,ds,mv,av,cfP){
   return h}
 const plSel=k=>{PCS=PCS===k?"":k;render();document.querySelector(`#view [data-pc="${CSS.escape(k)}"]`)?.focus({preventScroll:true});if(PCS)$("plD")?.scrollIntoView({block:"nearest",behavior:matchMedia("(prefers-reduced-motion:reduce)").matches?"auto":"smooth"})};
 /* ---------- andamento ---------- */
-let ADT="per",ADG="cel",AD0="",AD1="";
-/* Período do Andamento: "per" segue a data do topo, "dt" vai de AD0 a AD1 (calendarinho), "tudo" é a programação inteira. */
+let ADG="cel";
+/* ---------- calendarinho do período (topo, vale para todas as abas) ---------- */
 const brA=d=>br(d)+"/"+d.slice(0,4);
-function adDs(ds){if(ADT==="tudo")return null;if(ADT!=="dt")return ds;const l=[];for(let d=pd(AD0);ymd(d)<=AD1&&l.length<4000;d=add(d,1))l.push(ymd(d));return l}
 const MESES=["Janeiro","Fevereiro","Março","Abril","Maio","Junho","Julho","Agosto","Setembro","Outubro","Novembro","Dezembro"];
-/* Feriados nacionais: só para pintar o calendarinho; quem manda na escala continua sendo CFG.feriados (calendário do RH). */
+/* Feriados nacionais, do estado de São Paulo e de Sorocaba (os mesmos do calendário 2026 do RH; Carnaval lá é expediente normal): só para pintar o calendarinho; quem manda na escala continua sendo CFG.feriados (calendário do RH). */
 const dcNac={};
 function dcFer(d){const y=+d.slice(0,4);if(!dcNac[y]){const a=y%19,b=Math.floor(y/100),c=y%100,e=(19*a+b-Math.floor(b/4)-Math.floor((b-Math.floor((b+8)/25)+1)/3)+15)%30,f=(32+2*(b%4)+2*Math.floor(c/4)-e-c%4)%7,m=Math.floor((a+11*e+22*f)/451),n=e+f-7*m+114,pas=new Date(y,Math.floor(n/31)-1,n%31+1);
-    dcNac[y]={["01-01"]:"Confraternização Universal",[ymd(add(pas,-2)).slice(5)]:"Sexta-feira Santa","04-21":"Tiradentes","05-01":"Dia do Trabalho","09-07":"Independência","10-12":"Nossa Senhora Aparecida","11-02":"Finados","11-15":"Proclamação da República","11-20":"Consciência Negra","12-25":"Natal"}}
+    dcNac[y]={["01-01"]:"Confraternização Universal",[ymd(add(pas,-2)).slice(5)]:"Sexta-feira Santa",[ymd(add(pas,60)).slice(5)]:"Corpus Christi","07-09":"Data Magna de São Paulo","08-15":"Aniversário de Sorocaba","04-21":"Tiradentes","05-01":"Dia do Trabalho","09-07":"Independência","10-12":"Nossa Senhora Aparecida","11-02":"Finados","11-15":"Proclamação da República","11-20":"Consciência Negra","12-25":"Natal"}}
   return dcNac[y][d.slice(5)]||(isPonte(d)?"Ponte":isHol(d)?"Feriado":"")}
 let DC=null;
+/* Número da semana igual ao "NS" do calendário do RH: semana de domingo a sábado, com o número ISO da segunda-feira dela. */
+function nSem(d){const q=add(d,4-d.getDay());return 1+Math.floor(Math.round((q-new Date(q.getFullYear(),0,1))/864e5)/7)}
+function dcVai(a,b){S.start=pd(a);S.span=Math.round((pd(b)-pd(a))/864e5)+1}
+function dcTudo(){let a="",b="";for(const x of AT)for(const d of atDias(x)){if(!a||d<a)a=d;if(d>b)b=d}if(!a)return null;const m=ymd(add(pd(b),-730));return[a<m?m:a,b]}
 function dcMes(m){const y=m.getFullYear(),k=m.getMonth(),n=new Date(y,k+1,0).getDate(),[a,b]=DC.a?[DC.a,DC.b||DC.a]:["",""];
-  let g=["D","S","T","Q","Q","S","S"].map((x,i)=>`<abbr title="${["domingo","segunda","terça","quarta","quinta","sexta","sábado"][i]}">${x}</abbr>`).join("")+"<i></i>".repeat(m.getDay());
+  let g=`<abbr title="Número da semana">Sem.</abbr>`+["D","S","T","Q","Q","S","S"].map((x,i)=>`<abbr title="${["domingo","segunda","terça","quarta","quinta","sexta","sábado"][i]}">${x}</abbr>`).join("")+(m.getDay()?`<em>${nSem(m)}</em>`+"<i></i>".repeat(m.getDay()):"");
   for(let i=1;i<=n;i++){const D=new Date(y,k,i),d=ymd(D),w=D.getDay(),fe=dcFer(d),sb=w===6&&!fe&&fds6(d),pv=sb&&!(CFG.fds6x1||[]).includes(d),t=fe||(sb?"Sábado trabalhado no 6x1"+(pv?" (previsto)":""):"");
+    if(w===0)g+=`<em>${nSem(D)}</em>`;
     g+=`<button type="button" data-dc="${d}" class="${[fe||w===0?"fe":"",sb?"sb":"",pv?"pv":"",d===today?"hj":"",a&&d>=a&&d<=b?"in":"",d===a||d===b?"pt":""].filter(Boolean).join(" ")}" aria-label="${i} de ${MESES[k].toLowerCase()} de ${y}${t?", "+t:""}"${a&&(d===a||d===b)?' aria-pressed="true"':""}${t?` title="${t}"`:""}>${i}</button>`}
   return `<div class="dcm"><b>${MESES[k]} ${y}</b><div class="dcg">${g}</div></div>`}
-function dcAtalhos(){const[y,m]=today.split("-").map(Number),q=Math.floor((m-1)/3)*3,f=(a,b)=>[ymd(a),ymd(b)];return[["per","Seguir a data de cima"],["mes","Este mês",f(new Date(y,m-1,1),new Date(y,m,0))],["tri","Este trimestre",f(new Date(y,q,1),new Date(y,q+3,0))],["a0","Ano de "+y,[y+"-01-01",y+"-12-31"]],["a1","Ano de "+(y+1),[y+1+"-01-01",y+1+"-12-31"]],["tudo","Toda a programação"]]}
-function dcTela(foco){const e=$("dcal");e.innerHTML=`<div class="dcs">${dcAtalhos().map(([k,n,r])=>`<button type="button" data-dk="${k}" class="${r?(ADT==="dt"&&AD0===r[0]&&AD1===r[1]?"on":""):ADT===k?"on":""}">${n}</button>`).join("")}</div>
+function dcAtalhos(){const[y,m]=today.split("-").map(Number),q=Math.floor((m-1)/3)*3,f=(a,b)=>[ymd(a),ymd(b)];const s=monday(new Date());return[["s1","Esta semana",f(s,add(s,6))],["s4","4 semanas a partir desta",f(s,add(s,27))],["mes","Este mês",f(new Date(y,m-1,1),new Date(y,m,0))],["tri","Este trimestre",f(new Date(y,q,1),new Date(y,q+3,0))],["a0","Ano de "+y,[y+"-01-01",y+"-12-31"]],["a1","Ano de "+(y+1),[y+1+"-01-01",y+1+"-12-31"]],["tudo","Toda a programação",dcTudo()]].filter(x=>x[2])}
+function dcTela(foco){const e=$("dcal"),D=days(),d0=D[0],d1=D[D.length-1];e.innerHTML=`<div class="dcs">${dcAtalhos().map(([k,n,r])=>`<button type="button" data-dk="${k}" class="${d0===r[0]&&d1===r[1]?"on":""}">${n}</button>`).join("")}</div>
   <div class="dcc"><div class="dci"><label>Data inicial <input id="dcA" inputmode="numeric" maxlength="10" placeholder="dd/mm/aaaa" autocomplete="off" value="${DC.a?brA(DC.a):""}"></label><label>Data final <input id="dcB" inputmode="numeric" maxlength="10" placeholder="dd/mm/aaaa" autocomplete="off" value="${DC.b?brA(DC.b):""}"></label><button type="button" class="btn pri" data-dn="ok">Aplicar</button></div>
   <p id="dcM" role="status">${DC.b||!DC.a?"Clique no dia inicial e depois no dia final.":"Agora clique no dia final."}</p>
   <div class="dcn"><button type="button" data-dn="-12" aria-label="Ano anterior">«</button><button type="button" data-dn="-1" aria-label="Mês anterior">‹</button><span></span><button type="button" data-dn="1" aria-label="Próximo mês">›</button><button type="button" data-dn="12" aria-label="Próximo ano">»</button></div>
   <div class="dcw">${dcMes(DC.m)}${dcMes(new Date(DC.m.getFullYear(),DC.m.getMonth()+1,1))}</div>
   <div class="dcl"><span><i class="sb"></i>Sábado trabalhado (6x1)</span><span><i class="sb pv"></i>Previsto, aguardando o calendário do RH</span><span><i class="fe">1</i>Domingo ou feriado</span></div></div>`;
   if(foco)e.querySelector(foco)?.focus()}
-function dcAbre(){const b=$("adPer"),ds=days(),r=b.getBoundingClientRect(),l=adDs(ds);let e=$("dcal");if(!e){e=document.createElement("div");e.id="dcal";e.setAttribute("role","dialog");e.setAttribute("aria-label","Escolher o período do Andamento");document.body.append(e);dcLiga(e)}
-  const a=l?l[0]:today;DC={a:l?a:"",b:l?l[l.length-1]:"",m:new Date(+a.slice(0,4),+a.slice(5,7)-1,1)};e.hidden=false;dcTela();
+function dcAbre(){const b=$("perLbl"),ds=days(),r=b.getBoundingClientRect(),l=ds;let e=$("dcal");if(!e){e=document.createElement("div");e.id="dcal";e.setAttribute("role","dialog");e.setAttribute("aria-label","Escolher o período");document.body.append(e);dcLiga(e)}
+  const a=l[0];DC={a,b:l[l.length-1],m:new Date(+a.slice(0,4),+a.slice(5,7)-1,1)};e.hidden=false;dcTela();
   e.style.top=r.bottom+scrollY+6+"px";e.style.left=Math.max(8,Math.min(r.left,document.documentElement.clientWidth-e.offsetWidth-8))+scrollX+"px";b.setAttribute("aria-expanded","true");$("dcA").focus({preventScroll:true})}
-function dcFecha(f){const e=$("dcal");if(!e||e.hidden)return;e.hidden=true;DC=null;$("adPer")?.setAttribute("aria-expanded","false");if(f)$("adPer")?.focus({preventScroll:true})}
-function dcPoe(t,a,b){ADT=t;if(t==="dt"){AD0=a;AD1=b}dcFecha();render();$("adPer")?.focus({preventScroll:true})}
+function dcFecha(f){const e=$("dcal");if(!e||e.hidden)return;e.hidden=true;DC=null;$("perLbl")?.setAttribute("aria-expanded","false");if(f)$("perLbl")?.focus({preventScroll:true})}
+function dcPoe(a,b){if(pd(b)-pd(a)>731*864e5){$("dcM").textContent="O período pode ter no máximo 2 anos.";return}dcVai(a,b);dcFecha();render();$("perLbl").focus({preventScroll:true})}
 const dcLe=s=>{const m=s.trim().match(/^(\d{1,2})[\/.-](\d{1,2})[\/.-](\d{4})$/);if(!m)return"";const d=new Date(+m[3],m[2]-1,+m[1]);return d.getDate()===+m[1]&&d.getMonth()===m[2]-1&&+m[3]>=2020&&+m[3]<=2099?ymd(d):""};
-function dcOk(){const a=dcLe($("dcA").value),b=dcLe($("dcB").value);if(!a||!b){$("dcM").textContent="Preencha as duas datas no formato dia/mês/ano, por exemplo 01/03/2027.";$(a?"dcB":"dcA").focus();return}a<=b?dcPoe("dt",a,b):dcPoe("dt",b,a)}
+function dcOk(){const a=dcLe($("dcA").value),b=dcLe($("dcB").value);if(!a||!b){$("dcM").textContent="Preencha as duas datas no formato dia/mês/ano, por exemplo 01/03/2027.";$(a?"dcB":"dcA").focus();return}a<=b?dcPoe(a,b):dcPoe(b,a)}
 function dcLiga(e){
   e.addEventListener("click",v=>{const t=v.target.closest("button");if(!t)return;const{dk,dn,dc}=t.dataset;
-    if(dk){const r=dcAtalhos().find(x=>x[0]===dk)[2];r?dcPoe("dt",...r):dcPoe(dk)}
+    if(dk)dcPoe(...dcAtalhos().find(x=>x[0]===dk)[2]);
     else if(dn==="ok")dcOk();
     else if(dn){DC.m=new Date(DC.m.getFullYear(),DC.m.getMonth()+ +dn,1);dcTela(`[data-dn="${dn}"]`)}
-    else if(dc){if(!DC.a||DC.b){DC.a=dc;DC.b="";dcTela(`[data-dc="${dc}"]`)}else dc<DC.a?dcPoe("dt",dc,DC.a):dcPoe("dt",DC.a,dc)}});
+    else if(dc){if(!DC.a||DC.b){DC.a=dc;DC.b="";dcTela(`[data-dc="${dc}"]`)}else dc<DC.a?dcPoe(dc,DC.a):dcPoe(DC.a,dc)}});
   e.addEventListener("pointerover",v=>{const d=v.target.dataset?.dc;if(!d||!DC.a||DC.b)return;const[a,b]=d<DC.a?[d,DC.a]:[DC.a,d];e.querySelectorAll("[data-dc]").forEach(x=>x.classList.toggle("in",x.dataset.dc>=a&&x.dataset.dc<=b))});
   e.addEventListener("keydown",v=>{if(v.key==="Escape"){v.stopPropagation();dcFecha(true);return}if(v.key==="Enter"&&v.target.tagName==="INPUT"){dcOk();return}
     const n={ArrowLeft:-1,ArrowRight:1,ArrowUp:-7,ArrowDown:7}[v.key],d=v.target.dataset?.dc;if(!n||!d)return;v.preventDefault();const k=ymd(add(pd(d),n)),q=`[data-dc="${k}"]`,x=e.querySelector(q);if(x&&x.offsetWidth)x.focus();else{DC.m=new Date(+k.slice(0,4),+k.slice(5,7)-1,1);dcTela(q)}})}
-document.addEventListener("pointerdown",v=>{if(DC&&!v.target.closest?.("#dcal,#adPer"))dcFecha()});
-document.addEventListener("click",v=>{if(v.target.closest?.("#adPer"))DC?dcFecha(true):dcAbre();else if(DC&&v.target.closest?.(".tabs"))dcFecha()});
+document.addEventListener("pointerdown",v=>{if(DC&&!v.target.closest?.("#dcal,#perLbl"))dcFecha()});
+document.addEventListener("click",v=>{if(v.target.closest?.("#perLbl"))DC?dcFecha(true):dcAbre();else if(DC&&v.target.closest?.(".tabs"))dcFecha()});
 const adN=h=>(Math.round(h*10)/10).toLocaleString("pt-BR")+" h";
 const adBar=(o,max)=>`<span class="abar" style="width:${max?Math.max(o.t/max*100,.8):0}%">${[[o.e-o.a,"ex"],[o.a,"at"],[o.p,"pe"],[o.n,"nx"]].filter(([v])=>v>0).map(([v,c])=>`<i class="${c}" style="flex:${v} 1 0"></i>`).join("")}</span>`;
 function adFiltros(){const f=S.f,m=id=>(MO.find(x=>x.id===id)||{}).curto||id,l=[["bu","BU"],["lin","Linha"],["eq","Equipamento"],["mo","Mão de obra",m],["esp","Especialidade"],["tur","Turno"],["reg","Escala"],["fun","Função",x=>FLAB[x]||x],["ori","Mão de obra da atividade"],["tipo","Tipo"]].filter(([k])=>f[k]).map(([k,n,g])=>n+": "+(g?g(f[k]):f[k]));return l.join(" · ")||"nenhum (toda a SRC2)"}
@@ -851,16 +854,16 @@ function csMove(e){const s=$("csv");if(!s||!CSD)return;const t=$("cst"),g=$("csc
   g.style.display="";l.setAttribute("transform",`translate(${X(i)})`);a.setAttribute("cx",X(i));a.setAttribute("cy",Y(o.p));b.style.display=o.e===null?"none":"";if(o.e!==null){b.setAttribute("cx",X(i));b.setAttribute("cy",Y(o.e))}
   t.innerHTML=`<b>${WD[pd(o.d).getDay()]} ${br(o.d)}</b><br>Previsto: ${adN(o.p)} (${pc(o.p)})<br>Executado: ${o.e===null?"ainda não":adN(o.e)+" ("+pc(o.e)+")"}`;t.hidden=false;const px=X(i)/W*r.width+s.offsetLeft;t.style.left=(px>r.width/2?px-t.offsetWidth-12:px+12)+"px"}
 for(const ev of["pointermove","pointerdown"])$("view").addEventListener(ev,csMove);$("view").addEventListener("pointerleave",()=>csMove());
-function vAd(ds,mv,av){const pds=adDs(ds),inP=pds?new Set(pds):null,T=adZero(),bu={},gr={},nx=[],moN=PRODU?new Proxy({},{get:()=>"manutenção"}):Object.fromEntries(MO.map(m=>[m.id,m.curto]));let d0="",d1="";
+function vAd(ds,mv,av){const inP=new Set(ds),T=adZero(),bu={},gr={},nx=[],moN=PRODU?new Proxy({},{get:()=>"manutenção"}):Object.fromEntries(MO.map(m=>[m.id,m.curto]));let d0="",d1="";
   for(const a of AT){if(!av.has(a.id))continue;const o=adSoma(a,inP);if(!o.t&&!o.c)continue;adMais(T,o);
     const b=a.bu||"Sem BU";adMais(bu[b]=bu[b]||adZero(),o);
     const k=ADG==="atv"?a.id:ADG==="eq"?a.linha+"|"+(a.sap||""):a.linha||"—",g=gr[k]=gr[k]||{o:adZero(),k,n:0,l:ADG==="cel"?k:a.linha+" · "+(a.sap||"geral"),s:ADG==="cel"?"":ADG==="eq"?a.equip||"":a.desc||"",a};adMais(g.o,o);g.n++;
     for(const d of atDias(a))if(!inP||inP.has(d)){if(!d0||d<d0)d0=d;if(d>d1)d1=d;if(isNex(a,d))nx.push({a,d})}}
   const G=Object.values(gr).filter(g=>g.o.t).sort((x,y)=>(x.l+x.s).localeCompare(y.l+y.s)),mx=Math.max(0,...G.map(g=>g.o.t));
-  const per=inP?`${brA(pds[0])} a ${brA(pds[pds.length-1])}`:d0?`toda a programação (${br(d0)} a ${br(d1)}/${d1.slice(0,4)})`:"toda a programação";
+  const per=`${brA(ds[0])} a ${brA(ds[ds.length-1])}`;
   const agora=new Date(),dt=br(today)+"/"+today.slice(0,4)+" às "+String(agora.getHours()).padStart(2,"0")+":"+String(agora.getMinutes()).padStart(2,"0");
   const sel=(id,v,l)=>`<select id="${id}">${l.map(([x,n])=>`<option value="${x}"${x===v?" selected":""}>${esc(n)}</option>`).join("")}</select>`;
-  let h=`<div class="ad"><div class="adc"><div class="adpr"><span id="adPl">Período</span><button type="button" id="adPer" aria-haspopup="dialog" aria-expanded="${DC?"true":"false"}" aria-labelledby="adPl adPer"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><rect x="1.5" y="3" width="13" height="11.5" rx="2"/><path d="M1.5 6.5h13M5 1v3.5M11 1v3.5"/></svg>${pds?`${brA(pds[0])} a ${brA(pds[pds.length-1])}`:"Toda a programação"}</button>${ADT==="per"?`<small>segue a data de cima</small>`:""}</div><label>Ver por ${sel("adG",ADG,[["cel","Célula"],["eq","Equipamento"],["atv","Atividade"]])}</label><button type="button" class="btn pri" id="adPdf">Exportar PDF</button></div>
+  let h=`<div class="ad"><div class="adc"><label>Ver por ${sel("adG",ADG,[["cel","Célula"],["eq","Equipamento"],["atv","Atividade"]])}</label><button type="button" class="btn pri" id="adPdf">Exportar PDF</button></div>
   <div class="adh"><h2>Andamento das atividades · Manutenção SRC2</h2><div>Período: <b>${esc(per)}</b> · Filtros: <b>${esc(adFiltros())}</b> · Situação em ${dt}</div></div>`;
   if(!T.t)return h+`<div class="empty">Nenhuma atividade ${inP?"no período ":""}com esses filtros.${T.c?" Há "+adN(T.c)+" canceladas.":""}</div></div>`;
   const mt=o=>`<span class="amt">${adBar({...o},o.t)}</span>`;
@@ -1379,10 +1382,8 @@ $("view").addEventListener("change",e=>{
 document.querySelector(".tabs").addEventListener("click",e=>{const b=e.target.closest("[data-v]");if(b){S.view=b.dataset.v;savePref();render()}});
 $("kAdBtn").onclick=()=>{S.view="ad";savePref();render()};
 $("kCfBtn").onclick=()=>{S.view="cf";savePref();render()};
-$("prev").onclick=()=>{S.start=add(S.start,-Math.min(S.span,14));render()};
-$("next").onclick=()=>{S.start=add(S.start,Math.min(S.span,14));render()};
-$("hoje").onclick=()=>{S.start=monday(new Date());render()};
-$("span").value=String(S.span);$("span").onchange=e=>{S.span=+e.target.value;savePref();render()};
+$("hoje").onclick=()=>{S.start=monday(new Date());S.span=28;render()};
+
 $("novo").onclick=()=>openDlg(null,{});
 const fmap={fBu:"bu",fLin:"lin",fEq:"eq",fMo:"mo",fEsp:"esp",fTur:"tur",fReg:"reg",fFun:"fun",fOri:"ori",fTipo:"tipo"};
 for(const id in fmap)$(id).addEventListener("change",e=>{S.f[fmap[id]]=e.target.value.trim();if(id==="fLin"||id==="fBu")fillSelects();savePref();render()});
