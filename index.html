@@ -26,6 +26,1058 @@ button{cursor:pointer}
 .scroll{overflow-x:auto}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
+<style>.idi{display:inline-flex;gap:6px;align-items:center}
+.idi button{padding:0!important;margin:0!important;border:2px solid transparent!important;background:none!important;border-radius:5px!important;line-height:0;cursor:pointer;opacity:.55;min-height:0!important;min-width:0!important;width:auto!important;box-shadow:none!important}
+.idi button svg{width:28px;height:20px;border-radius:2px;display:block}
+.idi button[aria-pressed=true]{border-color:#22b8f0!important;opacity:1}
+.dir{display:inline-flex;gap:14px;align-items:center}
+.idi button:hover,.idi button:focus-visible{opacity:1}
+.idi.lg{justify-content:center;justify-self:center}
+@media print{.idi{display:none}}
+</style>
+<script>
+const DIC=`Escolher a data inicial e final¦Choose the start and end dates
+Mostrar só o dia de hoje¦Show today only
+Voltar ao Portal da Manutenção¦Back to the Maintenance Portal
+Sair da conta¦Sign out
+Filtros¦Filters
+Fechar¦Close
+Ex.: Preventiva fim de ano¦E.g. year-end preventive
+Ex.: KUKA, GH, Asman¦E.g. KUKA, GH, Asman
+O que aconteceu ou o que falta¦What happened or what is missing
+Ex.: falta de peça, máquina não liberada pela produção¦E.g. missing part, machine not released by production
+Ex.: NR-10 reciclagem¦E.g. NR-10 refresher
+Ex.: bomba com ruído — ainda funciona, mas é melhor trocar¦E.g. noisy pump — still works, but better to replace it
+Ex.: trocar a bomba na próxima parada¦E.g. replace the pump at the next shutdown
+Ex.: 321002285869 · plano H030 rev1¦E.g. 321002285869 · plan H030 rev1
+Ex.: A020¦E.g. A020
+Nome de quem pediu¦Name of the requester
+Só números¦Numbers only
+Número da nota aberta no SAP, só números¦Number of the notification opened in SAP, numbers only
+Opcional. Sem e-mail, a resposta aparece só aqui no PlanBoard¦Optional. Without an e-mail, the reply appears only here in PlanBoard
+Ex.: alimentador de pinos travando no início do turno, precisa verificar o sensor¦E.g. pin feeder jamming at the start of the shift, sensor needs checking
+Programação da manutenção SRC2¦Maintenance schedule SRC2
+Hoje¦Today
+hoje¦today
++ Nova atividade¦+ New activity
+Nova atividade¦New activity
+Portal¦Portal
+Sair¦Sign out
+Sair ({})¦Sign out ({})
+horas disponíveis no período¦hours available in the period
+horas programadas¦scheduled hours
+carga da mão de obra¦workforce load
+executado¦completed
+conflitos no período · ver lista¦conflicts in the period · view list
+Todas¦All
+Todos¦All
+todos¦all
+Linha¦Line
+Equipamento¦Equipment
+equipamento¦equipment
+equipamentos¦pieces of equipment
+Mão de obra¦Workforce
+Especialidade¦Trade
+Turno¦Shift
+Escala¦Work schedule
+Função¦Role
+Mão de obra da atividade¦Activity workforce
+ZF e terceiro¦ZF and contractor
+Terceiro (serviço externo)¦Contractor (external service)
+Terceiro¦Contractor
+Tipo¦Type
+Limpar filtros¦Clear filters
+Por mão de obra¦By workforce
+Por equipamento¦By equipment
+Dados de produção¦Production data
+Carga por pessoa¦Load per person
+Balanceamento por turno¦Balance by shift
+Andamento¦Progress
+Anotações¦Notes
+Conflitos¦Conflicts
+Oportunidades¦Opportunities
+Sugestões¦Suggestions
+Ausências¦Absences
+Calendários¦Calendars
+Equipe¦Team
+Carregando programação…¦Loading schedule…
+Linha / célula¦Line / cell
+Descrição¦Description
+Ordem SAP¦SAP order
+Início¦Start
+Fim¦End
+Horas por dia¦Hours per day
+Programada¦Scheduled
+Programado¦Scheduled
+Em execução¦In progress
+Concluída¦Completed
+Cancelada¦Cancelled
+Cancelado¦Cancelled
+incluir sábados¦include Saturdays
+incluir domingos, feriados e pontes¦include Sundays, holidays and bridge days
+Dias da atividade · execução (o dia que passa conta como executado sozinho; só mude se não foi feito), anotação do dia, atrasado, cancelamento (fica riscado e não conta na carga) e suporte de cada dia (se não escolher, vale o suporte marcado na lista abaixo)¦Activity days · completion (a past day counts as completed automatically; change it only if the work was not done), note of the day, delayed, cancellation (shown struck through, not counted in the load) and support for each day (if none is chosen, the support marked in the list below applies)
+Recursos (marque o que vai usar; clique num dia para tirar a reserva só daquele dia)¦Resources (tick what you will use; click a day to remove the booking for that day only)
+Mão de obra ZF (disponibilidade nos dias da atividade) · marque “suporte” para quem só acompanha o terceiro¦ZF workforce (availability on the activity days) · tick “support” for anyone who only accompanies the contractor
+Serviço externo (empresa)¦External service (company)
+Observação¦Remarks
+Excluir¦Delete
+✕ Cancelar atividade¦✕ Cancel activity
+⚑ Registrar backlog¦⚑ Log backlog
+Duplicar¦Duplicate
+Salvar¦Save
+Atividade¦Activity
+Dia¦Day
+Adicionar anotação¦Add note
+Salvar anotação¦Save note
+Cancelar atividade¦Cancel activity
+Motivo do cancelamento (opcional)¦Reason for cancellation (optional)
+Copiar para o backlog¦Copy to backlog
+Voltar¦Back
+Confirmar cancelamento¦Confirm cancellation
+Nova ausência¦New absence
+Colaborador¦Employee
+Motivo¦Reason
+Treinamento¦Training
+Férias¦Vacation
+Médico¦Medical
+Banco de horas¦Time bank
+Outro¦Other
+Cancelar¦Cancel
+Escala padrão (vale fora dos períodos abaixo)¦Default work schedule (applies outside the periods below)
+Períodos com escala diferente (ex.: shutdown)¦Periods with a different work schedule (e.g. shutdown)
++ Período¦+ Period
+Novo backlog¦New backlog
++ Novo backlog¦+ New backlog
+Data do registro¦Date logged
+Ponto de atenção¦Point of attention
+Ação sugerida¦Suggested action
+Urgência¦Urgency
+Material (descrição / código AA)¦Material (description / AA code)
+precisa comprar¦needs purchasing
+Nº RC¦PR no.
+Origem (ordem / plano)¦Source (order / plan)
+Identificado por¦Identified by
+Nota SAP¦SAP notification
+Horas estimadas¦Estimated hours
+Horas estimadas (obrigatório)¦Estimated hours (required)
+(obrigatório)¦(required)
+Programar¦Schedule
+Nova sugestão¦New suggestion
++ Nova sugestão¦+ New suggestion
+Data sugerida¦Suggested date
+Criticidade¦Criticality
+Quem está solicitando¦Requested by
+Criado por¦Created by
+Nota SAP (obrigatória)¦SAP notification (required)
+E-mail do solicitante (para receber a resposta)¦Requester's e-mail (to receive the reply)
+O que precisa ser feito (mínimo de 15 caracteres)¦What needs to be done (at least 15 characters)
+Enviar sugestão¦Send suggestion
+Recusar sugestão¦Reject suggestion
+Nova data¦New date
+Motivo (a produção vê este texto)¦Reason (production sees this text)
+Confirmar¦Confirm
+Apagar sugestão?¦Delete suggestion?
+Apagar¦Delete
+Avisar o solicitante?¦Notify the requester?
+Agora não¦Not now
+✉ Avisar por e-mail¦✉ Notify by e-mail
+Mover atividade¦Move activity
+Desfazer¦Undo
+Programação da manutenção. Entre com seu código Z e senha.¦Maintenance schedule. Sign in with your Z code and password.
+Código Z¦Z code
+Senha¦Password
+Repita a senha¦Repeat the password
+Entrar¦Sign in
+Primeiro acesso? Crie sua senha¦First access? Create your password
+célula parada¦cell stopped
+sem produção¦no production
+Preventiva¦Preventive
+Corretiva¦Corrective
+Melhoria¦Improvement
+Inspeção¦Inspection
+Serviço externo¦External service
+serviço externo¦external service
+Mecatrônica¦Mechatronics
+Mecânico¦Mechanical
+Eletricista¦Electrician
+eletricista¦electrician
+Aprendiz eletricista¦Electrician apprentice
+Mista¦Mixed
+Preventiva / programada¦Preventive / scheduled
+Operação normal¦Normal operation
+manutenção¦maintenance
+Confraternização Universal¦New Year's Day
+Sexta-feira Santa¦Good Friday
+Data Magna de São Paulo¦São Paulo State Day
+Aniversário de Sorocaba¦Sorocaba City Anniversary
+Dia do Trabalho¦Labor Day
+Independência¦Independence Day
+Nossa Senhora Aparecida¦Our Lady of Aparecida
+Finados¦All Souls' Day
+Proclamação da República¦Republic Day
+Consciência Negra¦Black Awareness Day
+Natal¦Christmas
+Carnaval¦Carnival
+Ponte¦Bridge day
+ponte¦bridge day
+Feriado¦Holiday
+feriado¦holiday
+Administrativo¦Office hours
+administrativo¦office hours
+turno¦shift
+#º¦#
+#º turno¦Shift #
+#º¦Shift #
+Ausente¦Absent
+ausente¦absent
+PTA (plataforma elevatória)¦AWP (aerial work platform)
+Empilhadeira¦Forklift
+Megômetro¦Megohmmeter
+Recursos: {}¦Resources: {}
+Andamento: {}¦Progress: {}
+⏱ atrasado¦⏱ delayed
+atrasado¦delayed
+{}: não executado¦{}: not completed
+✗ não executado¦✗ not completed
+não executado¦not completed
+{}: executado com atenção¦{}: completed with attention
+! atenção¦! attention
+atenção¦attention
+CANCELADO¦CANCELLED
+Ausência¦Absence
+{} está em {} e foi programado¦{} is on {} and was scheduled
+{} está em {} e foi programado {}¦{} is on {} and was scheduled {}
+ponte — só em caso muito necessário¦bridge day — only if strictly necessary
+{} está de folga ({}) e foi programado¦{} is off ({}) and was scheduled
+{} está de folga e foi programado¦{} is off and was scheduled
+{} está escalado na corretiva ({}, {}) e foi programado¦{} is assigned to corrective ({}, {}) and was scheduled
+{} com # h em # atividade(s); turno tem # h¦{} with # h in # activity(ies); the shift has # h
+{} programada no feriado {} ({})¦{} scheduled on holiday {} ({})
+{} programada no feriado{}¦{} scheduled on holiday{}
+{} programada na ponte{}¦{} scheduled on bridge day{}
+{} está em {} e foi escalado como suporte¦{} is on {} and was assigned as support
+{} · {} {} com # atividades no mesmo dia¦{} · {} {} with # activities on the same day
+Recurso¦Resource
+Recursos¦Resources
+{} reservado em # atividades no mesmo dia; só existe 1¦{} booked in # activities on the same day; only 1 exists
+{} reservado em # atividades no mesmo dia; existem #¦{} booked in # activities on the same day; # exist
+Ponte — não trabalhado (só em caso muito necessário)¦Bridge day — not worked (only if strictly necessary)
+Feriado: {}¦Holiday: {}
+empresas / técnicos terceiros no período¦contractor companies / technicians in the period
+dias de serviço externo¦external service days
+carga só se aplica à M.O. ZF¦load applies only to ZF workforce
+executado no período · ver andamento¦completed in the period · view progress
+Sugestão¦Suggestion
+Sem conexão com o banco compartilhado.¦No connection to the shared database.
+Clique para destacar o dia (de novo para tirar)¦Click to highlight the day (again to clear)
+Empresa¦Company
+Nenhum serviço externo no período com esses filtros.¦No external service in the period with these filters.
+Mão de obra terceira¦Contractor workforce
+Dias¦Days
+Serviço externo · # empresa(s) / técnico(s)¦External service · # company(ies) / technician(s)
+técnico terceiro¦contractor technician
+ZF: {}¦ZF: {}
+suporte ZF: {}¦ZF support: {}
+# dia(s)¦# day(s)
+# dia¦# day
+# dias¦# days
+dia(s)¦day(s)
+dia¦day
+dias¦days
+Linhas = empresas ou técnicos terceiros como estão no cronograma (ex.: “Claudemir (JMP)”). Passe o mouse no chip para ver a M.O. ZF de apoio.¦Rows = contractor companies or technicians as named in the schedule. Hover over a chip to see the supporting ZF workforce.
+Nenhuma pessoa com esses filtros.¦Nobody matches these filters.
+Carga¦Load
+{} · # pessoas¦{} · # people
+{} · # pessoa¦{} · # person
+#% de carga¦#% load
+Editar turno, escala e função por período¦Edit shift, work schedule and role by period
+Corretiva — {}¦Corrective — {}
+Folga — {}¦Day off — {}
+Suporte ao serviço externo {}¦Support for external service {}
+{} (não conta na carga)¦{} (not counted in the load)
+(não conta na carga)¦(not counted in the load)
+Folga / feriado / ponte (só em caso muito necessário)¦Day off / holiday / bridge day (only if strictly necessary)
+sup. = suporte a serviço externo (responsável: serviço externo; não conta na carga)¦sup. = support for external service (responsible: external service; not counted in the load)
+= suporte a serviço externo (responsável: serviço externo; não conta na carga)¦= support for external service (responsible: external service; not counted in the load)
+Escalado na corretiva (não conta como disponível para programar)¦Assigned to corrective (not counted as available for scheduling)
+Ausência (treinamento, férias, médico, banco de horas)¦Absence (training, vacation, medical, time bank)
+Conflito¦Conflict
+riscado¦struck through
+= cancelado (não conta na carga)¦= cancelled (not counted in the load)
+barrinha = andamento da atividade em horas (dia que passou conta como executado)¦small bar = activity progress in hours (past days count as completed)
+executado (mais claro = automático, forte = confirmado)¦completed (lighter = automatic, stronger = confirmed)
+= executado, mas com ocorrência¦= completed, but with an issue
+= marcado à mão no dia¦= marked manually on the day
+💬 = anotação do dia (passe o mouse ou clique para ler inteiro; todas na aba “Anotações”)¦💬 = note of the day (hover or click to read it in full; all in the “Notes” tab)
+= dia em atraso (“AT” do cronograma)¦= delayed day (“AT” in the schedule)
+Clique no dia do cabeçalho para destacar a coluna em azul (de novo para tirar) · clique num espaço vazio para lançar · clique num chip para editar · “escala” muda turno, escala e função por período · ↻ muda dentro do período · ★ líder¦Click a day in the header to highlight its column in blue (again to clear) · click an empty space to add · click a chip to edit · “schedule” changes shift, work schedule and role by period · ↻ changes within the period · ★ leader
+Produção por célula (planilhas “Dados de produção”: CC de {}, TR de {}).¦Production by cell (“Production data” spreadsheets: CC {}, TR {}).
+Vermelho¦Red
+= célula produzindo;¦= cell producing;
+verde¦green
+= livre para a manutenção. Todos os equipamentos: aba “Dados de produção”.¦= free for maintenance. All equipment: “Production data” tab.
+Nenhuma atividade no período com esses filtros. Para ver a produção de todos os equipamentos, abra a aba “Dados de produção”.¦No activities in the period with these filters. To see production for all equipment, open the “Production data” tab.
+Linha · equipamento¦Line · equipment
+geral¦general
+Geral¦General
+A célula não está nas planilhas de produção¦The cell is not in the production spreadsheets
+sem dado de produção¦no production data
+Backlogs abertos deste equipamento¦Open backlogs for this equipment
+Andamento das atividades deste equipamento: # de #¦Progress of activities on this equipment: # of #
+Andamento das atividades deste equipamento: {}¦Progress of activities on this equipment: {}
+Produção: {}¦Production: {}
+{} — CONFLITO: atividade programada com a célula produzindo¦{} — CONFLICT: activity scheduled while the cell is producing
+CONFLITO: atividade programada com a célula produzindo¦CONFLICT: activity scheduled while the cell is producing
+! obs.¦! note
+sem M.O.¦no workforce
+cancelado¦cancelled
+célula produzindo¦cell producing
+▶ célula produzindo (1T, 2T, 3T ou 4x2) — indesejado para a manutenção¦▶ cell producing (1T, 2T, 3T or 4x2) — not suitable for maintenance
+sem produção — livre para a manutenção (inclui célula parada “P” e dias de “Manutenção Preventiva” da planilha)¦no production — free for maintenance (includes stopped cell “P” and “Preventive Maintenance” days in the spreadsheet)
+Conflito: atividade programada com a célula produzindo¦Conflict: activity scheduled while the cell is producing
+Sem cor = célula fora das planilhas ou dia fora do período delas¦No color = cell not in the spreadsheets or day outside their period
+Sem dado de produção¦No production data
+Programado: {}¦Scheduled: {}
+CONFLITO¦CONFLICT
+livre¦free
+# equipamentos¦# pieces of equipment
+# equipamento¦# piece of equipment
+dias com conflito de produção¦days with production conflict
+# dias com conflito de produção¦# days with production conflict
+Produção por célula, aplicada a todos os equipamentos da célula — planilhas CC ({}) e TR ({}) da pasta “Dados de produção”. Os filtros de BU, linha e equipamento valem aqui. Clique num dia para programar.¦Production by cell, applied to all equipment in the cell — CC ({}) and TR ({}) spreadsheets from the “Production data” folder. BU, line and equipment filters apply here. Click a day to schedule.
+Nenhum equipamento com esses filtros.¦No equipment with these filters.
+Período longo: esta aba mostra só de {} a {}. Escolha outra data no topo para ver mais.¦Long period: this tab shows only {} to {}. Choose another date at the top to see more.
+Período longo: esta aba mostra só de¦Long period: this tab shows only
+Escolha outra data no topo para ver mais.¦Choose another date at the top to see more.
+O balanceamento por turno é só da mão de obra ZF. Mude o filtro “Mão de obra da atividade” para ver.¦Balance by shift covers ZF workforce only. Change the “Activity workforce” filter to see it.
+# h programadas de # h disponíveis · # pessoas¦# h scheduled of # h available · # people
+Sugestão de balanceamento:¦Balancing suggestion:
+{} está com #% e {} com #%. Se {} ({}, #% de carga própria) passasse para {}, ficaria #% contra #% (estimativa com as atividades atuais). Para fazer a troca, use o botão “escala” da pessoa no quadro.¦{} is at #% and {} at #%. If {} ({}, #% own load) moved to {}, it would be #% versus #% (estimate based on current activities). To make the change, use the person's “schedule” button on the board.
+Carga diária¦Daily load
+Nenhum conflito no período.¦No conflicts in the period.
+Data¦Date
+O que acontece¦What happens
+Atividades¦Activities
+atividade¦activity
+atividades¦activities
+# atividade¦# activity
+# atividades¦# activities
+anotação¦note
+anotações¦notes
+# anotação¦# note
+# anotações¦# notes
+conflito¦conflict
+conflitos¦conflicts
+# conflito¦# conflict
+# conflitos¦# conflicts
+sugestão¦suggestion
+sugestões¦suggestions
+# sugestão¦# suggestion
+# sugestões¦# suggestions
+backlog¦backlog
+backlogs¦backlogs
+# backlog¦# backlog
+# backlogs¦# backlogs
+Ver na planta¦View on floor plan
+Lista¦List
+Planta¦Floor plan
+Sem célula¦No cell
+criticidade #¦criticality #
+criticidade¦criticality
+de # a #¦from # to #
+Abertos¦Open
+abertos¦open
+Mostrar¦Show
+… e mais #¦… and # more
+nada aqui¦nothing here
+célula¦cell
+células¦cells
+Célula¦Cell
+{} em # células¦{} in # cells
+{} em # célula¦{} in # cell
+Mais concentradas:¦Highest concentration:
+Mais concentradas: {}¦Highest concentration: {}
+Um conflito entre duas células aparece nas duas.¦A conflict between two cells appears in both.
+Nenhum item com esses filtros.¦No items with these filters.
+Nenhum item de # a # com esses filtros.¦No items from # to # with these filters.
+{} por célula:¦{} per cell:
+Clique numa célula colorida para ver os itens dela.¦Click a colored cell to see its items.
+Planta da SRC2 com a quantidade de {} em cada célula¦SRC2 floor plan with the number of {} in each cell
+nenhum¦none
+Fora do desenho:¦Outside the drawing:
+nenhum item¦no items
+Janeiro¦January
+Fevereiro¦February
+Março¦March
+Abril¦April
+Maio¦May
+Junho¦June
+Julho¦July
+Agosto¦August
+Setembro¦September
+Outubro¦October
+Novembro¦November
+Dezembro¦December
+Janeiro #¦January #
+Fevereiro #¦February #
+Março #¦March #
+Abril #¦April #
+Maio #¦May #
+Junho #¦June #
+Julho #¦July #
+Agosto #¦August #
+Setembro #¦September #
+Outubro #¦October #
+Novembro #¦November #
+Dezembro #¦December #
+janeiro¦January
+fevereiro¦February
+março¦March
+abril¦April
+maio¦May
+junho¦June
+julho¦July
+agosto¦August
+setembro¦September
+outubro¦October
+novembro¦November
+dezembro¦December
+Número da semana¦Week number
+Sem.¦Wk.
+Sem. #¦Wk. #
+domingo¦Sunday
+segunda¦Monday
+terça¦Tuesday
+quarta¦Wednesday
+quinta¦Thursday
+sexta¦Friday
+sábado¦Saturday
+dom¦Sun
+seg¦Mon
+ter¦Tue
+qua¦Wed
+qui¦Thu
+sex¦Fri
+sáb¦Sat
+dom #¦Sun #
+seg #¦Mon #
+ter #¦Tue #
+qua #¦Wed #
+qui #¦Thu #
+sex #¦Fri #
+sáb #¦Sat #
+Sábado trabalhado no 6x1¦Working Saturday for 6x1
+domingo, # de {} de #¦Sunday, # {} #
+segunda, # de {} de #¦Monday, # {} #
+terça, # de {} de #¦Tuesday, # {} #
+quarta, # de {} de #¦Wednesday, # {} #
+quinta, # de {} de #¦Thursday, # {} #
+sexta, # de {} de #¦Friday, # {} #
+sábado, # de {} de #¦Saturday, # {} #
+# de {} de #¦# {} #
+# de {} de #, {}¦# {} #, {}
+Esta semana¦This week
+Este mês¦This month
+Este trimestre¦This quarter
+# semanas a partir desta¦# weeks from this one
+Ano de #¦Year #
+Ano de # (tudo)¦Year # (all)
+Toda a programação¦Full schedule
+Clique no dia inicial e depois no dia final.¦Click the start day, then the end day.
+Agora clique no dia final.¦Now click the end day.
+Ano anterior¦Previous year
+Mês anterior¦Previous month
+Próximo mês¦Next month
+Próximo ano¦Next year
+Data inicial¦Start date
+Data final¦End date
+Aplicar¦Apply
+Sábado trabalhado (6x1)¦Working Saturday (6x1)
+Previsto, aguardando o calendário do RH¦Expected, awaiting the HR calendar
+Domingo ou feriado¦Sunday or holiday
+Escolher o período¦Choose the period
+O período pode ter no máximo 2 anos.¦The period can be at most 2 years.
+Preencha as duas datas no formato dia/mês/ano, por exemplo 01/03/2027.¦Fill in both dates as day/month/year, for example 01/03/2027.
+nenhum (toda a SRC2)¦none (all of SRC2)
+No previsto.¦On plan.
+# atrás do previsto.¦# behind plan.
+# à frente do previsto.¦# ahead of plan.
+{} atrás do previsto.¦{} behind plan.
+{} à frente do previsto.¦{} ahead of plan.
+Nenhum dia da programação passou ainda.¦No scheduled day has passed yet.
+Curva S. {}¦S-curve. {}
+Curva S · previsto x executado (horas acumuladas)¦S-curve · planned vs. completed (cumulative hours)
+Executado #%¦Completed #%
+Executado {}¦Completed {}
+Previsto¦Planned
+Executado¦Completed
+Ver em tabela, por semana¦View as a table, by week
+Até¦Until
+Até {}¦Until {}
+Até #: previsto {}, executado {}. {}¦Until #: planned {}, completed {}. {}
+Diferença¦Difference
+ainda não¦not yet
+Previsto: {} ({})¦Planned: {} ({})
+Executado: {} ({})¦Completed: {} ({})
+Executado: {}¦Completed: {}
+Sem BU¦No BU
+às¦at
+Ver por {}¦View by {}
+Exportar PDF¦Export PDF
+Andamento das atividades · Manutenção SRC2¦Activity progress · Maintenance SRC2
+Período: # a #¦Period: # to #
+Período: {}¦Period: {}
+Filtros: {}¦Filters: {}
+Situação em {}¦Status on {}
+no período¦in the period
+Nenhuma atividade com esses filtros.¦No activities with these filters.
+Nenhuma atividade no período com esses filtros.¦No activities in the period with these filters.
+Nenhuma atividade {}com esses filtros. Há {} canceladas.¦No activities with these filters. {2} cancelled.
+Execução geral¦Overall completion
+{} executadas de {} programadas¦{} completed of {} scheduled
+cumprido do que já venceu¦done of what was due so far
+# h de # h¦# h of # h
+# de #¦# of #
+ainda a executar¦still to be done
+não executadas¦not completed
+canceladas (fora da conta)¦cancelled (not counted)
+Clique para voltar a todas as BUs¦Click to go back to all BUs
+Clique para filtrar só {}¦Click to filter only {}
+Executado com atenção¦Completed with attention
+Não executado¦Not completed
+Não executado: {}¦Not completed: {}
+Programado: {}¦Scheduled: {}
+Executado: {} ({} com atenção)¦Completed: {} ({} with attention)
+A executar: {}¦To do: {}
+Cancelado: {}¦Cancelled: {}
+Programado x executado por {} (horas)¦Scheduled vs. completed by {} (hours)
+A executar¦To do
+sem motivo anotado¦no reason noted
+Quem¦Who
+Horas¦Hours
+Nenhuma atividade marcada como não executada.¦No activity marked as not completed.
+Não executadas¦Not completed
+Não executadas (#)¦Not completed (#)
+Não executadas no período¦Not completed in the period
+Como é calculado: horas por dia x pessoas ZF na atividade (serviço só de terceiro conta como 1 pessoa). O dia que já passou conta como executado, a não ser que alguém marque “não executado”. Dias cancelados ficam fora da conta.¦How it is calculated: hours per day x ZF people on the activity (contractor-only service counts as 1 person). Past days count as completed unless someone marks “not completed”. Cancelled days are not counted.
+Andamento SRC2 {}¦Progress SRC2 {}
+Anotações do dia e observações das atividades com dias entre # e # (período do cabeçalho; os filtros também valem). Clique na linha para abrir a atividade.¦Day notes and activity remarks with days between # and # (header period; filters also apply). Click a row to open the activity.
+Nenhuma anotação no período com esses filtros.¦No notes in the period with these filters.
+obs. da atividade¦activity remark
+OM {}¦WO {}
+Anotação¦Note
+Máquinas para aproveitar¦Machines available for work
+Só aparece quando existe backlog sem programação ou sugestão pendente, a célula não está produzindo no dia e há alguém da preventiva com tempo livre. Clique num dia para programar o primeiro item da lista.¦Shown only when there is an unscheduled backlog or pending suggestion, the cell is not producing that day and someone from preventive has free time. Click a day to schedule the first item on the list.
+Livre: {}. Aceite a sugestão para programar.¦Free: {}. Accept the suggestion to schedule it.
+Livre: {}¦Free: {}
++# dia(s)¦+# day(s)
+O que fazer¦What to do
+Dias em que dá para atuar¦Days when work is possible
+Nenhuma máquina com demanda e possibilidade de parar no período.¦No machine with demand and a possible stop in the period.
+Têm demanda, mas sem dia livre no período (célula produzindo ou sem mão de obra): {}.¦With demand but no free day in the period (cell producing or no workforce): {}.
+Têm demanda, mas sem dado de produção no período: {}.¦With demand but no production data in the period: {}.
+Mão de obra livre¦Available workforce
+Oportunidades são da mão de obra ZF. Mude o filtro “Mão de obra da atividade”.¦Opportunities cover ZF workforce. Change the “Activity workforce” filter.
+só suporte¦support only
+dias-pessoa sem nenhuma atividade¦person-days with no activity
+livres no período¦free in the period
+pessoas com tempo livre¦people with free time
+backlogs abertos sem programação¦open unscheduled backlogs
+Considerar¦Consider
+Só quem está na preventiva / programada¦Only people on preventive / scheduled work
+Todos disponíveis para programar (inclui operação normal)¦Everyone available for scheduling (includes normal operation)
+Dias de trabalho da pessoa, fora de folga, ausência e corretiva, com menos horas programadas que o turno (# h). Clique na pessoa para lançar uma atividade naquele dia. Os filtros de mão de obra, especialidade, turno e escala valem aqui.¦The person's working days, excluding days off, absences and corrective, with fewer scheduled hours than the shift (# h). Click the person to add an activity on that day. Workforce, trade, shift and work schedule filters apply here.
+Nenhuma mão de obra ociosa no período com esses filtros.¦No idle workforce in the period with these filters.
+Por dia¦By day
+Lançar atividade para {} em {}¦Add activity for {} on {}
+{} · # pessoa(s) · # h livres¦{} · # person(s) · # h free
+# h livres¦# h free
+Por pessoa¦By person
+Pessoa¦Person
+Dias sem atividade¦Days without activity
+Dias com sobra¦Days with spare time
+Horas livres¦Free hours
+Backlogs para aproveitar esse tempo¦Backlogs to use this time
+Horas est.¦Est. hours
+Aberto¦Open
+aberto¦open
+Nota SAP criada¦SAP notification created
+Aguardando material¦Waiting for material
+Concluído¦Completed
+Imediato¦Immediate
+Próxima parada¦Next shutdown
+Monitorar¦Monitor
+Elétrico¦Electrical
+Hidráulico¦Hydraulic
+Pneumático¦Pneumatic
+Lubrificação¦Lubrication
+Refrigeração¦Cooling
+Recusada¦Rejected
+alta¦high
+média¦medium
+baixa¦low
+Criticidade # · {}¦Criticality # · {}
+Escolha¦Choose
+# (mais crítico)¦# (most critical)
+# (menos crítico)¦# (least critical)
+Pendentes¦Pending
+Pendentes (#)¦Pending (#)
+Aceitas em andamento¦Accepted, in progress
+Aceitas em andamento (#)¦Accepted, in progress (#)
+Concluídas¦Completed
+Concluídas (#)¦Completed (#)
+Recusadas¦Rejected
+Recusadas (#)¦Rejected (#)
+Todas (#)¦All (#)
+Todos (#)¦All (#)
+Abertos (#)¦Open (#)
+Reagendada¦Rescheduled
+Reagendada para {}¦Rescheduled to {}
+Pendente¦Pending
+Aceita, aguardando data¦Accepted, awaiting date
+Programada para {}¦Scheduled for {}
+Programada: {}¦Scheduled: {}
+Peça aqui o que a manutenção pode fazer quando a máquina estiver disponível. A resposta do PCM aparece na coluna Situação.¦Ask here for work maintenance can do when the machine is available. The planning team's (PCM) reply appears in the Status column.
+Pedidos da produção. “Aceitar” abre o backlog para completar criticidade, material e horas; “Recusar” e “Reagendar” pedem o motivo.¦Requests from production. “Accept” opens the backlog to complete criticality, material and hours; “Reject” and “Reschedule” ask for the reason.
+Só o administrador responde.¦Only the administrator replies.
+Nenhuma sugestão aqui com esses filtros.¦No suggestions here with these filters.
+Triagem¦Review
+célula produzindo ({})¦cell producing ({})
+célula livre¦cell free
+Nota SAP {}¦SAP notification {}
+aguarda o administrador¦awaiting the administrator
+Aceitar¦Accept
+Reagendar¦Reschedule
+Recusar¦Reject
+Voltar para pendente¦Return to pending
+Ver backlog¦View backlog
+Apagar sugestão¦Delete suggestion
+criado por {}¦created by {}
+O que precisa ser feito¦What needs to be done
+Solicitante¦Requester
+Situação¦Status
+Calendário¦Calendar
+Como ver as sugestões¦How to view the suggestions
+executante a definir¦assignee to be defined
+Ordem: {}¦Order: {}
+Ordem:¦Order:
+sem ordem¦no order
+Executante: {}¦Assignee: {}
+atividades programadas¦scheduled activities
+# atividades programadas¦# scheduled activities
+# atividade programada¦# scheduled activity
+atividade programada¦scheduled activity
+sábado trabalhado¦working Saturday
+Mês atual¦Current month
+# neste mês, # em outros meses, # sem data¦# this month, # in other months, # without date
+# neste mês, # em outros meses¦# this month, # in other months
+# neste mês, # sem data¦# this month, # without date
+# neste mês¦# this month
+# sugestões neste mês, # em outros meses, # sem data¦# suggestions this month, # in other months, # without date
+# sugestões neste mês, # em outros meses¦# suggestions this month, # in other months
+# sugestões neste mês, # sem data¦# suggestions this month, # without date
+# sugestões neste mês¦# suggestions this month
+# sugestão neste mês, # em outros meses, # sem data¦# suggestion this month, # in other months, # without date
+# sugestão neste mês, # em outros meses¦# suggestion this month, # in other months
+# sugestão neste mês, # sem data¦# suggestion this month, # without date
+# sugestão neste mês¦# suggestion this month
+Dia com atividade programada¦Day with scheduled activity
++ Nova sugestão neste dia¦+ New suggestion on this day
+⚠ Já tem # atividades programadas neste dia:¦⚠ There are already # scheduled activities on this day:
+⚠ Já tem # atividade programada neste dia:¦⚠ There is already # scheduled activity on this day:
+Nenhuma atividade de manutenção programada neste dia.¦No maintenance activity scheduled on this day.
+Nenhuma atividade de manutenção programada neste dia com esses filtros.¦No maintenance activity scheduled on this day with these filters.
+Sem data · #¦No date · #
+nenhuma sugestão¦no suggestions
+nenhuma sugestão com esses filtros¦no suggestions with these filters
+com esses filtros¦with these filters
+Abre o e-mail pronto para {}¦Opens a ready-made e-mail to {}
+Avisar de novo¦Notify again
+Avisar por e-mail¦Notify by e-mail
+e-mail aberto em {}¦e-mail opened on {}
+Para {} ({}). O e-mail abre pronto; você confere e envia. Se preferir depois, o botão continua em Sugestões e no Backlog.¦To {} ({}). The e-mail opens ready; you check it and send it. If you prefer to do it later, the button stays in Suggestions and Backlog.
+⚠ {} é {}: a manutenção está de folga.¦⚠ {} is {}: maintenance is off.
+⚠ Nesse dia a célula está programada para produzir ({}).¦⚠ On this day the cell is scheduled to produce ({}).
+Nesse dia a célula não tem produção programada.¦On this day the cell has no production scheduled.
+⚠ Esse equipamento já tem atividade programada em {}:¦⚠ This equipment already has an activity scheduled on {}:
+⚠ Essa linha já tem atividade programada em {}:¦⚠ This line already has an activity scheduled on {}:
+⚠ Na mesma linha, em {}:¦⚠ On the same line, on {}:
+Nenhuma atividade de manutenção programada nessa linha em {}.¦No maintenance activity scheduled on this line on {}.
+⚠ Já existe sugestão pendente para esse equipamento em {}: {}¦⚠ There is already a pending suggestion for this equipment on {}: {}
+⚠ Já existe sugestão pendente nessa linha em {}: {}¦⚠ There is already a pending suggestion for this line on {}: {}
+Em outras linhas, nesse dia, já tem # atividade programada:¦On other lines there is already # activity scheduled on this day:
+Em outras linhas, nesse dia, já tem # atividades programadas:¦On other lines there are already # activities scheduled on this day:
+⚠ Nesse dia já tem # atividade programada:¦⚠ There is already # activity scheduled on this day:
+⚠ Nesse dia já tem # atividades programadas:¦⚠ There are already # activities scheduled on this day:
+Linha não encontrada. Escolha uma da lista.¦Line not found. Choose one from the list.
+Escolha o turno.¦Choose the shift.
+Escolha a criticidade, de 1 a 10.¦Choose the criticality, from 1 to 10.
+Informe quem está solicitando.¦Enter who is requesting.
+Informe o número da nota SAP (só números). Sem nota aberta no SAP não dá para enviar a sugestão.¦Enter the SAP notification number (numbers only). A suggestion cannot be sent without a notification opened in SAP.
+Confira o e-mail do solicitante.¦Check the requester's e-mail.
+Detalhe mais: a descrição tem # de no mínimo 15 caracteres.¦Add more detail: the description has # of at least 15 characters.
+Produção¦Production
+Sugestão enviada¦Suggestion sent
+Ela sai de Sugestões e do Backlog para todo mundo.¦It is removed from Suggestions and Backlog for everyone.
+{} Ela sai de Sugestões e do Backlog para todo mundo.¦{} It is removed from Suggestions and Backlog for everyone.
+Apagar também a atividade programada{}¦Also delete the scheduled activity{}
+Sugestão e atividade apagadas¦Suggestion and activity deleted
+Sugestão apagada¦Suggestion deleted
+Sugestão voltou para pendente¦Suggestion returned to pending
+Reagendar sugestão¦Reschedule suggestion
+Escreva o motivo.¦Write the reason.
+Sugestão recusada¦Suggestion rejected
+Sugestão reagendada¦Suggestion rescheduled
+(# sem RC)¦(# without PR)
+imediatos¦immediate
+sem nota SAP¦no SAP notification
+precisam de compra¦need purchasing
+programados¦scheduled
+concluídos¦completed
+Pontos de atenção encontrados na execução. Os filtros de BU, linha e equipamento valem aqui. “Programar” cria uma atividade do tipo Backlog no quadro; quando ela for concluída, o backlog fecha junto; se for cancelada ou excluída, o backlog volta a ficar aberto. Sugestões aceitas da produção entram aqui.¦Points of attention found during work. BU, line and equipment filters apply here. “Schedule” creates a Backlog activity on the board; when it is completed the backlog closes with it; if it is cancelled or deleted, the backlog reopens. Accepted production suggestions come here.
+Nenhum backlog com esses filtros.¦No backlogs with these filters.
+Nenhum backlog aberto com esses filtros.¦No open backlogs with these filters.
+RC {}¦PR {}
+sem RC¦no PR
+por {}¦by {}
+Ponto de atenção → ação¦Point of attention → action
+Material / compra¦Material / purchase
+Origem¦Source
+Programação¦Schedule
+Só o administrador aceita ou recusa sugestões¦Only the administrator accepts or rejects suggestions
+Aceitar sugestão → backlog¦Accept suggestion → backlog
+Editar backlog¦Edit backlog
+Preencha a linha e o ponto de atenção.¦Fill in the line and the point of attention.
+Informe as horas estimadas (mínimo 0,5).¦Enter the estimated hours (minimum 0.5).
+Backlog salvo¦Backlog saved
+Backlog excluído¦Backlog deleted
+nenhuma¦none
+{} e mais # dia(s)¦{} and # more day(s)
+Nome do recurso¦Resource name
+Quantidade¦Quantity
+Tirar¦Remove
+Tirar {}¦Remove {}
+Recursos compartilhados¦Shared resources
+Aparecem na tela da atividade para reservar. Se mais atividades reservarem no mesmo dia do que a quantidade que existe, aparece em Conflitos.¦Available for booking on the activity screen. If more activities book them on the same day than the quantity that exists, it appears in Conflicts.
+Próximas reservas¦Upcoming bookings
++ Adicionar recurso¦+ Add resource
+Vazio = horas por turno. Ex.: 4 para aprendiz de meio período¦Empty = hours per shift. E.g. 4 for a part-time apprentice
+editar escala¦edit schedule
+escala¦schedule
++ Adicionar pessoa¦+ Add person
+Horas por turno¦Hours per shift
+Turma 1 do 4x2 começa o ciclo em¦Crew 1 of 4x2 starts the cycle on
+Feriados (dd/mm/aaaa, separados por vírgula)¦Holidays (dd/mm/yyyy, separated by commas)
+Pontes — não trabalhados, só em caso muito necessário (dd/mm/aaaa, separados por vírgula)¦Bridge days — not worked, only if strictly necessary (dd/mm/yyyy, separated by commas)
+Nome¦Name
+Apelido¦Short name
+CT SAP¦SAP work center
+Turno, escala e função¦Shift, work schedule and role
+Horas/dia¦Hours/day
+Ativo¦Active
+4x2: a turma 1 trabalha 4 dias a partir da data acima e folga 2 (pelo calendário 2026, 07/12 é o 1º dia de trabalho da turma 1); a turma 2 começa 2 dias depois e a turma 3, 4 dias depois. “Função” corretiva tira a pessoa da capacidade de programação nesses dias.¦4x2: crew 1 works 4 days from the date above and is off 2 (in calendar 2026, 07/12 is day 1 of work for crew 1); crew 2 starts 2 days later and crew 3, 4 days later. The corrective “role” removes the person from the scheduling capacity on those days.
+Dias no período¦Days in the period
+Nenhum serviço externo com esses filtros.¦No external service with these filters.
+sobrecarregados¦overloaded
+com folga (abaixo de 50%)¦with spare capacity (below 50%)
+com conflito¦with conflict
+com ausência no período¦with absence in the period
+pessoas¦people
+pessoa¦person
+Função · turno · escala¦Role · shift · work schedule
+(barra até 150%)¦(bar up to 150%)
+Disponível¦Available
+Dias livres¦Free days
+Dias sobrecarregados¦Overloaded days
+Dias de suporte¦Support days
+Dias na corretiva¦Corrective days
+Folgas¦Days off
+Ordenado da maior para a menor carga. A marca na barra indica 100%. Horas livres = disponível − programado; dias livres = dias de trabalho sem nada programado.¦Sorted from highest to lowest load. The mark on the bar indicates 100%. Free hours = available − scheduled; free days = working days with nothing scheduled.
+Editar¦Edit
+Atividades afetadas¦Affected activities
+Nenhuma ausência cadastrada.¦No absences registered.
++ Nova ausência¦+ New absence
+Treinamento, férias, médico ou banco de horas: a pessoa sai da capacidade nesses dias e qualquer atividade programada vira conflito.¦Training, vacation, medical or time bank: the person is removed from capacity on those days and any scheduled activity becomes a conflict.
+Treinamento, férias, médico ou banco de horas: a pessoa sai da capacidade nesses dias e qualquer atividade programada vira conflito. Você lança e edita só as suas.¦Training, vacation, medical or time bank: the person is removed from capacity on those days and any scheduled activity becomes a conflict. You enter and edit only your own.
+# dia(s) corrido(s): {}¦# calendar day(s): {}
+Defina início e fim¦Set start and end
+Essa pessoa está programada nesses dias em: {}. Vai aparecer como conflito até ser reprogramada.¦This person is scheduled on those days in: {}. It will appear as a conflict until rescheduled.
+Seu centro de trabalho não está na aba Equipe. Fale com o PCM.¦Your work center is not in the Team tab. Contact the maintenance planning team (PCM).
+Editar ausência¦Edit absence
+Datas inválidas.¦Invalid dates.
+Ausência atualizada¦Absence updated
+Ausência cadastrada¦Absence registered
+Ausência excluída¦Absence deleted
+Padrão: {}¦Default: {}
+De¦From
+Remover período¦Remove period
+Turma 4x2¦4x2 crew
+turma #¦crew #
+Escala de {}¦Work schedule of {}
+Confira as datas dos períodos.¦Check the period dates.
+Há períodos sobrepostos.¦There are overlapping periods.
+Escala de {} atualizada¦Work schedule of {} updated
+5x2 · Administrativo / mensalistas¦5x2 · Office hours / salaried
+6x1 · 1º e 2º turno¦6x1 · shifts 1 and 2
+6x1 · 3º turno¦6x1 · shift 3
+4x2 · Turma #¦4x2 · Crew #
+Turma #¦Crew #
+Trab.¦Work
+Folga¦Day off
+folga¦day off
+Calendário das escalas¦Work schedule calendar
+Fonte: calendários 2026 de 5x2, 6x1 (sábados e domingos trabalhados) e 4x2 (folga por turma) da pasta Calendários. No 6x1, o 1º e o 2º turno trabalham o sábado da semana marcada e o 3º turno, o domingo. Folgas de 24 e 31/12 do 6x1 conforme as compensações.¦Source: calendars 2026 for 5x2, 6x1 (Saturdays and Sundays worked) and 4x2 (days off by crew) from the Calendars folder. On 6x1, shifts 1 and 2 work the Saturday of the marked week and shift 3 works the Sunday. 6x1 days off on 24 and 31/12 follow the compensation days.
+Dias trab.¦Work days
+4x2 · quem trabalha e quem folga¦4x2 · who works and who is off
+Cor da turma nos dias trabalhados (turma 1 verde, turma 2 amarela, turma 3 cinza). O ciclo da turma 1 começa em {}; a turma 2 começa 2 dias depois e a turma 3, 4 dias depois.¦Crew color on working days (crew 1 green, crew 2 yellow, crew 3 gray). The cycle of crew 1 starts on {}; crew 2 starts 2 days later and crew 3, 4 days later.
+Ninguém em 4x2 neste período.¦Nobody on 4x2 in this period.
+ninguém¦nobody
+Escala do dia¦Schedule of the day
+Folga · #¦Day off · #
+Ausentes · #¦Absent · #
+Não foi possível salvar: {}¦Could not save: {}
+Geral / várias máquinas¦General / several machines
+Várias / geral¦Several / general
+Não usa neste dia. Clique para reservar¦Not used on this day. Click to book
+Reservado neste dia. Clique para tirar¦Booked on this day. Click to remove
+Nenhum recurso cadastrado. Cadastre na aba Equipe.¦No resources registered. Register them in the Team tab.
+Recurso já reservado: {} em {}.¦Resource already booked: {} on {}.
+Tirar {} deste dia¦Remove {} from this day
+sem suporte neste dia¦no support on this day
++ outro suporte…¦+ other support…
++ suporte só deste dia…¦+ support for this day only…
+— sem suporte neste dia¦— no support on this day
+↺ voltar ao suporte geral¦↺ back to the general support
+Suporte de {}¦Support on {}
+Suporte: {}¦Support: {}
+{} é feriado e vai aparecer em Conflitos.¦{} is a holiday and will appear in Conflicts.
+{} são feriados e vão aparecer em Conflitos.¦{} are holidays and will appear in Conflicts.
+{} é feriado e ficou fora da programação. Para trabalhar no feriado, marque “incluir domingos, feriados e pontes”.¦{} is a holiday and was left out of the schedule. To work on the holiday, tick “include Sundays, holidays and bridge days”.
+{} são feriados e ficaram fora da programação. Para trabalhar no feriado, marque “incluir domingos, feriados e pontes”.¦{} are holidays and were left out of the schedule. To work on a holiday, tick “include Sundays, holidays and bridge days”.
+# cancelado(s)¦# cancelled
+# atrasado(s)¦# delayed
+✓ executado (automático)¦✓ completed (automatic)
+Execução de {}¦Completion on {}
+✓ executado (confirmado)¦✓ completed (confirmed)
+! executado com atenção¦! completed with attention
+Por que não foi executado?¦Why was it not completed?
+O que aconteceu?¦What happened?
+Anotação do dia¦Note of the day
+Anotação de {}¦Note for {}
+na corretiva em # dia(s)¦on corrective on # day(s)
+ausente em # dia(s)¦absent on # day(s)
+ocupado em # dia(s)¦busy on # day(s)
+folga em # dia(s)¦off on # day(s)
+Só acompanha o serviço externo: não conta na carga nem gera conflito de escala¦Only accompanies the external service: not counted in the load and creates no schedule conflict
+suporte¦support
+Execução: ZF + serviço externo ({})¦Carried out by: ZF + external service ({})
+Execução: ZF¦Carried out by: ZF
+Responsável pela execução: serviço externo ({})¦Responsible for the work: external service ({})
+Sem mão de obra definida¦No workforce assigned
+Atenção: o equipamento {} já tem {}.¦Attention: equipment {} already has {}.
+Conflito de produção: o equipamento estará produzindo em {}. Combine com a produção ou escolha dias livres.¦Production conflict: the equipment will be producing on {}. Agree it with production or choose free days.
+registrado na atividade¦recorded in the activity
+Nenhuma anotação ainda.¦No notes yet.
+Editar minha anotação¦Edit my note
+Salvar alteração¦Save change
+Cancelado em¦Cancelled on
+Suporte¦Support
+Escreva a anotação.¦Write the note.
+Esta atividade não tem nenhum dia marcado.¦This activity has no days selected.
+Anotação salva¦Note saved
+Anotações da operação¦Notes from operations
+Editar atividade¦Edit activity
+Obrigatória¦Required
+↺ Reativar atividade¦↺ Reactivate activity
+Atividade cancelada¦Activity cancelled
+Essa atividade já tem um registro no backlog, que continua em aberto.¦This activity already has a backlog entry, which remains open.
+Cancelar o dia {}¦Cancel day {}
+Cancelar o dia¦Cancel day
+O motivo fica na anotação dos # dias cancelados, junto com o que já estava escrito. Depois clique em Salvar na atividade.¦The reason is added to the notes of the # cancelled days, next to what was already written. Then click Save on the activity.
+O motivo fica na anotação dos # dias cancelados. Depois clique em Salvar na atividade.¦The reason is added to the notes of the # cancelled days. Then click Save on the activity.
+O motivo fica na anotação do dia, junto com o que já estava escrito. Depois clique em Salvar na atividade.¦The reason is added to the note of the day, next to what was already written. Then click Save on the activity.
+O motivo fica na anotação do dia. Depois clique em Salvar na atividade.¦The reason is added to the note of the day. Then click Save on the activity.
+Nenhum dia no intervalo escolhido.¦No days in the chosen range.
+Informe a ordem SAP. Sem ordem, só o administrador cria atividade.¦Enter the SAP order. Without an order, only the administrator can create an activity.
+Atividade atualizada¦Activity updated
+Atividade atualizada {}¦Activity updated {}
+Atividade lançada¦Activity added
+Atividade lançada para {}¦Activity added for {}
+Atividade lançada {}¦Activity added {}
+{} fora do período que está na tela¦{} outside the period on screen
+fora do período que está na tela¦outside the period on screen
+copiada para o backlog¦copied to the backlog
+Atividade excluída¦Activity deleted
+Nova atividade (cópia)¦New activity (copy)
+{}: esse dia já passou.¦{}: this day has already passed.
+{}: {} está em {}.¦{}: {} is on {}.
+{}: {} está de folga.¦{}: {} is off.
+{}: {} está na corretiva.¦{}: {} is on corrective.
+{}: {} já tem {} (# h).¦{}: {} already has {} (# h).
+{}: {} (suporte) está em {}.¦{}: {} (support) is on {}.
+{}: {} já reservado ({}).¦{}: {} already booked ({}).
+{}: a célula estará produzindo ({}).¦{}: the cell will be producing ({}).
+{}: o equipamento já tem {}.¦{}: the equipment already has {}.
+Fica em: {}¦New days: {}
+Atenção:¦Attention:
+Só a data muda. Para trocar a pessoa ou o equipamento, abra a atividade.¦Only the date changes. To change the person or the equipment, open the activity.
+Mover a atividade inteira (# dias)¦Move the whole activity (# days)
+Mover só este dia¦Move this day only
+Essa atividade não existe mais¦This activity no longer exists
+A atividade foi alterada por outra pessoa. Tente mover de novo.¦The activity was changed by someone else. Try moving it again.
+Atividade movida¦Activity moved
+Atividade movida {}¦Activity moved {}
+{} passou para o # turno¦{} moved to shift #
+{} passou para o #º turno¦{} moved to shift #
+{} passou para a escala {}¦{} moved to work schedule {}
+{} passou para o administrativo¦{} moved to office hours
+{} passou para o {}¦{} moved to {}
+Novo recurso¦New resource
+{} saiu da lista de recursos¦{} removed from the resource list
+Novo técnico¦New technician
+Novo¦New
+Criar conta e entrar¦Create account and sign in
+Já tenho senha: entrar¦I already have a password: sign in
+Primeiro acesso: digite seu código Z (ex.: Z0000000) e escolha uma senha de pelo menos 6 caracteres.¦First access: enter your Z code (e.g. Z0000000) and choose a password of at least 6 characters.
+Digite seu código Z: a letra Z e os números, sem espaços (ex.: Z0000000).¦Enter your Z code: the letter Z followed by the numbers, without spaces (e.g. Z0000000).
+As senhas não são iguais.¦The passwords do not match.
+Esse código Z não está liberado. Fale com o PCM.¦This Z code is not authorized. Contact the maintenance planning team (PCM).
+Esse código Z já tem senha. Use “Já tenho senha: entrar”. Se esqueceu a senha, fale com o PCM.¦This Z code already has a password. Use “I already have a password: sign in”. If you forgot it, contact the maintenance planning team (PCM).
+Senha fraca: use pelo menos 6 caracteres.¦Weak password: use at least 6 characters.
+Código Z ou senha incorretos.¦Incorrect Z code or password.
+Muitas tentativas. Espere alguns minutos.¦Too many attempts. Wait a few minutes.
+O cadastro está desativado no Firebase. Fale com o PCM.¦Registration is disabled in Firebase. Contact the maintenance planning team (PCM).
+Não foi possível entrar: {}¦Could not sign in: {}
+O acesso agora é pelo código Z. Use “Primeiro acesso” para criar sua senha.¦Access is now by Z code. Use “First access” to create your password.
+Não foi possível conferir seu acesso: {}. Recarregue a página.¦Could not check your access: {}. Reload the page.
+Seu nível de acesso ainda não foi definido. Fale com o PCM.¦Your access level has not been set yet. Contact the maintenance planning team (PCM).
+Não foi possível carregar o Firebase: {}¦Could not load Firebase: {}
+O banco compartilhado está demorando para responder. Recarregue a página se a programação não aparecer.¦The shared database is taking a while to respond. Reload the page if the schedule does not appear.
+Erro ao ler o banco: {}¦Error reading the database: {}
+Criado por Samuel Miranda¦Created by Samuel Miranda
+# a #¦# to #
+# turno¦# shift
+# turnos¦# shifts
+escala #x#¦#x# schedule
+férias¦vacation
+médico¦medical
+treinamento¦training
+banco de horas¦time bank
+outro¦other
+({}), com {}¦({}), with {}
+{}, #º turno, {}¦{}, shift #, {}
+{}, Administrativo, {}¦{}, Office hours, {}
+{}, ADM, {}¦{}, Office hours, {}
+Ver por¦View by
+# às #¦# at #
+previsto¦planned
+(# h), executado¦(# h), completed
+Anotações do dia e observações das atividades com dias entre¦Day notes and activity remarks with days between
+e¦and
+(período do cabeçalho; os filtros também valem). Clique na linha para abrir a atividade.¦(header period; filters also apply). Click a row to open the activity.
+# Mecânico¦# Mechanical
+# Eletricista¦# Electrician
+# Mecatrônica¦# Mechatronics
+# Aprendiz eletricista¦# Electrician apprentice
+Sem data¦No date
+{} em #/#¦{} on #/#
+{}, # atividade¦{}, # activity
+{} # atividade¦{} # activity
+{} por célula: {}¦{} per cell: {}
+{}, # atividades¦{}, # activities
+{} # atividades¦{} # activities
+{} por célula: {}¦{} per cell: {}
+{}, # conflito¦{}, # conflict
+{} # conflito¦{} # conflict
+{} por célula: {}¦{} per cell: {}
+{}, # conflitos¦{}, # conflicts
+{} # conflitos¦{} # conflicts
+{} por célula: {}¦{} per cell: {}
+{}, # anotação¦{}, # note
+{} # anotação¦{} # note
+{} por célula: {}¦{} per cell: {}
+{}, # anotações¦{}, # notes
+{} # anotações¦{} # notes
+{} por célula: {}¦{} per cell: {}
+{}, # sugestão¦{}, # suggestion
+{} # sugestão¦{} # suggestion
+{} por célula: {}¦{} per cell: {}
+{}, # sugestões¦{}, # suggestions
+{} # sugestões¦{} # suggestions
+{} por célula: {}¦{} per cell: {}
+{}, # backlog¦{}, # backlog
+{} # backlog¦{} # backlog
+{} por célula: {}¦{} per cell: {}
+{}, # backlogs¦{}, # backlogs
+{} # backlogs¦{} # backlogs
+{} por célula: {}¦{} per cell: {}
+a executar¦to do
+dd/mm/aaaa¦dd/mm/yyyy
+# célula¦# cell
+# células¦# cells
+em¦in
+Mais concentradas¦Highest concentration
+de # a #. Mais concentradas:¦from # to #. Highest concentration:
+{} (mais crítico)¦{} (most critical)
+{} (menos crítico)¦{} (least critical)
+Período¦Period`;
+/* Idioma: o site é escrito em português; em inglês, este tradutor troca os textos da tela pelo dicionário DIC (português¦inglês). "#" = número, "{}" = trecho livre. */
+(()=>{
+const NUM="\\d+(?:[.,/:]\\d+)*",RN=new RegExp(NUM,"g"),EX=new Map(),PT=[],CA=new Map(),TX=new WeakMap(),AT=new WeakMap(),ATR=["title","placeholder","aria-label","alt"],PULA="script,style,textarea,[translate=no],[lang=en]:not(html)";
+let EN=false,ob=null;
+DIC.trim().split("\n").forEach(l=>{const[a,b]=l.split("¦");if(b===undefined)return;
+  if(a.includes("{}"))PT.push([new RegExp("^"+a.replace(RN,"#").replace(/[.*+?^$()|[\]\\]/g,"\\$&").replace(/#/g,"("+NUM+")").replace(/\{\}/g,"([^]+?)")+"$"),a.replace(RN,"#").match(/#|\{\}/g),b.replace(RN,m=>m).replace(/(\{\d\})|\d+(?:[.,/:]\d+)*/g,(m,g)=>g||"#"),a.replace(/#|\{\}/g,"").length]);
+  else EX.set(a.replace(RN,"#"),b.replace(RN,"#"))});
+PT.sort((a,b)=>b[3]-a[3]);
+function acha(s){
+  const n=s.match(RN)||[],e=EX.get(n.length?s.replace(RN,"#"):s);
+  if(e!==undefined){let i=0;return e.replace(/#/g,()=>n[i++]??"")}
+  for(const[r,tk,en]of PT){const m=r.exec(s);if(!m)continue;const ns=[],ts=[];tk.forEach((t,i)=>(t==="#"?ns:ts).push(m[i+1]));let i=0,j=0;
+    return en.replace(/#|\{(\d?)\}/g,(x,k)=>x==="#"?ns[i++]??"":k?T(ts[k-1]):T(ts[j++]))}
+  return null}
+function parte(s){
+  let r=acha(s);if(r!==null)return r;
+  for(const sp of["\n"," · "," • "," — "]){if(s.includes(sp))return s.split(sp).map(T).join(sp)}
+  const m=/^([^\p{L}\p{N}]*)([^]*?)([^\p{L}\p{N}]*)$/u.exec(s);
+  if(m&&m[2]&&(m[1]||m[3])){r=acha(m[2]);if(r!==null)return m[1]+r+m[3];if(m[1]||m[3]){const x=dois(m[2]);if(x!==null)return m[1]+x+m[3]}}
+  r=dois(s);if(r!==null)return r;
+  if(window.FALTA)FALTA.add(s);return s}
+function dois(s){const i=s.indexOf(": ");if(i<1)return null;const a=acha(s.slice(0,i+1))??acha(s.slice(0,i));return a===null?null:a.replace(/:$/,"")+": "+T(s.slice(i+2))}
+function T(o){
+  if(!/\p{L}/u.test(o))return o;
+  let r=CA.get(o);if(r!==undefined)return r;
+  const m=/^(\s*)([^]*?)(\s*)$/.exec(o);r=m[1]+parte(m[2].replace(/[^\S\n]+/g," "))+m[3];
+  if(CA.size>20000)CA.clear();CA.set(o,r);if(window.FEITO&&r!==o)FEITO.set(o,r);return r}
+function noTexto(n){
+  const p=n.parentElement;if(!p||p.closest(PULA))return;
+  const v=n.data,g=TX.get(n);if(g&&g[1]===v)return;
+  const t=T(v.replace(/\s*\n\s*/g," "));
+  if(t===v||t===v.replace(/\s*\n\s*/g," "))return;
+  if(p.tagName==="OPTION"&&!p.hasAttribute("value"))p.setAttribute("value",p.value);
+  TX.set(n,[v,t]);n.data=t}
+function noAtr(e,a){
+  const v=e.getAttribute(a);if(!v||e.closest(PULA.replace("textarea,","")))return;
+  let g=AT.get(e);if(!g)AT.set(e,g={});if(g[a]&&g[a][1]===v)return;
+  const t=T(v);if(t!==v){g[a]=[v,t];e.setAttribute(a,t)}}
+function anda(n,f,h){
+  if(n.nodeType===3)return f(n);if(n.nodeType!==1)return;
+  const el=[n,...n.querySelectorAll("[title],[placeholder],[aria-label],[alt]")];for(const e of el)for(const a of ATR)if(e.hasAttribute(a))h(e,a);
+  const w=document.createTreeWalker(n,4);let x;while(x=w.nextNode())f(x)}
+function liga(){
+  if(!ob)ob=new MutationObserver(ms=>{for(const m of ms){if(m.type==="childList")m.addedNodes.forEach(n=>anda(n,noTexto,noAtr));else if(m.type==="attributes")noAtr(m.target,m.attributeName);else noTexto(m.target)}});
+  ob.observe(document.documentElement,{childList:true,subtree:true,characterData:true,attributes:true,attributeFilter:ATR});
+  anda(document.documentElement,noTexto,noAtr)}
+function volta(){
+  ob?.disconnect();
+  anda(document.documentElement,n=>{const g=TX.get(n);if(g&&g[1]===n.data)n.data=g[0];TX.delete(n)},(e,a)=>{const g=AT.get(e)?.[a];if(g&&g[1]===e.getAttribute(a))e.setAttribute(a,g[0]);if(g)delete AT.get(e)[a]})}
+const botoes=()=>document.querySelectorAll("[data-idi]").forEach(b=>b.setAttribute("aria-pressed",String((b.dataset.idi==="en")===EN)));
+function idioma(en){EN=en;document.documentElement.lang=en?"en":"pt-BR";en?liga():volta();botoes()}
+window.TRAD=s=>EN?T(s):s;
+document.addEventListener("click",e=>{const b=e.target.closest?.("[data-idi]");if(!b)return;const en=b.dataset.idi==="en";try{localStorage.setItem("idiomaSRC2",en?"en":"pt")}catch(_){}if(en!==EN)idioma(en)});
+document.addEventListener("DOMContentLoaded",botoes);
+let g="pt";try{g=localStorage.getItem("idiomaSRC2")}catch(_){}if(g==="en")idioma(true);
+})();
+</script>
 </head>
 <body>
 
@@ -58,6 +1110,7 @@ button.kpi{border:0;text-align:left}
     <button id="hoje" title="Mostrar só o dia de hoje">Hoje</button>
     <button class="btn pri" id="novo">+ Nova atividade</button>
     <a class="btn" href="https://manutsrc2.github.io/manutencao-src2/" title="Voltar ao Portal da Manutenção" style="display:inline-flex;align-items:center;gap:7px;background:#0b1e3a73;border-color:#ffffff40;border-radius:999px;color:#fff;text-decoration:none"><svg viewBox="0 0 24 24" width="17" height="17" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l9-8 9 8M5 9.5V21h14V9.5M10 21v-6h4v6"/></svg>Portal</a>
+    <span class="idi" role="group" aria-label="Idioma / Language" translate="no"><button type="button" data-idi="pt" aria-pressed="true" aria-label="Português" title="Português"><svg viewBox="0 0 28 20" aria-hidden="true"><path fill="#009b3a" d="M0 0h28v20H0z"/><path fill="#fedf00" d="M14 2.2 25.2 10 14 17.8 2.8 10z"/><circle cx="14" cy="10" r="4.6" fill="#002776"/><path d="M9.7 8.9c3.2-.5 6.300.4 8.700 2.500" fill="none" stroke="#fff" stroke-width=".9"/></svg></button><button type="button" data-idi="en" aria-pressed="false" aria-label="English" title="English"><svg viewBox="0 0 28 20" aria-hidden="true"><path fill="#fff" d="M0 0h28v20H0z"/><path stroke="#b22234" stroke-width="1.54" d="M0 .77h28M0 3.85h28M0 6.92h28M0 10h28M0 13.080h28M0 16.150h28M0 19.230h28"/><path fill="#3c3b6e" d="M0 0h12v10.770H0z"/><path stroke="#fff" stroke-width="1" stroke-linecap="round" stroke-dasharray="0 2.400" d="M1.800 2h9.600M3 4.200h7.200M1.800 6.400h9.600M3 8.600h7.200"/></svg></button></span>
     <button class="btn" id="sair" hidden title="Sair da conta">Sair</button>
   </div>
 </header>
@@ -440,6 +1493,7 @@ body.prtad{background:#fff;color-scheme:light;-webkit-print-color-adjust:exact;p
     <button type="submit" id="lgBtn">Entrar</button>
     <div class="er" id="lgErr" role="alert"></div>
     <a href="#" id="lgMode" style="font-size:14px;color:var(--zf);text-align:center">Primeiro acesso? Crie sua senha</a>
+    <span class="idi lg" role="group" aria-label="Idioma / Language" translate="no"><button type="button" data-idi="pt" aria-pressed="true" aria-label="Português" title="Português"><svg viewBox="0 0 28 20" aria-hidden="true"><path fill="#009b3a" d="M0 0h28v20H0z"/><path fill="#fedf00" d="M14 2.2 25.2 10 14 17.8 2.8 10z"/><circle cx="14" cy="10" r="4.6" fill="#002776"/><path d="M9.7 8.9c3.2-.5 6.300.4 8.700 2.500" fill="none" stroke="#fff" stroke-width=".9"/></svg></button><button type="button" data-idi="en" aria-pressed="false" aria-label="English" title="English"><svg viewBox="0 0 28 20" aria-hidden="true"><path fill="#fff" d="M0 0h28v20H0z"/><path stroke="#b22234" stroke-width="1.54" d="M0 .77h28M0 3.85h28M0 6.92h28M0 10h28M0 13.080h28M0 16.150h28M0 19.230h28"/><path fill="#3c3b6e" d="M0 0h12v10.770H0z"/><path stroke="#fff" stroke-width="1" stroke-linecap="round" stroke-dasharray="0 2.400" d="M1.800 2h9.600M3 4.200h7.200M1.800 6.400h9.600M3 8.600h7.200"/></svg></button></span>
   </form>
 </div>
 <script>
@@ -645,7 +1699,7 @@ let SELD=null;try{SELD=sessionStorage.getItem("pbSelDia")}catch(e){}
 function markSel(){document.querySelectorAll("#view .sel").forEach(x=>x.classList.remove("sel"));
   document.querySelectorAll("#view table.board").forEach(t=>{const hr=t.tHead&&t.tHead.rows[0];if(!hr)return;
     const i=[...hr.cells].findIndex(c=>c.dataset.dd&&c.dataset.dd===SELD);
-    [...hr.cells].forEach(c=>{if(c.dataset.dd&&!c.title.includes("destacar"))c.title=(c.title?c.title+" · ":"")+"Clique para destacar o dia (de novo para tirar)"});
+    [...hr.cells].forEach(c=>{if(c.dataset.dd&&!c.dataset.dz)c.dataset.dz=1,c.title=(c.title?c.title+" · ":"")+"Clique para destacar o dia (de novo para tirar)"});
     if(i<0)return;hr.cells[i].classList.add("sel");
     for(const r of t.tBodies[0]?.rows||[]){if(r.classList.contains("grp"))continue;const c=r.cells[i];if(c)c.classList.add("sel")}})}
 const ATm=()=>Object.fromEntries(AT.map(a=>[a.id,a]));
@@ -1521,7 +2575,7 @@ window.planboard=(()=>{
   const ok=(c,x)=>{fillSelects();render();return cp(x)};
   return{
     pronto:()=>!!db&&live,
-    usuario:()=>document.getElementById("sair").hidden?null:document.getElementById("sair").textContent.replace(/^Sair \(|\)$/g,""),
+    usuario:()=>document.getElementById("sair").hidden?null:document.getElementById("sair").textContent.replace(/^(Sair|Sign out) \(|\)$/g,""),
     listar(c,f){const l=C(c).get();return cp(f?l.filter(x=>Object.entries(f).every(([k,v])=>Array.isArray(x[k])?x[k].includes(v):String(x[k]??"")===String(v))):l)},
     ler(c,id){const x=C(c).get().find(x=>x.id===id);return x?cp(x):null},
     atualizar(c,id,campos){const k=C(c),l=k.get(),i=l.findIndex(x=>x.id===id);if(i<0)throw new Error(c+"/"+id+" não existe");
