@@ -782,7 +782,7 @@ function vPl(VW,ds,mv,av,cfP){
   return h}
 const plSel=k=>{PCS=PCS===k?"":k;render();document.querySelector(`#view [data-pc="${CSS.escape(k)}"]`)?.focus({preventScroll:true});if(PCS)$("plD")?.scrollIntoView({block:"nearest",behavior:matchMedia("(prefers-reduced-motion:reduce)").matches?"auto":"smooth"})};
 /* ---------- andamento ---------- */
-let ADT="tudo",ADG="cel";
+let ADT="per",ADG="cel";
 const adN=h=>(Math.round(h*10)/10).toLocaleString("pt-BR")+" h";
 const adBar=(o,max)=>`<span class="abar" style="width:${max?Math.max(o.t/max*100,.8):0}%">${[[o.e-o.a,"ex"],[o.a,"at"],[o.p,"pe"],[o.n,"nx"]].filter(([v])=>v>0).map(([v,c])=>`<i class="${c}" style="flex:${v} 1 0"></i>`).join("")}</span>`;
 function adFiltros(){const f=S.f,m=id=>(MO.find(x=>x.id===id)||{}).curto||id,l=[["bu","BU"],["lin","Linha"],["eq","Equipamento"],["mo","Mão de obra",m],["esp","Especialidade"],["tur","Turno"],["reg","Escala"],["fun","Função",x=>FLAB[x]||x],["ori","Mão de obra da atividade"],["tipo","Tipo"]].filter(([k])=>f[k]).map(([k,n,g])=>n+": "+(g?g(f[k]):f[k]));return l.join(" · ")||"nenhum (toda a SRC2)"}
