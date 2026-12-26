@@ -274,7 +274,7 @@ dialog::backdrop{background:#0b111bb3}
       <label>Identificado por<input id="lIdent"></label>
       <label>Nota SAP<input id="lNota" inputmode="numeric"></label>
       <label>Status<select id="lSt"></select></label>
-      <label>Horas estimadas<input id="lHrs" type="number" min="0" step="0.5"></label>
+      <label><span id="lHrsT">Horas estimadas</span><input id="lHrs" type="number" min="0.5" step="0.5"></label>
       <label class="s2">Observação<input id="lObs"></label>
       <div class="s4 warn" id="lWarn"></div>
     </div>
@@ -1083,14 +1083,17 @@ function openBl(b,pre){if(!ED)return;if(b&&isSug(b)&&!ADM){flash("Só o administ
   $("lTipo").innerHTML=BTP.map(x=>`<option${x===(b?.tipo||"Mecânico")?" selected":""}>${x}</option>`).join("");
   $("lSt").innerHTML=BST.map(x=>`<option${x===(b&&!isSug(b)?b.status:"Aberto")?" selected":""}>${x}</option>`).join("");
   $("lMat").value=b?.mat||"";$("lCompra").checked=!!b?.compra;$("lRc").value=b?.rc||"";$("lOri").value=b?.origem||pre?.origem||"";$("lIdent").value=b?.ident||"";$("lNota").value=b?.nota||"";
-  $("lHrs").value=b?.horas??"";$("lObs").value=b?.obs||"";$("lWarn").textContent="";$("dlgBl").showModal()}
+  $("lHrs").value=b?.horas||"";$("lHrs").required=blHrOb();$("lHrsT").textContent="Horas estimadas"+(blHrOb()?" (obrigatório)":"");$("lObs").value=b?.obs||"";$("lWarn").textContent="";$("dlgBl").showModal()}
 $("lLin").addEventListener("change",()=>{$("lLin").value=$("lLin").value.trim().toUpperCase();$("lEq").innerHTML=eqOpts($("lLin").value,"")});
 $("blX").onclick=$("lCan").onclick=()=>$("dlgBl").close();
 function blRead(){const sap=$("lEq").value,eq=EQ.find(x=>x[0]===sap),lin=$("lLin").value.trim().toUpperCase(),le=EQ.find(x=>x[1]===lin);
   return {...(BED||{}),motivo:BED?.status==="Sugestão"?"":BED?.motivo||"",id:BED?.id||("b"+Date.now().toString(36)+Math.random().toString(36).slice(2,5)),data:$("lData").value,linha:lin,sap,equip:sap?(eq?eq[2]:(BED?.equip||"")):"Geral",bu:eq?eq[3]:(le?le[3]:(BED?.bu||"")),
     desc:$("lDesc").value.trim(),acao:$("lAcao").value.trim(),urg:$("lUrg").value,tipo:$("lTipo").value,mat:$("lMat").value.trim(),compra:$("lCompra").checked,rc:$("lRc").value.trim(),
     origem:$("lOri").value.trim(),ident:$("lIdent").value.trim(),nota:$("lNota").value.trim(),status:$("lSt").value,horas:+$("lHrs").value||null,ativ:BED?.ativ||"",obs:$("lObs").value.trim()}}
+/* Horas obrigatórias ao registrar e ao aceitar sugestão; só o backlog antigo, gravado sem horas, ainda pode ser editado sem elas */
+const blHrOb=()=>!BED||BED.status==="Sugestão"||+BED.horas>0;
 function blSave(){const b=blRead();if(!b.linha||!b.desc){$("lWarn").textContent="Preencha a linha e o ponto de atenção.";return null}
+  if(blHrOb()&&!(b.horas>0)){$("lWarn").textContent="Informe as horas estimadas (mínimo 0,5).";$("lHrs").focus();return null}
   if(b.status==="Aberto"&&b.nota)b.status="Nota SAP criada";
   const i=BL.findIndex(x=>x.id===b.id);if(i>=0)BL[i]=b;else BL.push(b);putBl(b);return b}
 $("fmBl").addEventListener("submit",e=>{e.preventDefault();const b=blSave();if(!b)return;$("dlgBl").close();render();flash("Backlog salvo");if(BED?.status==="Sugestão")mlAbre(b)});
