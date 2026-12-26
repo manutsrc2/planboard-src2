@@ -3,6 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow,noarchive,nosnippet,noai,noimageai">
+<meta name="tdm-reservation" content="1">
 <title>Programação da manutenção SRC2</title>
 <meta name="claude:search" content="Quadro de programação da manutenção: um calendário por técnico e por equipamento onde o programador lança atividades com linha, equipamento, ordem e mão de obra. Mostra a carga disponível de cada pessoa e de cada turno, aponta conflitos de mão de obra, de escala e de equipamento, controla escalas por período (como um shutdown), aponta mão de obra ociosa como oportunidade, registra ausências como treinamento e férias, mostra os calendários de escala 5x2, 6x1 e 4x2, mostra a carga de cada pessoa e permite filtrar e trocar técnicos de turno e de escala. Parece um quadro magnético de planejamento de oficina, em azul, com chips coloridos por tipo de atividade.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -153,6 +155,7 @@ button.kpi{border:0;text-align:left}
 .empty{padding:40px 16px;text-align:center;color:var(--mut)}
 </style>
 <main class="view" id="view"><div class="empty">Carregando programação…</div></main>
+<div id="marca"></div><!-- marca d'água de autoria: o texto vem de config/credito {t}, no banco -->
 
 <style>
 dialog{border:0;border-radius:12px;padding:0;width:min(760px,96vw);background:var(--pn);color:var(--ink);box-shadow:0 20px 60px #0007}
@@ -395,6 +398,7 @@ dialog{border-radius:18px!important}
 .adl{min-width:0}.adl b,.adl small{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.adl b{font-size:14px}.adl small,.adp small{font-size:12px}.adp b{font-size:15px;display:block}.adn{font-size:13px;color:var(--mut)}
 .ad table.an{width:100%;border-collapse:collapse;font-size:14px}
 @media(max-width:760px){.adk{grid-template-columns:1fr}.adr button{grid-template-columns:90px 1fr 96px;gap:8px}.ad section{overflow-x:auto}}
+#marca{position:fixed;right:12px;bottom:8px;z-index:5;pointer-events:none;user-select:none;font-size:12px;font-weight:600;color:light-dark(#0b1e3a,#fff);opacity:.42;text-shadow:0 0 3px light-dark(#fff,#000)}@media(max-width:900px){#marca{position:static;text-align:center;padding:10px 12px 18px;opacity:.6}}#marca:empty{display:none}
 body.prtad .top,body.prtad .kpis,body.prtad .filt,body.prtad .tabs,body.prtad .toast,body.prtad #banner,body.prtad .adc{display:none!important}
 body.prtad{background:#fff;color-scheme:light;-webkit-print-color-adjust:exact;print-color-adjust:exact}body.prtad .view{margin:0;border:0;box-shadow:none;overflow:visible;border-radius:0}body.prtad .ad{padding:0}body.prtad .adr button,body.prtad .adk,body.prtad .adb,body.prtad .ad tr{break-inside:avoid}body.prtad .ad h3{break-after:avoid}body.prtad .adr button{padding:4px}body.prtad .abar{height:13px}
 @media print{@page{size:A4 landscape;margin:10mm}body.prtad .adk{grid-template-columns:1fr 1.4fr}}
@@ -1324,6 +1328,7 @@ FB.then(F=>F.onAuthStateChanged(F.auth,async u=>{const nl=++LOGN;
   if(u&&!/^z\d+@/.test(u.email||"")){F.signOut(F.auth);$("lgErr").textContent="O acesso agora é pelo código Z. Use “Primeiro acesso” para criar sua senha.";return}
   const z=u?u.email.split("@")[0]:"",pr=!!u&&await liberadoU(z,LIBP),dn=!!u&&await liberadoU(z,LIBD);if(nl!==LOGN)return;
   subs.forEach(f=>{try{f()}catch(e){}});subs=[];PRODU=pr;DONO=dn;ZU=z.toUpperCase();ZN="";
+  $("marca").textContent="";
   if(!u){db=null;live=false;MO=[];AT=[];AUS=[];BL=[];$("login").hidden=false;$("sair").hidden=true;$("lgPass").value="";render();return}
   $("login").hidden=true;$("sair").hidden=false;$("sair").textContent="Sair ("+u.email.split("@")[0].toUpperCase()+")";
   db=fbAdapter(F);startSync();
@@ -1336,6 +1341,7 @@ function startSync(){
   if(!PRODU)on("aus",l=>{AUS=l.map(a=>({...a,dias:[...(a.dias||[])]}))});
   on("backlog",l=>{BL=l.map(b=>({...b}))});
   on("ativ",l=>{AT=l.map(a=>({...a,mo:[...(a.mo||[])],sup:[...(a.sup||[])],dias:[...(a.dias||[])]}))});
+  if(!PRODU)subs.push(db.doc("config/credito").onSnapshot(s=>{$("marca").textContent=s.exists?String(s.data().t||""):""},()=>{}));
   if(!PRODU)subs.push(db.doc("config/planta").onSnapshot(s=>{try{PLT=s.exists?JSON.parse(s.data().j):null}catch(e){PLT=null}render()},()=>{}));
   if(!PRODU)subs.push(db.doc("config/recursos").onSnapshot(s=>{const l=s.exists?s.data().itens:null;RECS=(Array.isArray(l)?l:RECPAD).map(x=>({id:String(x.id),nome:String(x.nome||""),qtd:Math.max(1,+x.qtd||1)}));render();if($("dlg").open)dlgMo()},()=>{}));
   subs.push(db.doc("config/geral").onSnapshot(s=>{if(s.exists){const c=s.data();CFG={horas:+c.horas||8,feriados:[...(c.feriados||[])],base4x2:c.base4x2||"2026-12-07",fds6x1:[...(c.fds6x1||[])],folga6x1:[...(c.folga6x1||[])],ponte5x2:[...(c.ponte5x2||[])],pontes:[...(c.pontes||[])]};render()}},()=>{}));
