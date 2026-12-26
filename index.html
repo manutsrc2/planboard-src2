@@ -55,7 +55,7 @@ button.kpi{border:0;text-align:left}
   <div class="brand"><svg class="zflogo" role="img" aria-label="ZF" xmlns="http://www.w3.org/2000/svg" viewBox="695 30 65 65"><path fill-rule="nonzero" fill="#fff" fill-opacity="1" d="M 760 62.5 C 760 44.550781 745.449219 30 727.496094 30 C 709.546875 30 695 44.550781 695 62.5 C 695 80.449219 709.546875 95 727.496094 95 C 745.449219 95 760 80.449219 760 62.5 M 701.785156 48.351562 L 717.605469 48.351562 L 704.566406 80.621094 L 750.578125 80.621094 C 745.203125 87.453125 736.863281 91.84375 727.496094 91.84375 C 711.289062 91.84375 698.15625 78.707031 698.15625 62.5 C 698.15625 57.367188 699.472656 52.550781 701.785156 48.351562 M 746.320312 62.382812 L 746.320312 58.40625 L 738.367188 58.40625 L 738.367188 48.351562 L 753.210938 48.351562 C 755.523438 52.550781 756.839844 57.367188 756.839844 62.5 C 756.839844 67.632812 755.527344 72.449219 753.210938 76.648438 L 715.628906 76.648438 L 728.667969 44.378906 L 704.417969 44.378906 C 709.789062 37.546875 718.132812 33.15625 727.496094 33.15625 C 736.863281 33.15625 745.203125 37.546875 750.578125 44.378906 L 729.597656 44.378906 L 729.605469 73.722656 L 738.367188 73.722656 L 738.367188 62.382812 Z M 746.320312 62.382812 "/></svg><span class="sep"></span><h1>PlanBoard SRC2 <small>Maintenance scheduling, workload &amp; production availability · ZF Sorocaba</small></h1></div>
   <div class="per">
     <button type="button" class="lbl" id="perLbl" aria-haspopup="dialog" aria-expanded="false" title="Escolher a data inicial e final"><svg width="17" height="17" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><rect x="1.5" y="3" width="13" height="11.5" rx="2"/><path d="M1.5 6.5h13M5 1v3.5M11 1v3.5"/></svg><span id="perTx">—</span></button>
-    <button id="hoje" title="Voltar para as 4 semanas a partir da semana atual">Hoje</button>
+    <button id="hoje" title="Mostrar só o dia de hoje">Hoje</button>
     <button class="btn pri" id="novo">+ Nova atividade</button>
     <a class="btn" href="https://manutsrc2.github.io/manutencao-src2/" title="Voltar ao Portal da Manutenção" style="display:inline-flex;align-items:center;gap:7px;background:#0b1e3a73;border-color:#ffffff40;border-radius:999px;color:#fff;text-decoration:none"><svg viewBox="0 0 24 24" width="17" height="17" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l9-8 9 8M5 9.5V21h14V9.5M10 21v-6h4v6"/></svg>Portal</a>
     <button class="btn" id="sair" hidden title="Sair da conta">Sair</button>
@@ -617,7 +617,7 @@ function render(){
   compute();cfIds.clear();
   const ds=days();modes(ds);const inP=new Set(ds);const cfP=CF.filter(c=>inP.has(c.d));
   for(const c of cfP)for(const id of c.a)cfIds.add(id+"|"+c.d);
-  $("perTx").textContent=brA(ds[0])+" a "+brA(ds[ds.length-1]);
+  $("perTx").textContent=brA(ds[0])+(ds.length>1?" a "+brA(ds[ds.length-1]):"");
   const mv=moVis(),av=new Set(atVis().map(a=>a.id));
   let cap=0,alo=0;
   for(const m of mv)for(const d of ds){if(avail(m,d))cap+=hm(m);const x=ALOC[m.id+"|"+d];if(x)for(const id of x.a)if(av.has(id)){const a=AT.find(t=>t.id===id);alo+=+a.horas||0}}
@@ -872,7 +872,7 @@ function vAd(ds,mv,av){const inP=new Set(ds),T=adZero(),bu={},gr={},nx=[],moN=PR
     const k=ADG==="atv"?a.id:ADG==="eq"?a.linha+"|"+(a.sap||""):a.linha||"—",g=gr[k]=gr[k]||{o:adZero(),k,n:0,l:ADG==="cel"?k:a.linha+" · "+(a.sap||"geral"),s:ADG==="cel"?"":ADG==="eq"?a.equip||"":a.desc||"",a};adMais(g.o,o);g.n++;
     for(const d of atDias(a))if(!inP||inP.has(d)){if(!d0||d<d0)d0=d;if(d>d1)d1=d;if(isNex(a,d))nx.push({a,d})}}
   const G=Object.values(gr).filter(g=>g.o.t).sort((x,y)=>(x.l+x.s).localeCompare(y.l+y.s)),mx=Math.max(0,...G.map(g=>g.o.t));
-  const per=`${brA(ds[0])} a ${brA(ds[ds.length-1])}`;
+  const per=brA(ds[0])+(ds.length>1?" a "+brA(ds[ds.length-1]):"");
   const agora=new Date(),dt=br(today)+"/"+today.slice(0,4)+" às "+String(agora.getHours()).padStart(2,"0")+":"+String(agora.getMinutes()).padStart(2,"0");
   const sel=(id,v,l)=>`<select id="${id}">${l.map(([x,n])=>`<option value="${x}"${x===v?" selected":""}>${esc(n)}</option>`).join("")}</select>`;
   let h=`<div class="ad"><div class="adc"><label>Ver por ${sel("adG",ADG,[["cel","Célula"],["eq","Equipamento"],["atv","Atividade"]])}</label><button type="button" class="btn pri" id="adPdf">Exportar PDF</button></div>
@@ -1434,7 +1434,8 @@ $("view").addEventListener("change",e=>{
 document.querySelector(".tabs").addEventListener("click",e=>{const b=e.target.closest("[data-v]");if(b){S.view=b.dataset.v;savePref();render()}});
 $("kAdBtn").onclick=()=>{S.view="ad";savePref();render()};
 $("kCfBtn").onclick=()=>{S.view="cf";savePref();render()};
-$("hoje").onclick=()=>{S.start=monday(new Date());S.span=28;render()};
+/* Hoje = só o dia de hoje; em Sugestões, o calendário também vai para o mês atual com o dia aberto. Para voltar às 4 semanas: atalho no calendarinho. */
+$("hoje").onclick=()=>{const t=ymd(new Date());dcFecha();dcVai(t,t);SGM=pd(t.slice(0,8)+"01");SGD=t;render()};
 
 $("novo").onclick=()=>openDlg(null,{});
 const fmap={fBu:"bu",fLin:"lin",fEq:"eq",fMo:"mo",fEsp:"esp",fTur:"tur",fReg:"reg",fFun:"fun",fOri:"ori",fTipo:"tipo"};
