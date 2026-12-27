@@ -1023,7 +1023,84 @@ de # a #. Mais concentradas:¦from # to #. Highest concentration:
 Período¦Period
 #–#: {}¦#–#: {}
 {} (só suporte), {}¦{} (support only), {}
-{} (só suporte)¦{} (support only)`;
+{} (só suporte)¦{} (support only)
+Longas paradas¦Long shutdowns
+Etapas da parada¦Shutdown steps
+Divida a atividade em etapas e diga quanto tempo cada uma leva. Em “Depende de”, marque o que precisa terminar antes. Etapas sem ligação entre si podem ser feitas ao mesmo tempo. Em “Começa”, escolha um dia só quando a etapa não puder começar antes dele.¦Split the activity into steps and set how long each one takes. Under “Depends on”, select what must finish first. Steps that are not linked can be done at the same time. Under “Starts”, choose a day only when the step cannot start before it.
++ Adicionar etapa¦+ Add step
+Salvar etapas¦Save steps
+Nenhuma etapa ainda.¦No steps yet.
+Caminho crítico:¦Critical path:
+Também não podem atrasar:¦Also cannot be delayed:
+Tempo mínimo da parada: # h¦Minimum shutdown time: # h
+Tempo programado: # h (# dias de # h)¦Scheduled time: # h (# days of # h)
+As etapas passam # h do tempo programado.¦The steps exceed the scheduled time by # h.
+Sobram # h no prazo.¦# h to spare.
+As etapas ocupam o prazo inteiro, sem sobra.¦The steps fill the whole scheduled time, with nothing to spare.
+sem dias¦no days
+# dias de trabalho¦# working days
+# de # etapas feitas¦# of # steps done
+Abrir atividade¦Open activity
+Editar etapas¦Edit steps
+Detalhar em etapas¦Split into steps
+Ainda sem etapas.¦No steps yet.
+Etapas no tempo¦Steps over time
+Etapa¦Step
+Etapa # feita¦Step # done
+Marcar como feita¦Mark as done
+crítica¦critical
+folga de # h¦# h of slack
+depois de {}¦after {}
+Feita¦Done
+Atrasada¦Delayed
+Em andamento¦In progress
+A fazer¦To do
+Fora do prazo¦Past the scheduled time
+após o último dia¦after the last day
+# a após o último dia¦# to after the last day
+Dia a dia¦Day by day
+Nenhuma etapa¦No steps
+Atividades com mais de # dias entram aqui sozinhas. Divida cada uma em etapas para ver o caminho crítico: a sequência que define o fim da parada. Se uma etapa crítica atrasa, a parada inteira atrasa.¦Activities longer than # days appear here automatically. Split each one into steps to see the critical path: the sequence that sets the end of the shutdown. If a critical step is delayed, the whole shutdown is delayed.
+Etapa crítica¦Critical step
+Etapa com folga¦Step with slack
+Nenhuma atividade com mais de # dias neste período, com esses filtros.¦No activity longer than # days in this period with these filters.
+Longas paradas fora do período que está na tela: #.¦Long shutdowns outside the period on screen: #.
+Caminho crítico das longas paradas¦Critical path of long shutdowns
+Etapas que não podem atrasar: se uma atrasa, a parada inteira atrasa.¦Steps that cannot be delayed: if one is delayed, the whole shutdown is delayed.
+# de # etapas críticas feitas¦# of # critical steps done
+Ver etapas¦View steps
+Quando¦When
+Duração¦Duration
+Longas paradas do período ainda sem etapas: #.¦Long shutdowns in the period still without steps: #.
+Etapa marcada como feita¦Step marked as done
+Etapa voltou para a fazer¦Step moved back to to do
+O que será feito¦What will be done
+Começa¦Starts
+Automático¦Automatic
+A partir de #¦From #
+A partir do dia #¦From day #
+Quem (opcional)¦Who (optional)
+Subir a etapa #¦Move step # up
+Subir¦Move up
+Remover a etapa #¦Remove step #
+Remover¦Remove
+Depende de:¦Depends on:
+Essa etapa já vem depois desta¦That step already comes after this one
+Etapas não salvas¦Steps not saved
+As etapas foram alteradas por outra pessoa. Feche e abra de novo para ver a versão atual.¦The steps were changed by someone else. Close and reopen to see the current version.
+Escreva o que será feito em cada etapa, ou remova a etapa vazia.¦Describe what will be done in each step, or remove the empty step.
+Informe quantas horas cada etapa leva.¦Enter how many hours each step takes.
+Etapas salvas¦Steps saved
+Aderência à programação¦Schedule compliance
+# h executadas de # h programadas para a semana¦# h completed of # h scheduled for the week
+Semana¦Week
+Executado¦Completed
+Não executado¦Not completed
+Saiu da semana¦Left the week
+Entrou depois¦Added later
+Aderência¦Compliance
+até hoje¦to date
+Horas executadas na semana em que estavam programadas, só do que já venceu. A programação fecha no domingo, quando a semana começa: o que entra depois fica fora da conta, e o que é movido para outra semana ou cancelado depois conta como não cumprido. As mudanças de programação são registradas desde #.¦Hours completed in the week they were scheduled for, counting only what is already due. The schedule closes on Sunday, when the week starts: anything added later is left out, and anything moved to another week or cancelled later counts as not met. Schedule changes are recorded since #.`;
 /* Idioma: o site é escrito em português; em inglês, este tradutor troca os textos da tela pelo dicionário DIC (português¦inglês). "#" = número, "{}" = trecho livre. */
 (()=>{
 const NUM="\\d+(?:[.,/:]\\d+)*",RN=new RegExp(NUM,"g"),EX=new Map(),PT=[],CA=new Map(),TX=new WeakMap(),AT=new WeakMap(),ATR=["title","placeholder","aria-label","alt"],PULA="script,style,textarea,[translate=no],[lang=en]:not(html)";
@@ -1158,6 +1235,7 @@ button.kpi{border:0;text-align:left}
   <button role="tab" data-v="pe">Carga por pessoa</button>
   <button role="tab" data-v="tu">Balanceamento por turno</button>
   <button role="tab" data-v="ad">Andamento</button>
+  <button role="tab" data-v="lp">Longas paradas</button>
   <button role="tab" data-v="an">Anotações<span class="n" id="anN" style="background:#3b6fb6" hidden></span></button>
   <button role="tab" data-v="cf">Conflitos<span class="n" id="tabN" hidden></span></button>
   <button role="tab" data-v="op">Oportunidades<span class="n" id="opN" style="background:var(--ok)" hidden></span></button>
@@ -1386,6 +1464,20 @@ dialog::backdrop{background:#0b111bb3}
     <div class="df"><button class="btn">Agora não</button><a class="btn pri" id="mlGo" style="display:inline-flex;align-items:center;text-decoration:none">✉ Avisar por e-mail</a></div>
   </form>
 </dialog>
+<dialog id="dlgLp" style="width:min(980px,96vw)">
+  <form method="dialog" id="fmLp" novalidate>
+    <div class="dh"><h2>Etapas da parada</h2><button type="button" id="lpX" aria-label="Fechar">×</button></div>
+    <div style="padding:14px 18px;max-height:min(64vh,680px);overflow:auto">
+      <div id="lpTx" style="font-size:15px;margin-bottom:6px"></div>
+      <p class="lpi">Divida a atividade em etapas e diga quanto tempo cada uma leva. Em “Depende de”, marque o que precisa terminar antes. Etapas sem ligação entre si podem ser feitas ao mesmo tempo. Em “Começa”, escolha um dia só quando a etapa não puder começar antes dele.</p>
+      <div id="lpLs"></div><datalist id="lpQm"></datalist>
+      <button type="button" class="btn" id="lpMais">+ Adicionar etapa</button>
+    </div>
+    <div class="lpr" id="lpRs" role="status" style="margin:0 18px 8px"></div>
+    <div class="warn" id="lpWarn" style="padding:0 18px"></div>
+    <div class="df"><button type="button" class="btn" id="lpCan">Cancelar</button><button class="btn pri" id="lpOk">Salvar etapas</button></div>
+  </form>
+</dialog>
 <dialog id="dlgMv" style="width:min(520px,96vw)">
   <form method="dialog" id="fmMv">
     <div class="dh"><h2 id="mvTit">Mover atividade</h2><button type="button" id="mvX" aria-label="Fechar">×</button></div>
@@ -1449,6 +1541,14 @@ dialog{border-radius:18px!important}
 @media(min-width:901px){.kpis{grid-template-columns:repeat(5,minmax(0,1fr))!important}}
 .ad{padding:16px;--pe:light-dark(#d3dae4,#3a4557)}.ad .ex{background:var(--ok)}.ad .at{background:light-dark(#eda100,#c98500)}.ad .nx{background:var(--bad)}.ad .pe{background:var(--pe)}.ad small{color:var(--mut)}
 .adc{display:flex;flex-wrap:wrap;gap:10px 16px;align-items:end;margin-bottom:14px}.adc label{display:grid;gap:3px;font-size:12px;color:var(--mut)}.adc select{min-height:40px;border:1px solid var(--ln);border-radius:8px;background:var(--pn);color:var(--ink);padding:0 8px;font-size:15px;max-width:100%}.adc .btn{margin-left:auto}
+.lp{padding:16px}.lpi{margin:0 0 14px;font-size:13px;color:var(--mut);max-width:980px}.lpc{border:1px solid var(--ln);border-radius:12px;margin-bottom:16px;padding:14px 16px;scroll-margin-top:12px}.lph{display:flex;flex-wrap:wrap;gap:8px 16px;align-items:flex-start}.lph>div{flex:1;min-width:min(260px,100%)}.lph h3{margin:0;font-size:17px}.lph p{margin:2px 0 0;font-size:13px;color:var(--mut)}
+.lpr{margin:12px 0;padding:10px 12px;border-radius:8px;background:var(--pn2);font-size:14px;display:grid;gap:4px}.lpr b.cr,.lpt.cr{color:var(--bad)}.lpr .al{color:var(--bad);font-weight:600}
+.ad table.lpa{table-layout:fixed;min-width:560px}.lpa th:first-child{width:40%}.lpa td{overflow-wrap:anywhere}.lpg{overflow-x:auto}.lpg>div{min-width:720px}.lpl{display:grid;grid-template-columns:300px 1fr;border-top:1px solid var(--ln)}.lpl>*{min-width:0}.lpn{display:flex;gap:8px;padding:6px 8px 6px 0;font-size:14px;align-items:flex-start}.lpn input{width:20px;height:20px;margin:1px 0 0;flex:none}.lpn b{font-weight:600;overflow-wrap:anywhere}.lpn small{display:block;font-size:12px;color:var(--mut)}.lpt{font-weight:700}.lpk{flex:none;width:20px;text-align:center;color:var(--ok);font-weight:700}
+.lpx{position:relative;min-height:44px;background:repeating-linear-gradient(90deg,var(--ln) 0 1px,transparent 1px calc(100%/var(--n)))}.lpx i{position:absolute;top:50%;height:18px;margin-top:-9px;border-radius:4px;background:var(--zf);min-width:4px}.lpx i.cr{background:var(--bad)}.lpx i.ok{opacity:.45}.lpx i.ok::after{content:"✓";position:absolute;left:4px;top:0;color:#fff;font:700 13px/18px Manrope,sans-serif}.lpd{display:grid;grid-template-columns:repeat(var(--n),1fr);font-size:12px;text-align:center;font-weight:600}.lpd span{padding:4px 0}.lpd .hj{color:var(--zf);box-shadow:inset 0 -3px 0 var(--zf)}.lpd .fo{color:var(--bad)}
+.lpz{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:10px;margin-top:8px}.lpz>div{border:1px solid var(--ln);border-radius:8px;padding:8px 10px;font-size:13px}.lpz h5{margin:0 0 4px;font-size:13px}.lpz ul{margin:0;padding-left:0;list-style:none}.lpz li{padding:2px 0;overflow-wrap:anywhere}.lpc h4{margin:14px 0 0;font-size:14px}
+.lps{border:1px solid var(--ln);border-radius:10px;padding:10px 12px;margin-bottom:10px}.lpf{display:grid;grid-template-columns:28px minmax(0,1fr) 84px 170px 150px 40px 40px;gap:8px;align-items:end}.lpf label{display:grid;gap:3px;font-size:12px;color:var(--mut)}.lpf>b{align-self:center;font-size:16px;text-align:center}.lpf input,.lpf select{width:100%;min-height:40px;border:1px solid var(--ln);border-radius:8px;background:var(--pn);padding:6px 8px;font-size:15px;color:var(--ink)}.lpf button{min-height:40px;border:1px solid var(--ln);border-radius:8px;background:var(--pn);color:var(--ink);cursor:pointer;font-size:16px}.lpf button:disabled{opacity:.35;cursor:default}
+.lpp{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-top:8px;font-size:13px;color:var(--mut)}.lpp label{display:inline-flex;gap:6px;align-items:center;border:1px solid var(--ln);border-radius:16px;padding:4px 10px;min-height:32px;color:var(--ink);cursor:pointer;max-width:100%}.lpp label:has(:checked){border-color:var(--zf);box-shadow:inset 0 0 0 1px var(--zf)}.lpp label:has(:disabled){opacity:.45;cursor:default}.lpp label span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:200px}
+@media(max-width:760px){.lpf{grid-template-columns:28px 1fr 1fr 40px 40px}.lpf .n{grid-column:2/4}.lpf .h{grid-column:2;grid-row:2}.lpf .i{grid-column:3/6;grid-row:2}.lpf .q{grid-column:2/6;grid-row:3}.lpl{grid-template-columns:210px 1fr}.lpg>div{min-width:600px}}
 .adh h2{margin:0 0 2px;font-size:20px}.adh{font-size:13px;color:var(--mut);margin-bottom:14px}.adh b{color:var(--ink);font-weight:600}
 .adk{display:grid;grid-template-columns:minmax(260px,1fr) 1.4fr;gap:12px}.adg,.ads>div,.adb button{border:1px solid var(--ln);border-radius:12px;padding:12px 16px;background:var(--pn);text-align:left;color:var(--ink)}
 .adg>b{display:block;font:700 52px/1.1 Sora,sans-serif;color:var(--zf)}.adg span,.ads span,.adb span{font-size:13px;color:var(--mut)}.adg small,.adb small{font-size:13px;font-weight:600}
@@ -1692,7 +1792,7 @@ function render(){
   document.querySelectorAll(".tabs button").forEach(b=>b.setAttribute("aria-selected",b.dataset.v===S.view));
   const v=$("view");
   if(!live&&!MO.length){v.innerHTML=`<div class="empty">${db?"Carregando programação…":"Sem conexão com o banco compartilhado."}</div>`;return}
-  const VW={ad:vAd,an:vAn,sg:vSg,mo:vMo,eq:vEq,pe:vPe,tu:vTu,cf:vCf,op:vOp,bl:vBl,au:vAu,ca:vCal,eqp:vEqp,pr:vPr},rol=v.querySelector(".pl .scroll")?.scrollLeft||0;
+  const VW={lp:vLp,ad:vAd,an:vAn,sg:vSg,mo:vMo,eq:vEq,pe:vPe,tu:vTu,cf:vCf,op:vOp,bl:vBl,au:vAu,ca:vCal,eqp:vEqp,pr:vPr},rol=v.querySelector(".pl .scroll")?.scrollLeft||0;
   v.innerHTML=S.view==="sg"?sgSw()+(S.sgc?vSgC(ds,mv,av,cfP):PLT&&S.pl?vPl(VW,ds,mv,av,cfP):vSg(ds,mv,av,cfP)):PLT&&PLV[S.view]?plSw()+(S.pl?vPl(VW,ds,mv,av,cfP):VW[S.view](ds,mv,av,cfP)):VW[S.view](ds,mv,av,cfP);
   if(rol){const x=v.querySelector(".pl .scroll");if(x)x.scrollLeft=rol}
   if(!ED){v.querySelectorAll("[data-esc],#addMo,#addRec,[data-rcx],#addBl,[data-blp]").forEach(x=>x.remove());if(S.view==="eqp")v.querySelectorAll("input,select").forEach(x=>x.disabled=true);v.querySelectorAll("tr[data-bl]").forEach(x=>x.style.cursor="default")}else if(!ADM)v.querySelectorAll("[data-rcx]").forEach(x=>x.remove());
@@ -1939,13 +2039,96 @@ function vAd(ds,mv,av){const inP=new Set(ds),T=adZero(),bu={},gr={},nx=[],moN=PR
   h+=`<div class="adk"><div class="adg"><small>Execução geral</small><b>${adPc(T.e,T.t)}%</b><span>${adN(T.e)} executadas de ${adN(T.t)} programadas</span>${mt(T)}</div>
   <div class="ads"><div><b>${T.tp?adPc(T.ep,T.tp)+"%":"—"}</b><span>cumprido do que já venceu<br>${adN(T.ep)} de ${adN(T.tp)}</span></div><div><b>${adN(T.p)}</b><span>ainda a executar</span></div><div><b${T.n?' style="color:var(--bad)"':""}>${adN(T.n)}</b><span>não executadas</span></div><div><b>${adN(T.c)}</b><span>canceladas (fora da conta)</span></div></div></div>`;
   h+=`<div class="adb">${Object.keys(bu).sort().filter(b=>bu[b].t).map(b=>`<button type="button" class="${S.f.bu===b?"on":""}" ${b==="Sem BU"?"disabled":`data-adbu="${esc(b)}"`} title="${S.f.bu===b?"Clique para voltar a todas as BUs":"Clique para filtrar só "+esc(b)}"><small>${b==="Sem BU"?b:"BU "+esc(b)}</small><b>${adPc(bu[b].e,bu[b].t)}%</b><span>${adN(bu[b].e)} de ${adN(bu[b].t)}</span>${mt(bu[b])}</button>`).join("")}</div>`;
-  h+=csHtml(av,inP);
+  h+=csHtml(av,inP)+lpAnd(inP,av)+adrHtml(inP,av);
   h+=`<section><h3>Programado x executado por ${({cel:"célula",eq:"equipamento",atv:"atividade"})[ADG]} (horas)</h3><div class="leg"><span><i class="ex"></i>Executado</span>${T.a?`<span><i class="at"></i>Executado com atenção</span>`:""}<span><i class="pe"></i>A executar</span>${T.n?`<span><i class="nx"></i>Não executado</span>`:""}</div><div class="adr">${G.map(g=>{const o=g.o,p=adPc(o.e,o.t);return `<button type="button" ${ADG==="atv"?`data-ed="${esc(g.a.id)}"`:`data-adl="${esc(g.k)}"`} title="${esc(g.l+(g.s?" — "+g.s:"")+"\nProgramado: "+adN(o.t)+"\nExecutado: "+adN(o.e)+(o.a?" ("+adN(o.a)+" com atenção)":"")+"\nNão executado: "+adN(o.n)+"\nA executar: "+adN(o.p)+(o.c?"\nCancelado: "+adN(o.c):""))}"><span class="adl"><b>${esc(g.l)}</b>${g.s?`<small>${esc(g.s)}</small>`:`<small>${g.n} atividade${g.n>1?"s":""}</small>`}</span><span class="adt">${adBar(o,mx)}</span><span class="adp"><b>${p}%</b><small>${adN(o.e)} de ${adN(o.t)}</small></span></button>`}).join("")}</div></section>`;
   nx.sort((x,y)=>x.d.localeCompare(y.d)||x.a.linha.localeCompare(y.a.linha));
   h+=`<section><h3>Não executadas${nx.length?" ("+nx.length+")":""}</h3>${nx.length?`<table class="an"><thead><tr><th>Dia</th><th>Linha · equipamento</th><th>Atividade</th><th>Quem</th><th>Horas</th><th>Motivo</th></tr></thead><tbody>${nx.map(({a,d})=>`<tr data-ed="${esc(a.id)}" style="cursor:pointer"><td style="white-space:nowrap"><b>${WD[pd(d).getDay()]} ${br(d)}</b></td><td><b>${esc(a.linha)} · ${esc(a.sap||"geral")}</b><br><small>${esc(a.equip||"")}</small></td><td>${esc(a.desc)}</td><td>${esc((a.mo||[]).map(i=>moN[i]||i).concat(a.ext?[a.ext]:[]).join(", ")||"—")}</td><td style="white-space:nowrap">${adN(adH(a))}</td><td>${esc((a.com||{})[d]||"sem motivo anotado")}</td></tr>`).join("")}</tbody></table>`:`<p class="adn">Nenhuma atividade marcada como não executada.</p>`}</section>`;
   return h+`<p class="adn">Como é calculado: horas por dia x pessoas ZF na atividade (serviço só de terceiro conta como 1 pessoa). O dia que já passou conta como executado, a não ser que alguém marque “não executado”. Dias cancelados ficam fora da conta.</p></div>`}
 function adPdf(){const tt=document.title,b=document.body;b.classList.add("prtad");document.title="Andamento SRC2"+(S.f.bu?" "+S.f.bu:"")+(S.f.lin?" "+S.f.lin:"")+" "+br(today).replace("/","-")+"-"+today.slice(0,4);
   const fim=()=>{b.classList.remove("prtad");document.title=tt;removeEventListener("afterprint",fim)};addEventListener("afterprint",fim);requestAnimationFrame(()=>requestAnimationFrame(()=>{window.print();setTimeout(fim,1500)}))}
+/* ---------- aderência à programação ----------
+   A programação da semana (domingo a sábado) fecha quando a semana começa. Depois disso, a cada gravação da atividade: a.rep = dias que saíram da semana já fechada (movidos ou cancelados); a.ent = dias que entraram nela.
+   Trocar o dia dentro da mesma semana não conta contra. Mudanças feitas antes de 27/12/2026 não foram registradas. */
+let ADB={};
+const adrDom=d=>{const x=pd(d);return ymd(add(x,-x.getDay()))},adrBase=a=>{ADB[a.id]={d:atDias(a),rep:a.rep||[],ent:a.ent||[]}};
+function adrReg(a){const o=ADB[a.id]||{d:[],rep:[],ent:[]},n=atDias(a),fe=d=>adrDom(d)<=today,rep=new Set(o.rep),ent=new Set(o.ent);
+  for(const d of o.d)if(!n.includes(d)&&!ent.delete(d)&&fe(d))rep.add(d);
+  for(const d of n)if(!o.d.includes(d)&&!rep.delete(d)&&fe(d))ent.add(d);
+  a.rep=[...rep].sort();a.ent=[...ent].sort();adrBase(a)}
+function adrCalc(inP,av){const W={},z=d=>W[adrDom(d)]=W[adrDom(d)]||{t:0,e:0,n:0,r:0,x:0};
+  for(const a of AT){if(!av.has(a.id))continue;const h=adH(a);if(!h)continue;const dv=atDias(a),q={};for(const d of (a.ent||[]))if(dv.includes(d))q[adrDom(d)]=(q[adrDom(d)]||0)+1;
+    const rep=[];for(const d of [...(a.rep||[])].sort()){const w=adrDom(d);if(q[w]>0)q[w]--;else rep.push(d)}/* saiu de um dia e entrou em outro da mesma semana: segue programado */
+    for(const d of [...dv].sort().reverse()){const w=adrDom(d);let fora=false;if((a.ent||[]).includes(d)&&q[w]>0){q[w]--;fora=true}const s=exSt(a,d);if(!inP.has(d)||s==="pend")continue;const o=z(d);if(fora){if(s!=="nao")o.x+=h;continue}o.t+=h;o[s==="nao"?"n":"e"]+=h}
+    for(const d of rep)if(inP.has(d)&&d<today){const o=z(d);o.t+=h;o.r+=h}}
+  return W}
+function adrHtml(inP,av){const W=adrCalc(inP,av),k=Object.keys(W).sort();if(!k.length)return "";const T={t:0,e:0,n:0,r:0,x:0};for(const w of k)for(const c in T)T[c]+=W[w][c];
+  const pc=o=>o.t?adPc(o.e,o.t)+"%":"—",hoje=adrDom(today);
+  return `<section id="adrS"><h3>Aderência à programação</h3><p class="adn" style="margin:0 0 8px"><b style="font:700 28px/1.2 Sora,sans-serif;color:var(--zf)">${pc(T)}</b> <span>${adN(T.e)} executadas de ${adN(T.t)} programadas para a semana</span></p>
+  <div style="overflow-x:auto"><table class="an" style="min-width:680px"><thead><tr><th>Semana</th><th>Programado</th><th>Executado</th><th>Não executado</th><th>Saiu da semana</th><th>Entrou depois</th><th>Aderência</th></tr></thead><tbody>${k.map(w=>{const o=W[w];return `<tr><td style="white-space:nowrap"><b>${nSem(pd(w))}</b> · <span>${br(w)} a ${br(ymd(add(pd(w),6)))}</span>${w===hoje?` <small>até hoje</small>`:""}</td><td>${adN(o.t)}</td><td>${adN(o.e)}</td><td>${adN(o.n)}</td><td>${adN(o.r)}</td><td>${adN(o.x)}</td><td style="min-width:130px"><b>${pc(o)}</b><span class="amt" style="margin-top:3px;background:var(--pe)" aria-hidden="true"><i class="ex" style="display:block;height:100%;width:${o.t?o.e/o.t*100:0}%"></i></span></td></tr>`}).join("")}</tbody></table></div>
+  <p class="adn">Horas executadas na semana em que estavam programadas, só do que já venceu. A programação fecha no domingo, quando a semana começa: o que entra depois fica fora da conta, e o que é movido para outra semana ou cancelado depois conta como não cumprido. As mudanças de programação são registradas desde 27/12/2026.</p></section>`}
+/* ---------- longas paradas e caminho crítico ----------
+   a.etapas = [{id,nome,h,ini,dep:[ids],quem,ok}]: h = duração em horas; ini = não começa antes do dia n da atividade (0 = automático); dep = etapas que precisam terminar antes; ok = feita.
+   As datas não ficam gravadas: saem dos dias da atividade, então mover ou cancelar um dia reposiciona as etapas sozinho. Um dia vale a.horas horas. */
+const LPMIN=3,lpLonga=a=>a.status!=="Cancelada"&&(atDias(a).length>LPMIN||(a.etapas||[]).length>0);
+function lpCalc(a){const E=(a.etapas||[]).map((e,i)=>({...e,n:i+1,h:+e.h||0})),by=Object.fromEntries(E.map(e=>[e.id,e])),H=+a.horas||CFG.horas||8,D=[...atDias(a)].sort(),ord=[],st={};
+  const vai=e=>{if(st[e.id])return;st[e.id]=1;e.dep=(e.dep||[]).filter(k=>by[k]&&st[k]!==1);e.dep.forEach(k=>vai(by[k]));st[e.id]=2;ord.push(e)};E.forEach(vai);
+  for(const e of ord){e.es=Math.max(e.ini>1?(e.ini-1)*H:0,...e.dep.map(k=>by[k].ef));e.ef=e.es+e.h}
+  const fim=Math.max(0,...E.map(e=>e.ef));for(const e of E)e.lf=fim;
+  for(const e of [...ord].reverse()){e.fo=Math.max(0,e.lf-e.ef);e.cr=e.fo<.01;for(const k of e.dep)by[k].lf=Math.min(by[k].lf,e.lf-e.h)}
+  for(const e of E){e.d0=Math.floor(e.es/H+1e-6);e.d1=Math.max(e.d0,Math.ceil(e.ef/H-1e-6)-1);e.ok=!!e.ok||a.status==="Concluída";const i=D[e.d0],f=D[e.d1];
+    e.si=e.ok?"ok":!f?"fora":f<today?"atr":i<=today?"and":"faz"}
+  const ch=[];let x=E.find(e=>e.cr&&Math.abs(e.ef-fim)<.01);while(x){ch.unshift(x);const o=x;x=o.dep.map(k=>by[k]).find(e=>Math.abs(e.ef-o.es)<.01)}
+  return{E,H,D,fim,ch,ex:E.filter(e=>e.cr&&!ch.includes(e)),tot:D.length*H,n:Math.max(D.length,Math.ceil(fim/H-1e-6),1)}}
+const LPSI={ok:"Feita",atr:"Atrasada",and:"Em andamento",faz:"A fazer",fora:"Fora do prazo"};
+const lpDia=(c,i)=>c.D[i]?br(c.D[i]):"após o último dia",lpQdo=(c,e)=>e.d0===e.d1||!c.D[e.d0]?lpDia(c,e.d0):lpDia(c,e.d0)+" a "+lpDia(c,e.d1);
+/* resumo em texto: caminho crítico, tempo e aviso de prazo */
+function lpResumo(c){if(!c.E.length)return "<span>Nenhuma etapa ainda.</span>";const s=c.tot-c.fim;
+  return `<div><b class="cr">Caminho crítico:</b> <span translate="no">${c.ch.map(e=>`${e.n}. ${esc(e.nome||"…")}`).join(" → ")}</span></div>${c.ex.length?`<div><span>Também não podem atrasar:</span> <span translate="no">${c.ex.map(e=>`${e.n}. ${esc(e.nome||"…")}`).join(", ")}</span></div>`:""}<div><span>Tempo mínimo da parada: ${adN(c.fim)}</span> · <span>Tempo programado: ${adN(c.tot)} (${c.D.length} dias de ${adN(c.H)})</span></div>${s<-.01?`<div class="al">⚠ <span>As etapas passam ${adN(-s)} do tempo programado.</span></div>`:s>.01?`<div><span>Sobram ${adN(s)} no prazo.</span></div>`:"<div><span>As etapas ocupam o prazo inteiro, sem sobra.</span></div>"}`}
+function lpCard(a){const c=lpCalc(a),D=c.D,cols=[...Array(c.n).keys()],by=Object.fromEntries(c.E.map(e=>[e.id,e]));
+  let h=`<article class="lpc" id="lp-${esc(a.id)}"><div class="lph"><div><h3 translate="no">${esc(chipTxt(a)||"—")}${a.equip?" · "+esc(a.equip):""}</h3><p translate="no">${esc(a.desc)}</p><p><span>${D.length?brA(D[0])+" a "+brA(D[D.length-1]):"sem dias"}</span> · <span>${D.length} dias de trabalho</span> · <span>${esc(a.status||"")}</span>${c.E.length?` · <span>${c.E.filter(e=>e.ok).length} de ${c.E.length} etapas feitas</span>`:""}</p></div><button type="button" class="btn" data-ed="${esc(a.id)}">Abrir atividade</button>${ED?`<button type="button" class="btn pri" data-lpe="${esc(a.id)}">${c.E.length?"Editar etapas":"Detalhar em etapas"}</button>`:""}</div>`;
+  if(!c.E.length)return h+`<p class="lpi" style="margin:10px 0 0">Ainda sem etapas.</p></article>`;
+  h+=`<div class="lpr">${lpResumo(c)}</div><div class="lpg" tabindex="0" role="region" aria-label="Etapas no tempo"><div style="--n:${c.n}"><div class="lpl"><div class="lpn"><b>Etapa</b></div><div class="lpd">${cols.map(i=>D[i]?`<span class="${D[i]===today?"hj":""}"><span>${WD[pd(D[i]).getDay()]}</span> ${br(D[i])}</span>`:`<span class="fo">+${i-D.length+1}</span>`).join("")}</div></div>
+  ${c.E.map(e=>`<div class="lpl"><div class="lpn">${ED?`<input type="checkbox" data-lpok="${esc(a.id+"|"+e.id)}"${e.ok?" checked":""}${a.status==="Concluída"?" disabled":""} aria-label="Etapa ${e.n} feita" title="Marcar como feita">`:`<span class="lpk">${e.ok?"✓":""}</span>`}<div><b translate="no">${e.n}. ${esc(e.nome)}</b><small><span>${adN(e.h)}</span> · <span class="lpt${e.cr?" cr":""}">${e.cr?"crítica":"folga de "+adN(e.fo)}</span>${e.dep.length?` · <span>depois de ${e.dep.map(k=>by[k].n).sort((x,y)=>x-y).join(", ")}</span>`:""}${e.quem?` · <span translate="no">${esc(e.quem)}</span>`:""}${e.si==="atr"||e.si==="fora"?` · <span class="lpt cr">${LPSI[e.si]}</span>`:""}</small></div></div><div class="lpx" title="${esc(lpQdo(c,e))}"><i class="${e.cr?"cr":""}${e.ok?" ok":""}" style="left:${e.es/(c.n*c.H)*100}%;width:${e.h/(c.n*c.H)*100}%"></i></div></div>`).join("")}</div></div>
+  <h4>Dia a dia</h4><div class="lpz">${cols.map(i=>{const l=c.E.filter(e=>e.d0<=i&&e.d1>=i);return `<div><h5>${D[i]?`<span>${WD[pd(D[i]).getDay()]}</span> ${br(D[i])}`:`<span>após o último dia</span> +${i-D.length+1}`}</h5><ul>${l.map(e=>`<li><span translate="no">${e.ok?"✓ ":""}${e.n}. ${esc(e.nome)}</span>${e.cr?` <span class="lpt cr">crítica</span>`:""}</li>`).join("")||`<li class="adn">Nenhuma etapa</li>`}</ul></div>`}).join("")}</div>`;
+  return h+"</article>"}
+function vLp(ds,mv,av){const inP=new Set(ds),T=AT.filter(a=>av.has(a.id)&&lpLonga(a)),l=T.filter(a=>atDias(a).some(d=>inP.has(d))).sort((x,y)=>atDias(x)[0].localeCompare(atDias(y)[0])||chipTxt(x).localeCompare(chipTxt(y))),f=T.length-l.length;
+  return `<div class="lp"><p class="lpi">Atividades com mais de ${LPMIN} dias entram aqui sozinhas. Divida cada uma em etapas para ver o caminho crítico: a sequência que define o fim da parada. Se uma etapa crítica atrasa, a parada inteira atrasa.</p>
+  <div class="leg" style="padding:0 0 12px;border:0"><span><i style="background:var(--bad)"></i>Etapa crítica</span><span><i style="background:var(--zf)"></i>Etapa com folga</span></div>${l.map(lpCard).join("")||`<div class="empty">Nenhuma atividade com mais de ${LPMIN} dias neste período, com esses filtros.</div>`}${f?`<p class="adn">Longas paradas fora do período que está na tela: ${f}.</p>`:""}</div>`}
+/* quadro dentro do Andamento */
+function lpAnd(inP,av){const T=AT.filter(a=>av.has(a.id)&&lpLonga(a)&&atDias(a).some(d=>inP.has(d))),l=T.filter(a=>(a.etapas||[]).length).sort((x,y)=>atDias(x)[0].localeCompare(atDias(y)[0]));if(!T.length)return "";
+  const go=vePagina("lp");return `<section id="lpS"><h3>Caminho crítico das longas paradas</h3><p class="adn" style="margin:0 0 8px">Etapas que não podem atrasar: se uma atrasa, a parada inteira atrasa.</p>${l.map(a=>{const c=lpCalc(a),k=c.E.filter(e=>e.cr).sort((x,y)=>x.es-y.es||x.n-y.n);
+    return `<div style="margin:0 0 16px"><div class="lph" style="align-items:center"><div><b translate="no">${esc(chipTxt(a))} — ${esc(a.desc)}</b><p><span>${k.filter(e=>e.ok).length} de ${k.length} etapas críticas feitas</span>${c.fim-c.tot>.01?` · <span class="lpt cr">As etapas passam ${adN(c.fim-c.tot)} do tempo programado.</span>`:""}</p></div>${go?`<button type="button" class="btn" data-lpgo="${esc(a.id)}">Ver etapas</button>`:""}</div><table class="an lpa"><thead><tr><th>Etapa crítica</th><th>Quando</th><th>Duração</th><th>Quem</th><th>Situação</th></tr></thead><tbody>${k.map(e=>`<tr><td translate="no"><b>${e.n}. ${esc(e.nome)}</b></td><td>${lpQdo(c,e)}</td><td style="white-space:nowrap">${adN(e.h)}</td><td translate="no">${esc(e.quem||"—")}</td><td><span class="${e.si==="atr"||e.si==="fora"?"lpt cr":""}">${e.si==="ok"?"✓ ":""}${LPSI[e.si]}</span></td></tr>`).join("")}</tbody></table></div>`}).join("")}${T.length>l.length?`<p class="adn">Longas paradas do período ainda sem etapas: ${T.length-l.length}.</p>`:""}</section>`}
+function lpFeita(id,eid,ok){const i=AT.findIndex(a=>a.id===id);if(i<0||!ED)return;const poe=v=>{const j=AT.findIndex(a=>a.id===id);if(j<0)return;AT[j]={...AT[j],etapas:(AT[j].etapas||[]).map(e=>e.id===eid?{...e,ok:v}:e)};putAt(AT[j]);render()};poe(ok);document.querySelector(`[data-lpok="${CSS.escape(id+"|"+eid)}"]`)?.focus({preventScroll:true});flash(ok?"Etapa marcada como feita":"Etapa voltou para a fazer",()=>poe(!ok))}
+/* editor das etapas */
+let LPE=null;
+const lpNid=()=>"e"+Date.now().toString(36)+Math.random().toString(36).slice(2,6),lpAt=()=>AT.find(a=>a.id===LPE.id),lpLe=()=>({...lpAt(),etapas:LPE.l});
+/* k já depende de e (direto ou por outras etapas)? então e não pode depender de k */
+function lpVolta(k,e){const by=Object.fromEntries(LPE.l.map(x=>[x.id,x])),v=new Set(),f=[k];while(f.length){const x=f.pop();if(x===e)return true;if(v.has(x)||!by[x])continue;v.add(x);f.push(...by[x].dep)}return false}
+function lpAbre(id,l){const a=AT.find(x=>x.id===id);if(!a||!ED)return;const cp=x=>JSON.parse(JSON.stringify(x));LPE={id,base:JSON.stringify(a.etapas||[]),l:cp(l||a.etapas||[]).map(e=>({...e,dep:e.dep||[]}))};if(!LPE.l.length)lpNova();
+  $("lpTx").innerHTML=`<b translate="no">${esc(chipTxt(a))} — ${esc(a.desc)}</b>`;$("lpQm").innerHTML=MO.filter(m=>m.ativo).map(m=>`<option value="${esc(m.curto)}">`).join("");$("lpWarn").textContent="";lpForm();$("dlgLp").showModal();$("lpLs").querySelector('[data-lf="nome"]')?.focus()}
+function lpNova(){const u=LPE.l[LPE.l.length-1];LPE.l.push({id:lpNid(),nome:"",h:u?u.h:+lpAt().horas||8,ini:0,dep:u?[u.id]:[],quem:"",ok:false})}
+function lpForm(){const D=[...atDias(lpAt())].sort(),L=LPE.l;
+  $("lpLs").innerHTML=L.map((e,i)=>`<div class="lps" data-le="${esc(e.id)}"><div class="lpf"><b>${i+1}</b><label class="n">O que será feito<input data-lf="nome" maxlength="120" autocomplete="off" value="${esc(e.nome)}"></label><label class="h">Horas<input data-lf="h" type="number" min="0.5" max="2000" step="0.5" inputmode="decimal" value="${esc(e.h)}"></label><label class="i">Começa<select data-lf="ini"><option value="0">Automático</option>${D.map((d,k)=>k?`<option value="${k+1}"${e.ini===k+1?" selected":""}>A partir de ${br(d)}</option>`:"").join("")}${e.ini>D.length?`<option value="${e.ini}" selected>A partir do dia ${e.ini}</option>`:""}</select></label><label class="q">Quem (opcional)<input data-lf="quem" list="lpQm" maxlength="60" autocomplete="off" value="${esc(e.quem||"")}"></label><button type="button" data-lb="sobe" aria-label="Subir a etapa ${i+1}" title="Subir"${i?"":" disabled"}>↑</button><button type="button" data-lb="tira" aria-label="Remover a etapa ${i+1}" title="Remover">×</button></div>${L.length>1?`<div class="lpp"><span>Depende de:</span>${L.map((k,j)=>{if(k===e)return "";const x=!e.dep.includes(k.id)&&lpVolta(k.id,e.id);return `<label${x?` title="Essa etapa já vem depois desta"`:""}><input type="checkbox" data-ld="${esc(k.id)}"${e.dep.includes(k.id)?" checked":""}${x?" disabled":""}><span translate="no" data-ln="${esc(k.id)}">${j+1}. ${esc(k.nome||"…")}</span></label>`}).join("")}</div>`:""}</div>`).join("");lpVe()}
+const lpVe=()=>{$("lpRs").innerHTML=lpResumo(lpCalc(lpLe()))};
+const lpDe=t=>{const c=t.closest("[data-le]");return c&&LPE.l.find(e=>e.id===c.dataset.le)};
+$("lpLs").addEventListener("input",v=>{const t=v.target,e=lpDe(t),f=t.dataset.lf;if(!e||!f)return;e[f]=f==="h"||f==="ini"?+t.value||0:t.value;$("lpWarn").textContent="";
+  if(f==="nome")document.querySelectorAll(`#lpLs [data-ln="${CSS.escape(e.id)}"]`).forEach(x=>x.textContent=LPE.l.indexOf(e)+1+". "+(e.nome||"…"));lpVe()});
+$("lpLs").addEventListener("change",v=>{const k=v.target.dataset.ld,e=lpDe(v.target);if(!k||!e)return;e.dep=v.target.checked?[...e.dep,k]:e.dep.filter(x=>x!==k);lpForm();$("lpLs").querySelector(`[data-le="${CSS.escape(e.id)}"] [data-ld="${CSS.escape(k)}"]`)?.focus({preventScroll:true})});
+$("lpLs").addEventListener("click",v=>{const b=v.target.closest("[data-lb]"),e=b&&lpDe(b);if(!e)return;const L=LPE.l,i=L.indexOf(e);
+  if(b.dataset.lb==="sobe"){L.splice(i,1);L.splice(i-1,0,e)}
+  else{L.splice(i,1);for(const x of L)if(x.dep.includes(e.id))x.dep=[...new Set(x.dep.filter(k=>k!==e.id).concat(e.dep))]}/* quem dependia dela passa a depender do que vinha antes */
+  lpForm();$("lpLs").querySelectorAll('[data-lf="nome"]')[Math.max(0,b.dataset.lb==="sobe"?i-1:Math.min(i,L.length-1))]?.focus()});
+/* Enter no nome cria a próxima etapa em vez de salvar */
+$("lpLs").addEventListener("keydown",v=>{if(v.key!=="Enter"||v.target.tagName!=="INPUT")return;v.preventDefault();if(v.target.dataset.lf&&lpDe(v.target)===LPE.l[LPE.l.length-1]&&lpDe(v.target).nome.trim())$("lpMais").click()});
+$("lpMais").onclick=()=>{lpNova();lpForm();const l=$("lpLs").querySelectorAll('[data-lf="nome"]'),x=l[l.length-1];x.focus();x.closest(".lps").scrollIntoView({block:"nearest"})};
+function lpSai(){const l=LPE.l,id=LPE.id,m=JSON.stringify(l)!==LPE.base&&l.some(e=>e.nome.trim());$("dlgLp").close();if(m)flash("Etapas não salvas",()=>lpAbre(id,l))}
+$("lpX").onclick=$("lpCan").onclick=lpSai;$("dlgLp").addEventListener("cancel",e=>{e.preventDefault();lpSai()});
+$("fmLp").addEventListener("submit",v=>{v.preventDefault();const w=(t,e,f)=>{$("lpWarn").textContent=t;if(e)$("lpLs").querySelector(`[data-le="${CSS.escape(e.id)}"] [data-lf="${f}"]`)?.focus()},i=AT.findIndex(a=>a.id===LPE.id);
+  if(i<0)return w("Essa atividade não existe mais");
+  if(JSON.stringify(AT[i].etapas||[])!==LPE.base)return w("As etapas foram alteradas por outra pessoa. Feche e abra de novo para ver a versão atual.");
+  let e=LPE.l.find(x=>!x.nome.trim());if(e)return w("Escreva o que será feito em cada etapa, ou remova a etapa vazia.",e,"nome");
+  e=LPE.l.find(x=>!(x.h>0));if(e)return w("Informe quantas horas cada etapa leva.",e,"h");
+  const n={...AT[i],etapas:LPE.l.map(x=>({...x,nome:x.nome.trim(),quem:(x.quem||"").trim()}))};if(!n.etapas.length)delete n.etapas;AT[i]=n;putAt(n);$("dlgLp").close();render();flash("Etapas salvas")});
 /* ---------- anotações ---------- */
 function anData(ds,av){const inP=new Set(ds),out=[];
   for(const a of AT){if(!av.has(a.id))continue;
@@ -2261,7 +2444,7 @@ async function wr(col,id,doc){
   try{if(doc)await db.doc(col+"/"+id).set(doc);else await db.doc(col+"/"+id).delete();setTimeout(()=>refresh(col),1500)}
   catch(e){delete PEND[col][id];flash("Não foi possível salvar: "+(e.message||e));refresh(col)}}
 const putBl=b=>wr("backlog",b.id,b),delBl=id=>wr("backlog",id,null);
-const putMo=m=>wr("mo",m.id,m),putAt=a=>wr("ativ",a.id,a),delAt=id=>wr("ativ",id,null),putAus=a=>wr("aus",a.id,a),delAus=id=>wr("aus",id,null),putNt=n=>wr("anot",n.id,n),delNt=id=>wr("anot",id,null);
+const putMo=m=>wr("mo",m.id,m),putAt=a=>{adrReg(a);return wr("ativ",a.id,a)},delAt=id=>wr("ativ",id,null),putAus=a=>wr("aus",a.id,a),delAus=id=>wr("aus",id,null),putNt=n=>wr("anot",n.id,n),delNt=id=>wr("anot",id,null);
 async function putCfg(){if(db)try{await db.doc("config/geral").set(CFG)}catch(e){flash("Não foi possível salvar: "+e.message)}}
 async function putRec(){if(db)try{await db.doc("config/recursos").set({itens:RECS})}catch(e){flash("Não foi possível salvar: "+e.message)}}
 let tT;function flash(t,undo){$("tMsg").textContent=t;$("tUndo").hidden=!undo;$("toast").hidden=false;clearTimeout(tT);tT=setTimeout(()=>$("toast").hidden=true,6000);$("tUndo").onclick=()=>{$("toast").hidden=true;undo&&undo()}}
@@ -2384,6 +2567,7 @@ $("fmA").addEventListener("submit",e=>{e.preventDefault();
   const a={id:S.edit.id||("a"+Date.now().toString(36)+Math.random().toString(36).slice(2,6)),linha:$("aLin").value.trim().toUpperCase(),sap,equip:sap?(eq?eq[2]:(S.edit.equip||"")):"Várias / geral",
     bu:$("aBu").value,desc:$("aDesc").value.trim(),tipo:$("aTipo").value,ordem:$("aOrd").value.trim(),mo:[...document.querySelectorAll("#aMo input.exk:checked")].map(i=>i.value),sup:[...document.querySelectorAll("#aMo input.spk:checked")].map(i=>i.value),
     ext:$("aExt").value.trim(),dias,canc,atr:dias.filter(d=>ATS.has(d)),nex:dias.filter(d=>EXE[d]==="nao"),exe:dias.filter(d=>EXE[d]==="sim"),ate:dias.filter(d=>EXE[d]==="ate"),com:Object.fromEntries(todos.filter(d=>(COM[d]||"").trim()).map(d=>[d,COM[d].trim()])),supd:Object.fromEntries(todos.filter(d=>SPD[d]).map(d=>[d,SPD[d].filter(id=>!document.querySelector(`#aMo input.exk:checked[value="${CSS.escape(id)}"]`))])),rec:Object.fromEntries(Object.entries(REC).map(([k,v])=>[k,v.filter(d=>todos.includes(d))]).filter(([,v])=>!dias.length||dias.some(d=>!v.includes(d)))),horas:+$("aHrs").value||CFG.horas,status:$("aSt").value,obs:$("aObs").value.trim(),atualizado:new Date().toISOString()};
+  {const e=(AT.find(x=>x.id===a.id)||S.edit).etapas;if(e&&e.length)a.etapas=e} /* etapas da longa parada: editadas na aba própria, aqui só são mantidas */
   const i=AT.findIndex(x=>x.id===a.id);if(i>=0)AT[i]=a;else AT.push(a);putAt(a);
   const lk=S.blLink;
   if(S.blLink){const b=BL.find(x=>x.id===S.blLink);if(b){b.ativ=a.id;if(["Aberto","Nota SAP criada","Aguardando material"].includes(b.status))b.status="Programado";putBl(b)}S.blLink=null}
@@ -2396,7 +2580,7 @@ $("fmA").addEventListener("submit",e=>{e.preventDefault();
 });
 $("aDel").onclick=()=>{const id=S.edit.id,old=AT.find(a=>a.id===id);AT=AT.filter(a=>a.id!==id);delAt(id);blSolta(id);const nt=ntDe(id);NOTAS=NOTAS.filter(n=>n.ativ!==id);nt.forEach(n=>delNt(n.id));$("dlg").close();render();flash("Atividade excluída",()=>{AT.push(old);putAt(old);blReata(id);nt.forEach(n=>{NOTAS.push(n);putNt(n)});render()})};
 $("aBl").onclick=()=>{const lin=$("aLin").value.trim().toUpperCase(),sap=$("aEq").value,ord=$("aOrd").value.trim();$("dlg").close();openBl(null,{lin,sap,origem:(ord?ord+" · ":"")+$("aDesc").value.trim()})};
-$("aDup").onclick=()=>{S.edit={...S.edit,id:null,_mo:[...document.querySelectorAll("#aMo input.exk:checked")].map(i=>i.value),_sup:[...document.querySelectorAll("#aMo input.spk:checked")].map(i=>i.value)};$("dTit").textContent="Nova atividade (cópia)";$("aNt").innerHTML="";if(!ADM)$("aOrd").placeholder="Obrigatória";$("aDel").hidden=true;$("aDup").hidden=true;$("aCanA").hidden=true;CXS=new Set();ATS=new Set();COM={};SPD={};EXE={};dlgMo()};
+$("aDup").onclick=()=>{S.edit={...S.edit,id:null,etapas:(S.edit.etapas||[]).map(e=>({...e,ok:false})),_mo:[...document.querySelectorAll("#aMo input.exk:checked")].map(i=>i.value),_sup:[...document.querySelectorAll("#aMo input.spk:checked")].map(i=>i.value)};$("dTit").textContent="Nova atividade (cópia)";$("aNt").innerHTML="";if(!ADM)$("aOrd").placeholder="Obrigatória";$("aDel").hidden=true;$("aDup").hidden=true;$("aCanA").hidden=true;CXS=new Set();ATS=new Set();COM={};SPD={};EXE={};dlgMo()};
 
 /* ---------- arrastar atividade para outro dia ---------- */
 let DRG=null,MVP=null;
@@ -2452,6 +2636,8 @@ $("view").addEventListener("click",e=>{
   const sd=e.target.closest("table.board thead th[data-dd]");if(sd){SELD=SELD===sd.dataset.dd?null:sd.dataset.dd;try{SELD?sessionStorage.setItem("pbSelDia",SELD):sessionStorage.removeItem("pbSelDia")}catch(x){}markSel();return}
   if(e.target.id==="addSg"){openSg();return}
   if(PRODU)return;
+  {const b=e.target.closest("[data-lpe]");if(b){lpAbre(b.dataset.lpe);return}}
+  {const b=e.target.closest("[data-lpgo]");if(b){S.view="lp";savePref();render();$("lp-"+b.dataset.lpgo)?.scrollIntoView({block:"start"});return}}
   const sm=e.target.closest("[data-sgm]");if(sm){mlMarca(sm.dataset.sgm);return}
   const so=e.target.closest("[data-sgo]");if(so){const[k,id]=so.dataset.sgo.split("|");sgAcao(k,BL.find(b=>b.id===id));return}
   if(e.target.closest("[data-gosg]")){SGF="pend";S.view="sg";savePref();render();return}
@@ -2474,6 +2660,7 @@ $("view").addEventListener("click",e=>{
 });
 $("view").addEventListener("change",e=>{
   const t=e.target;
+  if(t.dataset.lpok){lpFeita(...t.dataset.lpok.split("|"),t.checked);return}
   if(t.id==="sgF"){SGF=t.value;render();return}
   if(t.id==="blF"){BLF=t.value;render();return}
     if(t.dataset.reg){const m=MO.find(x=>x.id===t.dataset.reg),o=m.regime;m.regime=t.value;putMo(m);render();flash(`${m.curto} passou para a escala ${m.regime}`,()=>{m.regime=o;putMo(m);render()});return}
@@ -2556,7 +2743,7 @@ function startSync(){
   if(!PRODU)on("aus",l=>{AUS=l.map(a=>({...a,dias:[...(a.dias||[])]}))});
   if(!PRODU)on("anot",l=>{NOTAS=l.map(n=>({...n}));if($("dlgVe").open&&VEA)vePinta()});
   on("backlog",l=>{BL=l.map(b=>({...b}))});
-  on("ativ",l=>{AT=l.map(a=>({...a,mo:[...(a.mo||[])],sup:[...(a.sup||[])],dias:[...(a.dias||[])]}))});
+  on("ativ",l=>{AT=l.map(a=>({...a,mo:[...(a.mo||[])],sup:[...(a.sup||[])],dias:[...(a.dias||[])]}));ADB={};AT.forEach(adrBase)});
   subs.push(db.doc("config/credito").onSnapshot(s=>{$("marca").textContent=s.exists?String(s.data().t||""):""},()=>{}));
   if(!PRODU)subs.push(db.doc("config/planta").onSnapshot(s=>{try{PLT=s.exists?JSON.parse(s.data().j):null}catch(e){PLT=null}render()},()=>{}));
   if(!PRODU)subs.push(db.doc("config/recursos").onSnapshot(s=>{const l=s.exists?s.data().itens:null;RECS=(Array.isArray(l)?l:RECPAD).map(x=>({id:String(x.id),nome:String(x.nome||""),qtd:Math.max(1,+x.qtd||1)}));render();if($("dlg").open)dlgMo()},()=>{}));
