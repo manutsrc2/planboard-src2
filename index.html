@@ -1672,7 +1672,11 @@ const espCls=e=>"e-"+(e||"x").split(" ")[0];
 const tipoCls=t=>"t-"+(t||"Preventiva").split(" ")[0];
 const today=ymd(new Date());
 const monday=d=>{const x=new Date(d);const w=(x.getDay()+6)%7;return add(x,-w)};
-S.start=monday(new Date());
+/* Período ao abrir: da segunda-feira desta semana, por 4 semanas. Enquanto durar a parada de fim de ano (até PAR.ate), começa em PAR.de,
+   para as atividades do começo da parada não ficarem escondidas. Para outra parada, troque as duas datas. */
+const PAR={de:"2026-12-14",ate:"2027-01-17"};
+const perIni=h=>{const m=pd(ymd(monday(h))),d=pd(PAR.de);return ymd(h)<=PAR.ate&&m>d?[d,Math.round((m-d)/864e5)+28]:[m,28]};
+[S.start,S.span]=perIni(new Date());
 try{const p=JSON.parse(localStorage.getItem("progSRC2")||"{}");if(p.view)S.view=p.view;S.pl=!!p.pl;S.sgc=!!p.sgc;if(p.f)Object.assign(S.f,p.f)}catch(e){}
 const savePref=()=>{try{localStorage.setItem("progSRC2",JSON.stringify({view:S.view,f:S.f,pl:!!S.pl,sgc:!!S.sgc}))}catch(e){}};
 
