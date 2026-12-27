@@ -1091,6 +1091,49 @@ As etapas foram alteradas por outra pessoa. Feche e abra de novo para ver a vers
 Escreva o que será feito em cada etapa, ou remova a etapa vazia.¦Describe what will be done in each step, or remove the empty step.
 Informe quantas horas cada etapa leva.¦Enter how many hours each step takes.
 Etapas salvas¦Steps saved
+Liberação de terceiros¦Contractor gate access
+Liberação na portaria¦Gate access request
+Se preferir depois, ela fica na aba Liberação de terceiros.¦If you prefer later, it stays in the Contractor gate access tab.
+Preparar e-mail¦Prepare email
+Entrada¦Entry
+Saída¦Exit
+Responsável na ZF¦Contact at ZF
+Ramal ou celular¦Extension or mobile
+Veículo e placa¦Vehicle and plate
+Pessoas da empresa¦People from the company
+Nome e documento, uma pessoa por linha¦Name and ID, one person per line
+Tudo aqui é opcional. Nomes, documentos e placa vão só no e-mail; o PlanBoard não guarda.¦Everything here is optional. Names, IDs and plate go only in the email; PlanBoard does not store them.
+E-mail que vai para a portaria (sempre em português)¦Email that goes to the gate (always in Portuguese)
+Copiar texto¦Copy text
+Copiado¦Copied
+Não deu para copiar¦Could not copy
+Abrir e-mail¦Open email
+Marcar como enviado¦Mark as sent
+Falta enviar¦To be sent
+Mudou, enviar de novo¦Changed, send again
+Já passou, sem registro¦Already past, no record
+Enviado¦Sent
+último envio em # por¦last sent on # by
+marcado em # por¦marked on # by
+Enviar de novo¦Send again
+Desmarcar¦Unmark
+para enviar¦to send
+enviadas¦sent
+Toda atividade com serviço externo precisa de liberação na portaria. O e-mail abre pronto no Outlook; depois de enviar, marque aqui.¦Every activity with an external service needs gate access. The email opens ready in Outlook; after sending it, mark it here.
+Falta cadastrar o e-mail da portaria. Só o administrador cadastra, no fim da aba Liberação de terceiros.¦The gate email is not registered yet. Only the administrator can register it, at the end of the Contractor gate access tab.
+Nenhuma liberação para enviar com esses filtros.¦No gate access to send with these filters.
+Atividades que já passaram, sem registro de envio (#)¦Past activities with no sending record (#)
+E-mails da portaria (separe por ponto e vírgula)¦Gate emails (separate with semicolons)
+Em cópia (opcional)¦Copy to (optional)
+Salvar e-mails¦Save emails
+Confira os endereços de e-mail.¦Check the email addresses.
+E-mails da portaria salvos¦Gate emails saved
+Texto comprido: se o e-mail não abrir completo, use “Copiar texto” e cole no e-mail.¦Long text: if the email does not open complete, use “Copy text” and paste it into the email.
+Depois de enviar no Outlook, volte aqui e clique em “Marcar como enviado”.¦After sending it in Outlook, come back here and click “Mark as sent”.
+Liberação marcada como enviada¦Gate access marked as sent
+Liberação desmarcada¦Gate access unmarked
+A empresa ou os dias mudaram depois do envio. Avisar a portaria de novo?¦The company or the days changed after sending. Notify the gate again?
+Esta atividade tem equipe terceira. Pedir a liberação na portaria agora?¦This activity has a contractor team. Request gate access now?
 Clique no nome para ver só ele, ou marque os quadradinhos para ver vários.¦Click a name to see only that one, or tick the boxes to see several.
 Buscar na lista¦Search the list
 Nada encontrado na lista¦Nothing found in the list
@@ -1260,6 +1303,7 @@ button.kpi{border:0;text-align:left}
   <button role="tab" data-v="tu">Balanceamento por turno</button>
   <button role="tab" data-v="ad">Andamento</button>
   <button role="tab" data-v="lp">Longas paradas</button>
+  <button role="tab" data-v="lt">Liberação de terceiros<span class="n" id="ltN" hidden></span></button>
   <button role="tab" data-v="an">Anotações<span class="n" id="anN" style="background:#3b6fb6" hidden></span></button>
   <button role="tab" data-v="cf">Conflitos<span class="n" id="tabN" hidden></span></button>
   <button role="tab" data-v="op">Oportunidades<span class="n" id="opN" style="background:var(--ok)" hidden></span></button>
@@ -1329,6 +1373,7 @@ dialog::backdrop{background:#0b111bb3}
 .rcw{display:block;line-height:1;height:17px}.rcw .rci{width:16px;height:16px;vertical-align:top}.rcl .mrow input{flex:none}.rcl .mrow label{flex:1 0 auto}.rcl .mrow .st{text-align:right}.rci{width:15px;height:15px;display:inline-block;vertical-align:-3px;margin-right:3px;flex:none}.rcl .rcd{display:flex;flex-wrap:wrap;gap:4px;padding:0 0 6px 26px}.rcl .rcd button{border:1px solid var(--zf);background:var(--zf);color:light-dark(#fff,#0d1420);border-radius:6px;font-size:12px;min-height:26px;padding:0 7px;cursor:pointer}.rcl .rcd button.nao{background:transparent;border-style:dashed;border-color:var(--mut);color:var(--mut)}.rcl .rcd button.cf{background:var(--bad);border-color:var(--bad)}.pxr{display:flex;align-items:center;gap:3px;height:9px}.pxr em{font:700 10px/9px Manrope,sans-serif;font-style:normal;flex:none}.pxr em.auto{opacity:.55}.px{display:block;flex:1;height:4px;border-radius:2px;background:#0005;overflow:hidden}.px i{display:block;height:100%;background:#fff;border-radius:2px}.chip.sp .px{background:color-mix(in srgb,currentColor 22%,transparent)}.chip.sp .px i{background:currentColor}.atb.nx{color:var(--bad)}.cxr{flex-wrap:wrap}.fm .cxr select{min-height:34px;font-size:13px;padding:2px 6px;width:auto}.fm .cxr select.nao{color:var(--bad);border-color:var(--bad);font-weight:600}.fm .cxr select.ok{color:var(--ok)}.cxr input[type=text]{min-width:150px!important}.mol h4{margin:6px 0 2px;font:600 14px Sora,sans-serif;color:var(--mut)}
 #aInc{border:1px solid var(--ln);border-radius:8px;padding:8px 12px;user-select:none}.inh{display:flex;flex-wrap:wrap;gap:6px;align-items:center;font-size:13px;color:var(--mut)}.inh span{flex:1;min-width:140px}.inh button{border:1px solid var(--ln);background:var(--pn);color:var(--ink);border-radius:6px;min-width:36px;min-height:32px;font-size:16px;cursor:pointer}
 .inw{display:flex;flex-wrap:wrap;gap:8px 24px}.inm{flex:1;min-width:230px;max-width:330px}.inm>b{display:block;text-align:center;font-size:13px;margin:4px 0}.ing{display:grid;grid-template-columns:repeat(7,1fr);gap:2px}.ing abbr{text-align:center;font-size:11px;color:var(--mut);text-decoration:none}.ing button{border:1px solid transparent;background:none;color:var(--ink);border-radius:6px;min-height:30px;padding:0;font-size:13px;cursor:pointer}.ing button.fe{color:var(--bad)}.ing button:hover{border-color:var(--zf)}.ing button[aria-pressed=true]{background:var(--zf);color:light-dark(#fff,#0d1420);font-weight:700}.ing button.fe[aria-pressed=true]{box-shadow:inset 0 -4px 0 light-dark(#ffb3ad,#8c1d18)}.ing button.hj{outline:1px solid var(--mut);outline-offset:-1px}.ing button.cx{background:none;color:var(--bad);border:1px dashed var(--bad);text-decoration:line-through;cursor:default}.ing button.pv{outline:2px dashed var(--zf);outline-offset:-2px}
+.ltpv{white-space:pre-wrap;overflow-wrap:anywhere;border:1px solid var(--ln);border-radius:8px;background:light-dark(#f6f8fb,#1b212b);padding:10px 12px;font-size:14px}.ltt{width:100%;border-collapse:collapse}.ltt td,.ltt th{padding:10px 8px;border-bottom:1px solid var(--ln);text-align:left;vertical-align:top;font-size:14px}.ltt th{font:600 14px Sora,sans-serif;color:var(--mut)}.ltt .mu{color:var(--mut);font-size:12px}.lts{display:inline-block;border-radius:12px;padding:2px 10px;font-size:12px;font-weight:700;white-space:nowrap}.lts.fal,.lts.mud{background:light-dark(#fde8e6,#4a1f1c);color:light-dark(#a3201a,#ffb3ad)}.lts.ok{background:light-dark(#dff3e4,#173a22);color:light-dark(#14602c,#9be0b0)}.lts.pas{background:light-dark(#e9edf3,#2b3340);color:var(--mut)}.ltm{display:flex;flex-wrap:wrap;gap:10px;align-items:end;padding:14px;border-top:1px solid var(--ln)}.ltm label{flex:1;min-width:220px;display:grid;gap:2px;font-size:12px;color:var(--mut)}.ltm input{min-height:38px;border:1px solid var(--ln);border-radius:8px;background:var(--pn);color:var(--ink);padding:0 10px;font-size:14px;min-width:0}
 .mol label{display:flex;flex-direction:row;align-items:center;gap:8px;color:var(--ink);font-size:14px;padding:3px 0}
 .mol input{width:18px;height:18px;min-height:0}
 .mrow{display:flex;align-items:center;gap:8px;padding:2px 0}.mrow>label:first-child{flex:1}.spl{font-size:12px!important;color:var(--mut)!important;white-space:nowrap}.st{margin-left:auto;font-size:12px;font-weight:600}.st.ok{color:var(--ok)}.st.bz{color:var(--bad)}.st.of{color:var(--mut)}
@@ -1489,6 +1534,33 @@ dialog::backdrop{background:#0b111bb3}
     <div class="dh"><h2>Avisar o solicitante?</h2><button type="submit" aria-label="Fechar">×</button></div>
     <div style="padding:16px 18px;font-size:15px" id="mlTx"></div>
     <div class="df"><button class="btn">Agora não</button><a class="btn pri" id="mlGo" style="display:inline-flex;align-items:center;text-decoration:none">✉ Avisar por e-mail</a></div>
+  </form>
+</dialog>
+<dialog id="dlgLtq" style="width:min(480px,96vw)">
+  <form method="dialog">
+    <div class="dh"><h2>Liberação na portaria</h2><button aria-label="Fechar">×</button></div>
+    <div style="padding:16px 18px;font-size:15px"><b id="ltqTx" translate="no"></b><p style="margin:8px 0 0" id="ltqP"></p><p class="adn" style="margin:6px 0 0">Se preferir depois, ela fica na aba Liberação de terceiros.</p></div>
+    <div class="df"><button class="btn">Agora não</button><button type="button" class="btn pri" id="ltqOk">Preparar e-mail</button></div>
+  </form>
+</dialog>
+<dialog id="dlgLt" style="width:min(720px,96vw)">
+  <form method="dialog" id="fmLt">
+    <div class="dh"><h2>Liberação na portaria</h2><button type="button" id="ltX" aria-label="Fechar">×</button></div>
+    <div style="padding:14px 18px;max-height:min(58vh,720px);overflow:auto">
+      <b id="ltTx" translate="no"></b>
+      <div class="fm" style="padding:10px 0">
+        <label>Entrada<input type="time" id="ltHi"></label><label>Saída<input type="time" id="ltHf"></label>
+        <label class="s2">Responsável na ZF<input id="ltRe" maxlength="80" autocomplete="off"></label>
+        <label class="s2">Ramal ou celular<input id="ltFo" maxlength="40" autocomplete="off"></label>
+        <label class="s2">Veículo e placa<input id="ltVe" maxlength="80" autocomplete="off"></label>
+        <label class="s4">Pessoas da empresa<textarea id="ltNo" rows="3" maxlength="900" placeholder="Nome e documento, uma pessoa por linha"></textarea></label>
+      </div>
+      <p class="adn" style="margin:0 0 10px">Tudo aqui é opcional. Nomes, documentos e placa vão só no e-mail; o PlanBoard não guarda.</p>
+      <div class="adn">E-mail que vai para a portaria (sempre em português)</div>
+      <div id="ltPv" class="ltpv" translate="no"></div>
+      <div class="warn" id="ltW" role="status" style="margin-top:8px"></div>
+    </div>
+    <div class="df"><button type="button" class="btn sp" id="ltCo">Copiar texto</button><a class="btn pri" id="ltGo" style="display:inline-flex;align-items:center;text-decoration:none">✉ Abrir e-mail</a><button type="button" class="btn" id="ltOk">Marcar como enviado</button></div>
   </form>
 </dialog>
 <dialog id="dlgLq" style="width:min(480px,96vw)">
@@ -1655,7 +1727,7 @@ const WD=["dom","seg","ter","qua","qui","sex","sáb"];
    ADM exclui e responde sugestões; ED = adm ou mge, cria e edita; OPE só consulta, anota, sugere e lança a própria ausência; CT = centro de trabalho da pessoa. A trava de verdade são as regras do Firestore. */
 let NV="",ADM=false,ED=false,OPE=false,CT="",NOTAS=[];
 const defNivel=(n,ct)=>{NV=n;ADM=n==="adm";ED=ADM||n==="mge";OPE=n==="mop";PRODU=n==="pro";CT=ct||""};
-const vePagina=v=>PRODU?["sg","bl","ad"].includes(v):!OPE||!["op","cf","pe","tu"].includes(v);
+const vePagina=v=>PRODU?["sg","bl","ad"].includes(v):!OPE||!["op","cf","pe","tu","lt"].includes(v);
 /* Nomes para a Produção: ela não lê a ficha da equipe (turno, regime), só config/equipe {n:{id:nome curto}}. Quem edita a Equipe mantém essa lista em dia. */
 let NOMES=null;const moPro=new Proxy({},{get:(_,k)=>NOMES&&typeof k==="string"&&Object.hasOwn(NOMES,k)&&NOMES[k]||"manutenção"});
 function nomesSync(){if(!ED||!db||!NOMES||!MO.length)return;const n=Object.fromEntries(MO.map(m=>[m.id,m.curto||m.id]).sort((a,b)=>a[0]<b[0]?-1:1)),t=o=>JSON.stringify(Object.entries(o).sort((a,b)=>a[0]<b[0]?-1:1));if(t(n)===t(NOMES))return;NOMES=n;db.doc("config/equipe").set({n}).catch(()=>{})}
@@ -1866,12 +1938,13 @@ function render(){
   $("kCf").textContent=cfP.length;$("kCfBtn").classList.toggle("al",cfP.length>0);
   $("tabN").hidden=!cfP.length;$("tabN").textContent=cfP.length;
   {const no=PRODU?0:opMaq(ds).ok.length;$("opN").hidden=!no;$("opN").textContent=no;}
+  {const nl=ltLista(av,inP).filter(x=>x.s==="fal"||x.s==="mud").length;$("ltN").hidden=!nl;$("ltN").textContent=nl;}
   {const na=anData(ds,av).length;$("anN").hidden=!na;$("anN").textContent=na;}
   {const ns=BL.filter(b=>b.status==="Sugestão"&&blMatch(b)).length;$("sgN").hidden=!ns;$("sgN").textContent=ns;const nb=BL.filter(b=>blOpen(b)&&blMatch(b)).length;$("blN").hidden=!nb;$("blN").textContent=nb;}
   document.querySelectorAll(".tabs button").forEach(b=>b.setAttribute("aria-selected",b.dataset.v===S.view));
   const v=$("view");
   if(!live&&!MO.length){v.innerHTML=`<div class="empty">${db?"Carregando programação…":"Sem conexão com o banco compartilhado."}</div>`;return}
-  const VW={lp:vLp,ad:vAd,an:vAn,sg:vSg,mo:vMo,eq:vEq,pe:vPe,tu:vTu,cf:vCf,op:vOp,bl:vBl,au:vAu,ca:vCal,eqp:vEqp,pr:vPr},rol=v.querySelector(".pl .scroll")?.scrollLeft||0;
+  const VW={lp:vLp,lt:vLt,ad:vAd,an:vAn,sg:vSg,mo:vMo,eq:vEq,pe:vPe,tu:vTu,cf:vCf,op:vOp,bl:vBl,au:vAu,ca:vCal,eqp:vEqp,pr:vPr},rol=v.querySelector(".pl .scroll")?.scrollLeft||0;
   v.innerHTML=S.view==="sg"?sgSw()+(S.sgc?vSgC(ds,mv,av,cfP):PLT&&S.pl?vPl(VW,ds,mv,av,cfP):vSg(ds,mv,av,cfP)):PLT&&PLV[S.view]?plSw()+(S.pl?vPl(VW,ds,mv,av,cfP):VW[S.view](ds,mv,av,cfP)):VW[S.view](ds,mv,av,cfP);
   if(rol){const x=v.querySelector(".pl .scroll");if(x)x.scrollLeft=rol}
   if(!ED){v.querySelectorAll("[data-esc],#addMo,#addRec,[data-rcx],#addBl,[data-blp]").forEach(x=>x.remove());if(S.view==="eqp")v.querySelectorAll("input,select").forEach(x=>x.disabled=true);v.querySelectorAll("tr[data-bl]").forEach(x=>x.style.cursor="default")}else if(!ADM)v.querySelectorAll("[data-rcx]").forEach(x=>x.remove());
@@ -2352,6 +2425,47 @@ function sgMailUrl(b){const s=sgSt(b)[0],a=b.ativ&&AT.find(x=>x.id===b.ativ),ds=
   return "mailto:"+encodeURIComponent(b.email).replace(/%40/g,"@")+"?subject="+encW("PlanBoard SRC2 - Sugestão "+s.toLowerCase()+" - "+b.linha+(b.sap?" "+b.sap:""))+"&body="+encW(l.join("\r\n"))}
 function sgMail(b){if(!ED||(!ADM&&isSug(b))||!b.email||(b.status==="Sugestão"&&!b.motivo))return "";const ja=b.avis&&b.avis.k===sgMk(b);
   return `<div style="margin-top:6px"><a class="btn" style="min-height:34px;display:inline-flex;align-items:center;text-decoration:none;color:inherit" href="${esc(sgMailUrl(b))}" data-sgm="${esc(b.id)}" title="${esc("Abre o e-mail pronto para "+b.email)}">✉ ${ja?"Avisar de novo":"Avisar por e-mail"}</a>${ja?`<div class="mu">e-mail aberto em ${br(b.avis.em)}</div>`:""}</div>`}
+/* ---------- liberação de terceiros na portaria ----------
+   a.lib = {em,por,nome,ext,dias}: quem marcou que enviou o e-mail, quando, e para qual empresa e dias. Se a empresa muda ou entra dia novo, volta a pedir envio.
+   Os endereços ficam em config/portaria {para,copia}, no banco, nunca neste arquivo. Nomes e documentos dos terceiros não são gravados. */
+let LTM={para:"",copia:""},LTA="";
+const ltEnd=s=>String(s||"").split(/[;,\s]+/).filter(Boolean),ltRuim=l=>l.some(x=>!/^[^@\s?&]+@[^@\s?&]+\.[a-z]+$/i.test(x)),ltDias=a=>[...atDias(a)].sort().filter(d=>d>=today);
+function ltSt(a){if(!String(a.ext||"").trim()||!atDias(a).length)return"";const f=ltDias(a),l=a.lib;if(!l)return f.length?"fal":"pas";return f.length&&(l.ext!==a.ext||f.some(d=>!(l.dias||[]).includes(d)))?"mud":"ok"}
+const LTS={fal:"Falta enviar",mud:"Mudou, enviar de novo",ok:"Enviado",pas:"Já passou, sem registro"};
+function ltLista(av,inP){return AT.filter(a=>av.has(a.id)).map(a=>({a,s:ltSt(a)})).filter(x=>x.s&&(ltDias(x.a).length||atDias(x.a).some(d=>inP.has(d)))).sort((x,y)=>["mud","fal","ok","pas"].indexOf(x.s)-["mud","fal","ok","pas"].indexOf(y.s)||[...atDias(x.a)].sort()[0].localeCompare([...atDias(y.a)].sort()[0]))}
+/* dias seguidos viram "18/12/2026 a 23/12/2026" */
+function ltPer(ds){const r=[];for(const d of [...ds].sort()){const u=r[r.length-1];if(u&&ymd(add(pd(u[1]),1))===d)u[1]=d;else r.push([d,d])}return r.map(([a,b])=>a===b?brA(a):brA(a)+" a "+brA(b)).join(", ")}
+function vLt(ds,mv,av){const L=ltLista(av,new Set(ds)),n=k=>L.filter(x=>x.s===k).length,lin=({a,s})=>`<tr><td><span class="lts ${s}">${LTS[s]}</span>${a.lib?`<div class="mu" style="margin-top:4px">${s==="mud"?"último envio":"marcado"} em ${br(ymd(new Date(a.lib.em)))} por <span translate="no">${esc(a.lib.nome||a.lib.por)}</span></div>`:""}</td><td><b translate="no">${esc(a.ext)}</b></td><td><span translate="no"><b>${esc(chipTxt(a))}</b> ${esc(a.desc)}</span></td><td>${ltPer(atDias(a))}</td><td>${ED?`${s==="pas"?"":`<button type="button" class="btn${s==="ok"?"":" pri"}" data-lta="${esc(a.id)}">${s==="ok"?"Enviar de novo":"Preparar e-mail"}</button>`}${a.lib?` <button type="button" class="eb" data-ltx="${esc(a.id)}">Desmarcar</button>`:""}`:""}</td></tr>`,tab=l=>`<div class="scroll"><table class="ltt"><thead><tr><th>Situação</th><th>Empresa</th><th>Atividade</th><th>Dias</th><th></th></tr></thead><tbody>${l.map(lin).join("")}</tbody></table></div>`,vivo=L.filter(x=>x.s!=="pas"),pas=L.filter(x=>x.s==="pas");
+  return `<div style="padding:12px 14px;font-size:14px"><b>${n("fal")+n("mud")}</b> para enviar · <b>${n("ok")}</b> enviadas<div class="mu" style="color:var(--mut);font-size:13px;margin-top:4px">Toda atividade com serviço externo precisa de liberação na portaria. O e-mail abre pronto no Outlook; depois de enviar, marque aqui.</div></div>
+  ${!ltEnd(LTM.para).length?`<div class="warn" style="padding:0 14px 10px">Falta cadastrar o e-mail da portaria. Só o administrador cadastra, no fim da aba Liberação de terceiros.</div>`:""}
+  ${vivo.length?tab(vivo):`<div class="empty">Nenhuma liberação para enviar com esses filtros.</div>`}
+  ${pas.length?`<details style="padding:10px 14px"><summary>Atividades que já passaram, sem registro de envio (${pas.length})</summary>${tab(pas)}</details>`:""}
+  ${ADM?`<form class="ltm" id="fmLtm"><label>E-mails da portaria (separe por ponto e vírgula)<input id="ltPa" translate="no" maxlength="400" value="${esc(LTM.para)}"></label><label>Em cópia (opcional)<input id="ltCc" translate="no" maxlength="400" value="${esc(LTM.copia)}"></label><button class="btn">Salvar e-mails</button><span class="warn" id="ltMw" role="status"></span></form>`:""}`}
+/* o e-mail é sempre em português, mesmo com o site em inglês: a portaria só lê português */
+function ltCorpo(a){const v=i=>$(i).value.trim(),h=v("ltHi"),f=v("ltHf"),ps=$("ltNo").value.split("\n").map(x=>x.trim()).filter(Boolean),mud=ltSt(a)==="mud",ds=ltDias(a).length?ltDias(a):atDias(a);
+  return ["Olá,","",mud?"Houve mudança na programação. Por favor, atualizem a liberação de entrada de terceiros na ZF Sorocaba 2:":"Por favor, liberem a entrada de terceiros na ZF Sorocaba 2:","","Empresa: "+a.ext,(ds.length>1?"Dias: ":"Dia: ")+ltPer(ds),h&&f?"Horário: das "+h+" às "+f:h?"Entrada a partir das "+h:f?"Saída até "+f:null,"Local: "+a.linha+(a.sap?" - "+a.equip+" ("+a.sap+")":""),"Serviço: "+a.desc,v("ltRe")||v("ltFo")?"Responsável na ZF: "+[v("ltRe"),v("ltFo")].filter(Boolean).join(" - "):null,v("ltVe")?"Veículo: "+v("ltVe"):null,...(ps.length?["","Pessoas:",...ps.map(x=>"- "+x)]:[]),"","Obrigado,",ZN||ZU].filter(x=>x!==null).join("\r\n")}
+function ltTexto(){const a=AT.find(x=>x.id===LTA);if(!a)return;const c=ltCorpo(a),P=ltEnd(LTM.para),C=ltEnd(LTM.copia),j=l=>l.map(x=>encodeURIComponent(x).replace(/%40/g,"@")).join(";"),ds=ltDias(a).length?ltDias(a):atDias(a),as=(ltSt(a)==="mud"?"Atualização - ":"")+"Liberação de terceiros - "+a.ext+" - "+ltPer(ds);
+  $("ltPv").textContent="Para: "+(P.join("; ")||"—")+(C.length?"\nCópia: "+C.join("; "):"")+"\nAssunto: "+as+"\n\n"+c.replace(/\r/g,"");
+  const u="mailto:"+j(P)+"?"+(C.length?"cc="+j(C)+"&":"")+"subject="+encW(as)+"&body="+encW(c);$("ltGo").href=u;$("ltGo").style.display=P.length?"inline-flex":"none";
+  $("ltW").textContent=!P.length?"Falta cadastrar o e-mail da portaria. Só o administrador cadastra, no fim da aba Liberação de terceiros.":u.length>2000?"Texto comprido: se o e-mail não abrir completo, use “Copiar texto” e cole no e-mail.":""}
+function ltAbre(id){const a=AT.find(x=>x.id===id);if(!a||!ED)return;LTA=id;const m=supAll(a).concat(a.mo||[]).map(x=>MO.find(y=>y.id===x)).find(Boolean);
+  $("ltTx").textContent=chipTxt(a)+" — "+a.desc+" · "+a.ext;for(const i of["ltHi","ltHf","ltFo","ltVe","ltNo"])$(i).value="";$("ltRe").value=m?(m.nome||m.curto):ZN;$("ltOk").classList.remove("pri");$("ltCo").textContent="Copiar texto";ltTexto();$("dlgLt").showModal()}
+function ltMarca(id){const a=AT.find(x=>x.id===id);if(!a||!ED)return;const o=a.lib;a.lib={em:new Date().toISOString(),por:ZU,nome:ZN,ext:a.ext,dias:[...atDias(a)]};putAt(a);render();flash("Liberação marcada como enviada",()=>ltVolta(id,o))}
+function ltVolta(id,o){const a=AT.find(x=>x.id===id);if(!a)return;if(o)a.lib=o;else delete a.lib;putAt(a);render()}
+$("fmLt").addEventListener("input",ltTexto);$("fmLt").addEventListener("submit",e=>e.preventDefault());$("ltX").onclick=()=>$("dlgLt").close();
+$("ltGo").addEventListener("click",()=>{$("ltOk").classList.add("pri");if(!$("ltW").textContent)$("ltW").textContent="Depois de enviar no Outlook, volte aqui e clique em “Marcar como enviado”."});
+$("ltCo").onclick=async()=>{try{await navigator.clipboard.writeText(ltCorpo(AT.find(x=>x.id===LTA)));$("ltCo").textContent="Copiado";$("ltOk").classList.add("pri")}catch(_){$("ltCo").textContent="Não deu para copiar"}};
+$("ltOk").onclick=()=>{$("dlgLt").close();ltMarca(LTA)};
+/* pergunta ao salvar: só quando a liberação falta e algo que interessa à portaria mudou (empresa, dias, atividade nova) */
+function ltPerg(id){const a=AT.find(x=>x.id===id),s=a&&ltSt(a);if(!ED||s!=="fal"&&s!=="mud")return;LTA=id;$("ltqTx").textContent=chipTxt(a)+" — "+a.desc+" · "+a.ext;$("ltqP").textContent=s==="mud"?"A empresa ou os dias mudaram depois do envio. Avisar a portaria de novo?":"Esta atividade tem equipe terceira. Pedir a liberação na portaria agora?";$("dlgLtq").showModal();$("ltqOk").focus()}
+$("ltqOk").onclick=()=>{$("dlgLtq").close();ltAbre(LTA)};
+const ltMudou=(o,n)=>{const s=ltSt(n);return(s==="fal"||s==="mud")&&(!o||!ltSt(o)||o.ext!==n.ext||ltDias(n).some(d=>!atDias(o).includes(d)))};
+/* perguntas depois de salvar, uma de cada vez: a próxima só abre quando nenhuma janela estiver aberta */
+const FILA=[];function filaAnda(){if(document.querySelector("dialog[open]"))return;const f=FILA.shift();if(f){f();setTimeout(filaAnda,0)}}
+document.addEventListener("close",()=>setTimeout(filaAnda,0),true);
+$("view").addEventListener("click",e=>{const p=e.target.closest("[data-lta]"),x=e.target.closest("[data-ltx]");if(p)ltAbre(p.dataset.lta);else if(x&&ED){const id=x.dataset.ltx,o=AT.find(a=>a.id===id)?.lib;ltVolta(id);flash("Liberação desmarcada",()=>ltVolta(id,o))}});
+$("view").addEventListener("submit",async e=>{if(e.target.id!=="fmLtm")return;e.preventDefault();const p=$("ltPa").value.trim(),c=$("ltCc").value.trim(),w=t=>{$("ltMw").textContent=t};if(ltRuim(ltEnd(p))||ltRuim(ltEnd(c))){w("Confira os endereços de e-mail.");return}
+  try{if(db)await db.doc("config/portaria").set({para:p,copia:c});LTM={para:p,copia:c};render();flash("E-mails da portaria salvos")}catch(x){w("Não foi possível salvar: "+x.message)}});
 let MLB=null;
 function mlMarca(id){setTimeout(()=>{const b=BL.find(x=>x.id===id);if(!b)return;b.avis={k:sgMk(b),em:today};putBl(b);render()},400)}
 function mlAbre(b){if(!b||!b.prod||!b.email||!ED)return;MLB=b.id;const s=sgSt(b);
@@ -2688,6 +2802,7 @@ $("fmA").addEventListener("submit",e=>{e.preventDefault();
     bu:$("aBu").value,desc:$("aDesc").value.trim(),tipo:$("aTipo").value,ordem:$("aOrd").value.trim(),mo:[...document.querySelectorAll("#aMo input.exk:checked")].map(i=>i.value),sup:[...document.querySelectorAll("#aMo input.spk:checked")].map(i=>i.value),
     ext:$("aExt").value.trim(),dias,canc,atr:dias.filter(d=>ATS.has(d)),nex:dias.filter(d=>EXE[d]==="nao"),exe:dias.filter(d=>EXE[d]==="sim"),ate:dias.filter(d=>EXE[d]==="ate"),com:Object.fromEntries(todos.filter(d=>(COM[d]||"").trim()).map(d=>[d,COM[d].trim()])),supd:Object.fromEntries(todos.filter(d=>SPD[d]).map(d=>[d,SPD[d].filter(id=>!document.querySelector(`#aMo input.exk:checked[value="${CSS.escape(id)}"]`))])),rec:Object.fromEntries(Object.entries(REC).map(([k,v])=>[k,v.filter(d=>todos.includes(d))]).filter(([,v])=>!dias.length||dias.some(d=>!v.includes(d)))),horas:+$("aHrs").value||CFG.horas,status:$("aSt").value,obs:$("aObs").value.trim(),atualizado:new Date().toISOString()};
   {const e=(AT.find(x=>x.id===a.id)||S.edit).etapas;if(e&&e.length){a.etapas=e;const v=(AT.find(x=>x.id===a.id)||S.edit).hpd;if(v)a.hpd=v}} /* etapas da longa parada: editadas na aba própria, aqui só são mantidas */
+  const ltO=AT.find(x=>x.id===a.id);if(ltO?.lib)a.lib=ltO.lib;const ltQ=ltMudou(ltO,a);
   const i=AT.findIndex(x=>x.id===a.id),lpQ=lpLonga(a)&&!(a.etapas||[]).length&&(i<0||!lpLonga(AT[i]));if(i>=0)AT[i]=a;else AT.push(a);putAt(a);
   const lk=S.blLink;
   if(S.blLink){const b=BL.find(x=>x.id===S.blLink);if(b){b.ativ=a.id;if(["Aberto","Nota SAP criada","Aguardando material"].includes(b.status))b.status="Programado";putBl(b)}S.blLink=null}
@@ -2697,7 +2812,7 @@ $("fmA").addEventListener("submit",e=>{e.preventDefault();
   $("dlg").close();render();{const vis=days(),fora=dias.length&&!dias.some(d=>vis.includes(d)),dt=d=>br(d)+"/"+d.slice(0,4);
     flash((i>=0?(a.status==="Cancelada"?"Atividade cancelada":"Atividade atualizada"):"Atividade lançada")+(a.status!=="Cancelada"&&dias.length&&(i<0||fora)?" para "+dt(dias[0])+(dias.length>1?" a "+dt(dias[dias.length-1]):""):"")+(fora&&a.status!=="Cancelada"?" — fora do período que está na tela":"")+(cp?" · copiada para o backlog":""))}
   if(lk&&a.status!=="Cancelada")mlAbre(BL.find(x=>x.id===lk&&x.ativ===a.id));
-  if(lpQ){const o=document.querySelector("dialog[open]");o?o.addEventListener("close",()=>lpPerg(a.id),{once:true}):lpPerg(a.id)}
+  if(ltQ)FILA.push(()=>ltPerg(a.id));if(lpQ)FILA.push(()=>lpPerg(a.id));filaAnda()
 });
 $("aDel").onclick=()=>{const id=S.edit.id,old=AT.find(a=>a.id===id);AT=AT.filter(a=>a.id!==id);delAt(id);blSolta(id);const nt=ntDe(id);NOTAS=NOTAS.filter(n=>n.ativ!==id);nt.forEach(n=>delNt(n.id));$("dlg").close();render();flash("Atividade excluída",()=>{AT.push(old);putAt(old);blReata(id);nt.forEach(n=>{NOTAS.push(n);putNt(n)});render()})};
 $("aBl").onclick=()=>{const lin=$("aLin").value.trim().toUpperCase(),sap=$("aEq").value,ord=$("aOrd").value.trim();$("dlg").close();openBl(null,{lin,sap,origem:(ord?ord+" · ":"")+$("aDesc").value.trim()})};
@@ -2731,9 +2846,9 @@ function mvAbre(a,g,t,outra){MVP={a,g,t};const n=a.dias.length;
   $("mvTx").innerHTML=`<b>${esc(chipTxt(a))}</b> — ${esc(a.desc)}<br>De <b>${WD[pd(g).getDay()]} ${br(g)}</b> para <b>${WD[pd(t).getDay()]} ${br(t)}</b>?${outra?`<div class="dias" style="margin-top:6px">Só a data muda. Para trocar a pessoa ou o equipamento, abra a atividade.</div>`:""}`;
   $("mvOp").innerHTML=n>1?`<label><input type="radio" name="mvq" value="tudo" checked> Mover a atividade inteira (${n} dias)</label><label><input type="radio" name="mvq" value="um"> Mover só este dia</label>`:`<label><input type="radio" name="mvq" value="tudo" checked> Mover para esse dia</label>`;if(!a.dias.includes(t))$("mvOp").innerHTML+=`<label><input type="radio" name="mvq" value="mais"> <span>Acrescentar ${br(t)} e manter os dias atuais</span></label>`;mvPinta();$("dlgMv").showModal()}
 $("mvOp").addEventListener("change",mvPinta);$("mvX").onclick=$("mvCan").onclick=()=>$("dlgMv").close();
-$("fmMv").addEventListener("submit",e=>{e.preventDefault();const{a,n,mapa,mais}=MVP,i=AT.findIndex(x=>x.id===a.id);$("dlgMv").close();if(i<0){flash("Essa atividade não existe mais");return}
+$("fmMv").addEventListener("submit",e=>{e.preventDefault();const{a,n,mapa,mais}=MVP,i=AT.findIndex(x=>x.id===a.id);$("dlgMv").close();const ltQ=ltMudou(AT[i],n);if(i<0){flash("Essa atividade não existe mais");return}
   if(AT[i].atualizado!==a.atualizado){flash("A atividade foi alterada por outra pessoa. Tente mover de novo.");return}
-  const old=JSON.parse(JSON.stringify(a));AT[i]=n;putAt(n);const nv=ntDe(a.id).map(x=>[x.id,x.dia]);ntMove(a.id,mapa);render();flash(mais?"Dia incluído na atividade":"Atividade movida",()=>{for(const[id,d]of nv){const x=NOTAS.find(y=>y.id===id);if(x&&x.dia!==d){x.dia=d;putNt(x)}}const j=AT.findIndex(x=>x.id===old.id);if(j>=0)AT[j]=old;else AT.push(old);putAt(old);render()})});
+  const old=JSON.parse(JSON.stringify(a));AT[i]=n;putAt(n);const nv=ntDe(a.id).map(x=>[x.id,x.dia]);ntMove(a.id,mapa);render();if(ltQ){FILA.push(()=>ltPerg(n.id));filaAnda()}flash(mais?"Dia incluído na atividade":"Atividade movida",()=>{for(const[id,d]of nv){const x=NOTAS.find(y=>y.id===id);if(x&&x.dia!==d){x.dia=d;putNt(x)}}const j=AT.findIndex(x=>x.id===old.id);if(j>=0)AT[j]=old;else AT.push(old);putAt(old);render()})});
 const semDz=()=>document.querySelectorAll(".c.dz").forEach(c=>c.classList.remove("dz"));
 $("view").addEventListener("dragstart",e=>{const c=e.target.closest?.(".chip[draggable=true]"),d=c&&celDia(c.closest(".c"));if(!d)return;DRG={id:c.dataset.ed,d,row:c.closest("tr")};e.dataTransfer.effectAllowed="move";e.dataTransfer.setData("text/plain",c.dataset.ed);c.classList.add("dgg")});
 $("view").addEventListener("dragover",e=>{if(!DRG)return;const c=e.target.closest(".c"),d=celDia(c);semDz();if(!d||d===DRG.d)return;e.preventDefault();e.dataTransfer.dropEffect="move";c.classList.add("dz")});
@@ -2867,6 +2982,7 @@ function startSync(){
   on("backlog",l=>{BL=l.map(b=>({...b}))});
   on("ativ",l=>{AT=l.map(a=>({...a,mo:[...(a.mo||[])],sup:[...(a.sup||[])],dias:[...(a.dias||[])]}));ADB={};AT.forEach(adrBase)});
   subs.push(db.doc("config/credito").onSnapshot(s=>{$("marca").textContent=s.exists?String(s.data().t||""):""},()=>{}));
+  if(ED)subs.push(db.doc("config/portaria").onSnapshot(s=>{const c=s.exists?s.data():{};LTM={para:String(c.para||""),copia:String(c.copia||"")};render();if($("dlgLt").open)ltTexto()},()=>{}));
   if(!PRODU)subs.push(db.doc("config/planta").onSnapshot(s=>{try{PLT=s.exists?JSON.parse(s.data().j):null}catch(e){PLT=null}render()},()=>{}));
   if(!PRODU)subs.push(db.doc("config/recursos").onSnapshot(s=>{const l=s.exists?s.data().itens:null;RECS=(Array.isArray(l)?l:RECPAD).map(x=>({id:String(x.id),nome:String(x.nome||""),qtd:Math.max(1,+x.qtd||1)}));render();if($("dlg").open)dlgMo()},()=>{}));
   subs.push(db.doc("config/geral").onSnapshot(s=>{if(s.exists){const c=s.data();CFG={horas:+c.horas||8,feriados:[...(c.feriados||[])],base4x2:c.base4x2||"2026-12-07",fds6x1:[...(c.fds6x1||[])],folga6x1:[...(c.folga6x1||[])],ponte5x2:[...(c.ponte5x2||[])],pontes:[...(c.pontes||[])]};render()}},()=>{}));
