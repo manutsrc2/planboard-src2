@@ -1672,13 +1672,14 @@ const espCls=e=>"e-"+(e||"x").split(" ")[0];
 const tipoCls=t=>"t-"+(t||"Preventiva").split(" ")[0];
 const today=ymd(new Date());
 const monday=d=>{const x=new Date(d);const w=(x.getDay()+6)%7;return add(x,-w)};
-/* Período ao abrir: da segunda-feira desta semana, por 4 semanas. Enquanto durar a parada de fim de ano (até PAR.ate), começa em PAR.de,
-   para as atividades do começo da parada não ficarem escondidas. Para outra parada, troque as duas datas. */
-const PAR={de:"2026-12-14",ate:"2027-01-17"};
-const perIni=h=>{const m=pd(ymd(monday(h))),d=pd(PAR.de);return ymd(h)<=PAR.ate&&m>d?[d,Math.round((m-d)/864e5)+28]:[m,28]};
+/* Período ao abrir. Quem já escolheu um período no calendário volta nele (S.per, guardado no navegador da pessoa; o botão Hoje não muda a memória).
+   Quem nunca escolheu vê PAR.dias dias a partir de PAR.de; depois de PAR.ate, a partir da segunda-feira desta semana. Para outra parada, troque as datas. */
+const PAR={de:"2026-12-14",ate:"2027-01-17",dias:365};
+const perIni=h=>{const m=pd(ymd(monday(h))),d=pd(PAR.de);return[ymd(h)<=PAR.ate&&m>d?d:m,PAR.dias]};
+const perOk=x=>Array.isArray(x)&&x.length===2&&x.every(d=>typeof d==="string"&&/^20\d\d-\d\d-\d\d$/.test(d)&&ymd(pd(d))===d)&&x[0]<=x[1]&&pd(x[1])-pd(x[0])<=731*864e5;
 [S.start,S.span]=perIni(new Date());
-try{const p=JSON.parse(localStorage.getItem("progSRC2")||"{}");if(p.view)S.view=p.view;S.pl=!!p.pl;S.sgc=!!p.sgc;if(p.f)Object.assign(S.f,p.f)}catch(e){}
-const savePref=()=>{try{localStorage.setItem("progSRC2",JSON.stringify({view:S.view,f:S.f,pl:!!S.pl,sgc:!!S.sgc}))}catch(e){}};
+try{const p=JSON.parse(localStorage.getItem("progSRC2")||"{}");if(p.view)S.view=p.view;S.pl=!!p.pl;S.sgc=!!p.sgc;if(p.f)Object.assign(S.f,p.f);if(perOk(p.per)){S.per=p.per;S.start=pd(p.per[0]);S.span=Math.round((pd(p.per[1])-pd(p.per[0]))/864e5)+1}}catch(e){}
+const savePref=()=>{try{localStorage.setItem("progSRC2",JSON.stringify({view:S.view,f:S.f,pl:!!S.pl,sgc:!!S.sgc,per:S.per}))}catch(e){}};
 
 /* ---------- calendário de trabalho ---------- */
 const isPonte=d=>(CFG.pontes||[]).includes(d);
@@ -2058,7 +2059,7 @@ function dcAbre(){const b=$("perLbl"),ds=days(),r=b.getBoundingClientRect(),l=ds
   const a=l[0];DC={a,b:l[l.length-1],m:new Date(+a.slice(0,4),+a.slice(5,7)-1,1)};e.hidden=false;dcTela();
   e.style.top=r.bottom+scrollY+6+"px";e.style.left=Math.max(8,Math.min(r.left,document.documentElement.clientWidth-e.offsetWidth-8))+scrollX+"px";b.setAttribute("aria-expanded","true");$("dcA").focus({preventScroll:true})}
 function dcFecha(f){const e=$("dcal");if(!e||e.hidden)return;e.hidden=true;DC=null;$("perLbl")?.setAttribute("aria-expanded","false");if(f)$("perLbl")?.focus({preventScroll:true})}
-function dcPoe(a,b){if(pd(b)-pd(a)>731*864e5){$("dcM").textContent="O período pode ter no máximo 2 anos.";return}dcVai(a,b);dcFecha();render();$("perLbl").focus({preventScroll:true})}
+function dcPoe(a,b){if(pd(b)-pd(a)>731*864e5){$("dcM").textContent="O período pode ter no máximo 2 anos.";return}dcVai(a,b);S.per=[a,b];savePref();dcFecha();render();$("perLbl").focus({preventScroll:true})}
 const dcLe=s=>{const m=s.trim().match(/^(\d{1,2})[\/.-](\d{1,2})[\/.-](\d{4})$/);if(!m)return"";const d=new Date(+m[3],m[2]-1,+m[1]);return d.getDate()===+m[1]&&d.getMonth()===m[2]-1&&+m[3]>=2020&&+m[3]<=2099?ymd(d):""};
 function dcOk(){const a=dcLe($("dcA").value),b=dcLe($("dcB").value);if(!a||!b){$("dcM").textContent="Preencha as duas datas no formato dia/mês/ano, por exemplo 01/03/2027.";$(a?"dcB":"dcA").focus();return}a<=b?dcPoe(a,b):dcPoe(b,a)}
 function dcLiga(e){
