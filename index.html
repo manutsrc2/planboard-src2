@@ -1102,7 +1102,8 @@ Ramal ou celular¦Extension or mobile
 Veículo e placa¦Vehicle and plate
 Pessoas da empresa¦People from the company
 Nome e documento, uma pessoa por linha¦Name and ID, one person per line
-Tudo aqui é opcional. Nomes, documentos e placa vão só no e-mail; o PlanBoard não guarda.¦Everything here is optional. Names, IDs and plate go only in the email; PlanBoard does not store them.
+Esta atividade não tem responsável da ZF no PlanBoard, e o e-mail vai sem essa linha. Marque a pessoa como suporte na atividade.¦This activity has no ZF contact in PlanBoard, and the email goes without that line. Tick the person as support in the activity.
+O responsável vem da atividade. O resto é opcional. Nomes, documentos e placa vão só no e-mail; o PlanBoard não guarda.¦The contact comes from the activity. The rest is optional. Names, IDs and plate go only in the email; PlanBoard does not store them.
 E-mail que vai para a portaria (sempre em português)¦Email that goes to the gate (always in Portuguese)
 Copiar texto¦Copy text
 Copiado¦Copied
@@ -1548,14 +1549,15 @@ dialog::backdrop{background:#0b111bb3}
     <div class="dh"><h2>Liberação na portaria</h2><button type="button" id="ltX" aria-label="Fechar">×</button></div>
     <div style="padding:14px 18px;max-height:min(58vh,720px);overflow:auto">
       <b id="ltTx" translate="no"></b>
+      <div class="warn" id="ltSr" hidden style="margin:8px 0 0"><span>Esta atividade não tem responsável da ZF no PlanBoard, e o e-mail vai sem essa linha. Marque a pessoa como suporte na atividade.</span> <button type="button" class="btn" id="ltAt" style="margin-top:6px">Abrir atividade</button></div>
       <div class="fm" style="padding:10px 0">
         <label>Entrada<input type="time" id="ltHi"></label><label>Saída<input type="time" id="ltHf"></label>
-        <label class="s2">Responsável na ZF<input id="ltRe" maxlength="80" autocomplete="off"></label>
+        <label class="s2">Responsável na ZF<input id="ltRe" readonly translate="no"></label>
         <label class="s2">Ramal ou celular<input id="ltFo" maxlength="40" autocomplete="off"></label>
         <label class="s2">Veículo e placa<input id="ltVe" maxlength="80" autocomplete="off"></label>
         <label class="s4">Pessoas da empresa<textarea id="ltNo" rows="3" maxlength="900" placeholder="Nome e documento, uma pessoa por linha"></textarea></label>
       </div>
-      <p class="adn" style="margin:0 0 10px">Tudo aqui é opcional. Nomes, documentos e placa vão só no e-mail; o PlanBoard não guarda.</p>
+      <p class="adn" style="margin:0 0 10px">O responsável vem da atividade. O resto é opcional. Nomes, documentos e placa vão só no e-mail; o PlanBoard não guarda.</p>
       <div class="adn">E-mail que vai para a portaria (sempre em português)</div>
       <div id="ltPv" class="ltpv" translate="no"></div>
       <div class="warn" id="ltW" role="status" style="margin-top:8px"></div>
@@ -2428,7 +2430,9 @@ function sgMail(b){if(!ED||(!ADM&&isSug(b))||!b.email||(b.status==="Sugestão"&&
 /* ---------- liberação de terceiros na portaria ----------
    a.lib = {em,por,nome,ext,dias}: quem marcou que enviou o e-mail, quando, e para qual empresa e dias. Se a empresa muda ou entra dia novo, volta a pedir envio.
    Os endereços ficam em config/portaria {para,copia}, no banco, nunca neste arquivo. Nomes e documentos dos terceiros não são gravados. */
-let LTM={para:"",copia:""},LTA="";
+let LTM={para:"",copia:""},LTA="",LTR="";/* LTR = atividade aberta a partir do e-mail para marcar o responsável: ao salvar, volta ao e-mail */
+/* responsável na ZF = quem está marcado na atividade (suporte primeiro, depois quem executa), nome completo */
+const ltResp=a=>[...new Set(supAll(a).concat(a.mo||[]))].map(x=>MO.find(y=>y.id===x)).filter(Boolean).map(m=>m.nome||m.curto).join(", ");
 const ltEnd=s=>String(s||"").split(/[;,\s]+/).filter(Boolean),ltRuim=l=>l.some(x=>!/^[^@\s?&]+@[^@\s?&]+\.[a-z]+$/i.test(x)),ltDias=a=>[...atDias(a)].sort().filter(d=>d>=today);
 function ltSt(a){if(!String(a.ext||"").trim()||!atDias(a).length)return"";const f=ltDias(a),l=a.lib;if(!l)return f.length?"fal":"pas";return f.length&&(l.ext!==a.ext||f.some(d=>!(l.dias||[]).includes(d)))?"mud":"ok"}
 const LTS={fal:"Falta enviar",mud:"Mudou, enviar de novo",ok:"Enviado",pas:"Já passou, sem registro"};
@@ -2443,17 +2447,18 @@ function vLt(ds,mv,av){const L=ltLista(av,new Set(ds)),n=k=>L.filter(x=>x.s===k)
   ${ADM?`<form class="ltm" id="fmLtm"><label>E-mails da portaria (separe por ponto e vírgula)<input id="ltPa" translate="no" maxlength="400" value="${esc(LTM.para)}"></label><label>Em cópia (opcional)<input id="ltCc" translate="no" maxlength="400" value="${esc(LTM.copia)}"></label><button class="btn">Salvar e-mails</button><span class="warn" id="ltMw" role="status"></span></form>`:""}`}
 /* o e-mail é sempre em português, mesmo com o site em inglês: a portaria só lê português */
 function ltCorpo(a){const v=i=>$(i).value.trim(),h=v("ltHi"),f=v("ltHf"),ps=$("ltNo").value.split("\n").map(x=>x.trim()).filter(Boolean),mud=ltSt(a)==="mud",ds=ltDias(a).length?ltDias(a):atDias(a);
-  return ["Olá,","",mud?"Houve mudança na programação. Por favor, atualizem a liberação de entrada de terceiros na ZF Sorocaba 2:":"Por favor, liberem a entrada de terceiros na ZF Sorocaba 2:","","Empresa: "+a.ext,(ds.length>1?"Dias: ":"Dia: ")+ltPer(ds),h&&f?"Horário: das "+h+" às "+f:h?"Entrada a partir das "+h:f?"Saída até "+f:null,"Local: "+a.linha+(a.sap?" - "+a.equip+" ("+a.sap+")":""),"Serviço: "+a.desc,v("ltRe")||v("ltFo")?"Responsável na ZF: "+[v("ltRe"),v("ltFo")].filter(Boolean).join(" - "):null,v("ltVe")?"Veículo: "+v("ltVe"):null,...(ps.length?["","Pessoas:",...ps.map(x=>"- "+x)]:[]),"","Obrigado,",ZN||ZU].filter(x=>x!==null).join("\r\n")}
-function ltTexto(){const a=AT.find(x=>x.id===LTA);if(!a)return;const c=ltCorpo(a),P=ltEnd(LTM.para),C=ltEnd(LTM.copia),j=l=>l.map(x=>encodeURIComponent(x).replace(/%40/g,"@")).join(";"),ds=ltDias(a).length?ltDias(a):atDias(a),as=(ltSt(a)==="mud"?"Atualização - ":"")+"Liberação de terceiros - "+a.ext+" - "+ltPer(ds);
+  return ["Olá,","",mud?"Houve mudança na programação. Por favor, atualizem a liberação de entrada de terceiros na ZF Sorocaba 2:":"Por favor, liberem a entrada de terceiros na ZF Sorocaba 2:","","Empresa: "+a.ext,(ds.length>1?"Dias: ":"Dia: ")+ltPer(ds),h&&f?"Horário: das "+h+" às "+f:h?"Entrada a partir das "+h:f?"Saída até "+f:null,"Local: "+a.linha+(a.sap?" - "+a.equip+" ("+a.sap+")":""),"Serviço: "+a.desc,v("ltRe")||v("ltFo")?"Responsável na ZF: "+[v("ltRe"),v("ltFo")].filter(Boolean).join(" - "):null,v("ltVe")?"Veículo: "+v("ltVe"):null,...(ps.length?["","Pessoas:",...ps.map(x=>"- "+x)]:[]),"","Atenciosamente,",ZN||ZU].filter(x=>x!==null).join("\r\n")}
+function ltTexto(){const a=AT.find(x=>x.id===LTA);if(!a)return;$("ltRe").value=ltResp(a);$("ltSr").hidden=!!$("ltRe").value;const c=ltCorpo(a),P=ltEnd(LTM.para),C=ltEnd(LTM.copia),j=l=>l.map(x=>encodeURIComponent(x).replace(/%40/g,"@")).join(";"),ds=ltDias(a).length?ltDias(a):atDias(a),as=(ltSt(a)==="mud"?"Atualização - ":"")+"Liberação de terceiros - "+a.ext+" - "+ltPer(ds);
   $("ltPv").textContent="Para: "+(P.join("; ")||"—")+(C.length?"\nCópia: "+C.join("; "):"")+"\nAssunto: "+as+"\n\n"+c.replace(/\r/g,"");
   const u="mailto:"+j(P)+"?"+(C.length?"cc="+j(C)+"&":"")+"subject="+encW(as)+"&body="+encW(c);$("ltGo").href=u;$("ltGo").style.display=P.length?"inline-flex":"none";
   $("ltW").textContent=!P.length?"Falta cadastrar o e-mail da portaria. Só o administrador cadastra, no fim da aba Liberação de terceiros.":u.length>2000?"Texto comprido: se o e-mail não abrir completo, use “Copiar texto” e cole no e-mail.":""}
-function ltAbre(id){const a=AT.find(x=>x.id===id);if(!a||!ED)return;LTA=id;const m=supAll(a).concat(a.mo||[]).map(x=>MO.find(y=>y.id===x)).find(Boolean);
-  $("ltTx").textContent=chipTxt(a)+" — "+a.desc+" · "+a.ext;for(const i of["ltHi","ltHf","ltFo","ltVe","ltNo"])$(i).value="";$("ltRe").value=m?(m.nome||m.curto):ZN;$("ltOk").classList.remove("pri");$("ltCo").textContent="Copiar texto";ltTexto();$("dlgLt").showModal()}
+function ltAbre(id){const a=AT.find(x=>x.id===id);if(!a||!ED)return;LTA=id;
+  $("ltTx").textContent=chipTxt(a)+" — "+a.desc+" · "+a.ext;for(const i of["ltHi","ltHf","ltFo","ltVe","ltNo"])$(i).value="";$("ltOk").classList.remove("pri");$("ltCo").textContent="Copiar texto";ltTexto();$("dlgLt").showModal()}
 function ltMarca(id){const a=AT.find(x=>x.id===id);if(!a||!ED)return;const o=a.lib;a.lib={em:new Date().toISOString(),por:ZU,nome:ZN,ext:a.ext,dias:[...atDias(a)]};putAt(a);render();flash("Liberação marcada como enviada",()=>ltVolta(id,o))}
 function ltVolta(id,o){const a=AT.find(x=>x.id===id);if(!a)return;if(o)a.lib=o;else delete a.lib;putAt(a);render()}
 $("fmLt").addEventListener("input",ltTexto);$("fmLt").addEventListener("submit",e=>e.preventDefault());$("ltX").onclick=()=>$("dlgLt").close();
 $("ltGo").addEventListener("click",()=>{$("ltOk").classList.add("pri");if(!$("ltW").textContent)$("ltW").textContent="Depois de enviar no Outlook, volte aqui e clique em “Marcar como enviado”."});
+$("ltAt").onclick=()=>{const a=AT.find(x=>x.id===LTA);$("dlgLt").close();if(a){openDlg(a);LTR=a.id}};$("dlg").addEventListener("close",()=>{LTR=""});
 $("ltCo").onclick=async()=>{try{await navigator.clipboard.writeText(ltCorpo(AT.find(x=>x.id===LTA)));$("ltCo").textContent="Copiado";$("ltOk").classList.add("pri")}catch(_){$("ltCo").textContent="Não deu para copiar"}};
 $("ltOk").onclick=()=>{$("dlgLt").close();ltMarca(LTA)};
 /* pergunta ao salvar: só quando a liberação falta e algo que interessa à portaria mudou (empresa, dias, atividade nova) */
@@ -2812,7 +2817,7 @@ $("fmA").addEventListener("submit",e=>{e.preventDefault();
   $("dlg").close();render();{const vis=days(),fora=dias.length&&!dias.some(d=>vis.includes(d)),dt=d=>br(d)+"/"+d.slice(0,4);
     flash((i>=0?(a.status==="Cancelada"?"Atividade cancelada":"Atividade atualizada"):"Atividade lançada")+(a.status!=="Cancelada"&&dias.length&&(i<0||fora)?" para "+dt(dias[0])+(dias.length>1?" a "+dt(dias[dias.length-1]):""):"")+(fora&&a.status!=="Cancelada"?" — fora do período que está na tela":"")+(cp?" · copiada para o backlog":""))}
   if(lk&&a.status!=="Cancelada")mlAbre(BL.find(x=>x.id===lk&&x.ativ===a.id));
-  if(ltQ)FILA.push(()=>ltPerg(a.id));if(lpQ)FILA.push(()=>lpPerg(a.id));filaAnda()
+  if(LTR===a.id&&ltSt(a))FILA.push(()=>ltAbre(a.id));else if(ltQ)FILA.push(()=>ltPerg(a.id));if(lpQ)FILA.push(()=>lpPerg(a.id));filaAnda()
 });
 $("aDel").onclick=()=>{const id=S.edit.id,old=AT.find(a=>a.id===id);AT=AT.filter(a=>a.id!==id);delAt(id);blSolta(id);const nt=ntDe(id);NOTAS=NOTAS.filter(n=>n.ativ!==id);nt.forEach(n=>delNt(n.id));$("dlg").close();render();flash("Atividade excluída",()=>{AT.push(old);putAt(old);blReata(id);nt.forEach(n=>{NOTAS.push(n);putNt(n)});render()})};
 $("aBl").onclick=()=>{const lin=$("aLin").value.trim().toUpperCase(),sap=$("aEq").value,ord=$("aOrd").value.trim();$("dlg").close();openBl(null,{lin,sap,origem:(ord?ord+" · ":"")+$("aDesc").value.trim()})};
