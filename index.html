@@ -852,8 +852,8 @@ Suporte de {}¦Support on {}
 Suporte: {}¦Support: {}
 {} é feriado e vai aparecer em Conflitos.¦{} is a holiday and will appear in Conflicts.
 {} são feriados e vão aparecer em Conflitos.¦{} are holidays and will appear in Conflicts.
-{} é feriado e ficou fora da programação. Para trabalhar no feriado, marque “incluir domingos, feriados e pontes”.¦{} is a holiday and was left out of the schedule. To work on the holiday, tick “include Sundays, holidays and bridge days”.
-{} são feriados e ficaram fora da programação. Para trabalhar no feriado, marque “incluir domingos, feriados e pontes”.¦{} are holidays and were left out of the schedule. To work on a holiday, tick “include Sundays, holidays and bridge days”.
+{} é feriado e ficou fora da programação. Para trabalhar no feriado, clique nele no calendário acima.¦{} is a holiday and was left out of the schedule. To work on the holiday, click it in the calendar above.
+{} são feriados e ficaram fora da programação. Para trabalhar no feriado, clique nele no calendário acima.¦{} are holidays and were left out of the schedule. To work on a holiday, click it in the calendar above.
 # cancelado(s)¦# cancelled
 # atrasado(s)¦# delayed
 ✓ executado (automático)¦✓ completed (automatic)
@@ -1091,6 +1091,12 @@ As etapas foram alteradas por outra pessoa. Feche e abra de novo para ver a vers
 Escreva o que será feito em cada etapa, ou remova a etapa vazia.¦Describe what will be done in each step, or remove the empty step.
 Informe quantas horas cada etapa leva.¦Enter how many hours each step takes.
 Etapas salvas¦Steps saved
+Clique no dia para incluir ou tirar. Arraste para marcar vários de uma vez.¦Click a day to add or remove it. Drag to select several at once.
+Dia cancelado. Mude na lista abaixo.¦Cancelled day. Change it in the list below.
+A atividade precisa ter pelo menos um dia¦The activity needs at least one day
+Mover para esse dia¦Move to that day
+Acrescentar # e manter os dias atuais¦Add # and keep the current days
+Dia incluído na atividade¦Day added to the activity
 # etapas passaram da data e não foram marcadas¦# steps are past their date and not marked
 # etapa passou da data e não foi marcada¦# step is past its date and not marked
 Marcar como feitas¦Mark as done
@@ -1317,6 +1323,8 @@ dialog::backdrop{background:#0b111bb3}
 .chk input{min-height:auto;width:18px;height:18px}.fm label.chk{display:flex;flex-direction:row;align-items:center;gap:6px;color:var(--ink);font-size:14px}
 .mol{border:1px solid var(--ln);border-radius:8px;max-height:230px;overflow:auto;padding:4px 8px}
 .rcw{display:block;line-height:1;height:17px}.rcw .rci{width:16px;height:16px;vertical-align:top}.rcl .mrow input{flex:none}.rcl .mrow label{flex:1 0 auto}.rcl .mrow .st{text-align:right}.rci{width:15px;height:15px;display:inline-block;vertical-align:-3px;margin-right:3px;flex:none}.rcl .rcd{display:flex;flex-wrap:wrap;gap:4px;padding:0 0 6px 26px}.rcl .rcd button{border:1px solid var(--zf);background:var(--zf);color:light-dark(#fff,#0d1420);border-radius:6px;font-size:12px;min-height:26px;padding:0 7px;cursor:pointer}.rcl .rcd button.nao{background:transparent;border-style:dashed;border-color:var(--mut);color:var(--mut)}.rcl .rcd button.cf{background:var(--bad);border-color:var(--bad)}.pxr{display:flex;align-items:center;gap:3px;height:9px}.pxr em{font:700 10px/9px Manrope,sans-serif;font-style:normal;flex:none}.pxr em.auto{opacity:.55}.px{display:block;flex:1;height:4px;border-radius:2px;background:#0005;overflow:hidden}.px i{display:block;height:100%;background:#fff;border-radius:2px}.chip.sp .px{background:color-mix(in srgb,currentColor 22%,transparent)}.chip.sp .px i{background:currentColor}.atb.nx{color:var(--bad)}.cxr{flex-wrap:wrap}.fm .cxr select{min-height:34px;font-size:13px;padding:2px 6px;width:auto}.fm .cxr select.nao{color:var(--bad);border-color:var(--bad);font-weight:600}.fm .cxr select.ok{color:var(--ok)}.cxr input[type=text]{min-width:150px!important}.mol h4{margin:6px 0 2px;font:600 14px Sora,sans-serif;color:var(--mut)}
+#aInc{border:1px solid var(--ln);border-radius:8px;padding:8px 12px;user-select:none}.inh{display:flex;flex-wrap:wrap;gap:6px;align-items:center;font-size:13px;color:var(--mut)}.inh span{flex:1;min-width:140px}.inh button{border:1px solid var(--ln);background:var(--pn);color:var(--ink);border-radius:6px;min-width:36px;min-height:32px;font-size:16px;cursor:pointer}
+.inw{display:flex;flex-wrap:wrap;gap:8px 24px}.inm{flex:1;min-width:230px;max-width:330px}.inm>b{display:block;text-align:center;font-size:13px;margin:4px 0}.ing{display:grid;grid-template-columns:repeat(7,1fr);gap:2px}.ing abbr{text-align:center;font-size:11px;color:var(--mut);text-decoration:none}.ing button{border:1px solid transparent;background:none;color:var(--ink);border-radius:6px;min-height:30px;padding:0;font-size:13px;cursor:pointer}.ing button.fe{color:var(--bad)}.ing button:hover{border-color:var(--zf)}.ing button[aria-pressed=true]{background:var(--zf);color:light-dark(#fff,#0d1420);font-weight:700}.ing button.fe[aria-pressed=true]{box-shadow:inset 0 -4px 0 light-dark(#ffb3ad,#8c1d18)}.ing button.hj{outline:1px solid var(--mut);outline-offset:-1px}.ing button.cx{background:none;color:var(--bad);border:1px dashed var(--bad);text-decoration:line-through;cursor:default}.ing button.pv{outline:2px dashed var(--zf);outline-offset:-2px}
 .mol label{display:flex;flex-direction:row;align-items:center;gap:8px;color:var(--ink);font-size:14px;padding:3px 0}
 .mol input{width:18px;height:18px;min-height:0}
 .mrow{display:flex;align-items:center;gap:8px;padding:2px 0}.mrow>label:first-child{flex:1}.spl{font-size:12px!important;color:var(--mut)!important;white-space:nowrap}.st{margin-left:auto;font-size:12px;font-weight:600}.st.ok{color:var(--ok)}.st.bz{color:var(--bad)}.st.of{color:var(--mut)}
@@ -1342,6 +1350,7 @@ dialog::backdrop{background:#0b111bb3}
       <label>Horas por dia<input id="aHrs" type="number" min="0.5" max="24" step="0.5" value="8"></label>
       <label>Status<select id="aSt"><option>Programada</option><option>Em execução</option><option>Concluída</option><option>Cancelada</option></select></label>
       <div class="s4 chk"><label class="chk"><input type="checkbox" id="aSab"> incluir sábados</label><label class="chk"><input type="checkbox" id="aDom"> incluir domingos, feriados e pontes</label><span class="dias" id="aDias"></span></div>
+      <div class="s4" id="aInc"></div>
       <div class="s4 afer" id="aFer" role="status" hidden></div>
       <div class="s4"><div style="font-size:12px;color:var(--mut);margin-bottom:3px">Dias da atividade · execução (o dia que passa conta como executado sozinho; só mude se não foi feito), anotação do dia, atrasado, cancelamento (fica riscado e não conta na carga) e suporte de cada dia (se não escolher, vale o suporte marcado na lista abaixo)</div><div class="cxd" id="aCx"></div></div>
       <div class="s4"><div style="font-size:12px;color:var(--mut);margin-bottom:3px">Recursos (marque o que vai usar; clique num dia para tirar a reserva só daquele dia)</div><div class="mol rcl" id="aRec"></div></div>
@@ -2492,9 +2501,33 @@ let tT;function flash(t,undo){$("tMsg").textContent=t;$("tUndo").hidden=!undo;$(
 /* ---------- diálogo ---------- */
 function eqOpts(lin,sap){const l=EQ.filter(e=>e[1]===lin);const has=l.some(e=>e[0]===sap);
   return `<option value="">Geral / várias máquinas</option>`+l.map(e=>`<option value="${esc(e[0])}"${e[0]===sap?" selected":""}>${esc(e[0]+" · "+e[2])}</option>`).join("")+(sap&&!has?`<option value="${esc(sap)}" selected>${esc(sap)}</option>`:"")}
+/* INC/EXC = dias que fogem da regra das caixas "incluir sábados/domingos": ligados ou desligados um a um no calendário da atividade */
+let INC=new Set(),EXC=new Set(),INM=null,INK="",INP=null;
+const incReg=k=>{const w=pd(k).getDay();return !(w===6&&!$("aSab").checked)&&!((w===0||isHol(k))&&!$("aDom").checked)};
 function genDias(){const i=$("aIni").value,f=$("aFim").value;if(!i||!f||f<i)return[];const out=[];
-  const g=S.edit?._g;if(g&&g.i===i&&g.f===f&&g.s===$("aSab").checked&&g.d===$("aDom").checked)return[...g.dias];
-  for(let d=pd(i);ymd(d)<=f;d=add(d,1)){const s=ymd(d),w=d.getDay();if(w===6&&!$("aSab").checked)continue;if((w===0||isHol(s))&&!$("aDom").checked)continue;out.push(s);if(out.length>400)break}return out}
+  for(let d=pd(i);ymd(d)<=f;d=add(d,1)){const s=ymd(d);if(INC.has(s)||!EXC.has(s)&&incReg(s))out.push(s);if(out.length>400)break}return out}
+/* guarda exatamente a lista l como dias da atividade */
+function incFixa(l){const s=new Set(l);INC=new Set();EXC=new Set();for(let d=pd(l[0]);ymd(d)<=l[l.length-1];d=add(d,1)){const k=ymd(d),r=incReg(k);if(s.has(k)&&!r)INC.add(k);if(!s.has(k)&&r)EXC.add(k)}}
+function incAbre(l){const S6=[],DF=[];for(let d=pd(l[0]);ymd(d)<=l[l.length-1];d=add(d,1)){const k=ymd(d);if(d.getDay()===0||isHol(k))DF.push(k);else if(d.getDay()===6)S6.push(k)}
+  $("aSab").checked=S6.length>0&&S6.every(k=>l.includes(k));$("aDom").checked=DF.length>0&&DF.every(k=>l.includes(k));INM=null;INP=null;incFixa(l)}
+function incMuda(ds,liga){const v=ds.filter(d=>!CXS.has(d)),l=[...new Set(liga?genDias().concat(v):genDias().filter(d=>!v.includes(d)))].sort();
+  if(!l.length){incPinta(genDias());$("aInc").querySelector("span").innerHTML=`<b class="warn">A atividade precisa ter pelo menos um dia</b>`;return}if(l.length>400)return;
+  $("aIni").value=l[0];$("aFim").value=l[l.length-1];INK=l[0];incFixa(l);dlgMo()}
+function incPinta(all){const i=$("aIni").value;if(!INM||INK!==i){INK=i;INM=pd((i||today).slice(0,8)+"01")}const s=new Set(all);
+  const mes=m=>{const y=m.getFullYear(),k=m.getMonth(),n=new Date(y,k+1,0).getDate();let h="";for(let q=1;q<=n;q++){const D=new Date(y,k,q),d=ymd(D),fe=dcFer(d),cx=CXS.has(d)&&s.has(d);
+      h+=`<button type="button" data-inc="${d}" class="${[fe||D.getDay()===0||D.getDay()===6?"fe":"",d===today?"hj":"",cx?"cx":""].filter(Boolean).join(" ")}" aria-pressed="${s.has(d)&&!cx}" aria-label="${q} de ${MESES[k].toLowerCase()} de ${y}"${cx?` title="Dia cancelado. Mude na lista abaixo."`:fe?` title="${esc(fe)}"`:""}>${q}</button>`}
+    return `<div class="inm"><b>${MESES[k]} ${y}</b><div class="ing">${["D","S","T","Q","Q","S","S"].map(x=>`<abbr aria-hidden="true">${x}</abbr>`).join("")}${"<i></i>".repeat(m.getDay())}${h}</div></div>`};
+  $("aInc").innerHTML=`<div class="inh"><span>Clique no dia para incluir ou tirar. Arraste para marcar vários de uma vez.</span><button type="button" data-inn="-1" aria-label="Mês anterior">‹</button><button type="button" data-inn="1" aria-label="Próximo mês">›</button></div><div class="inw">${mes(INM)}${mes(new Date(INM.getFullYear(),INM.getMonth()+1,1))}</div>`}
+const incEntre=(a,b)=>{if(b<a)[a,b]=[b,a];const l=[];for(let d=pd(a);ymd(d)<=b;d=add(d,1))l.push(ymd(d));return l};
+$("aInc").addEventListener("click",e=>{const n=e.target.closest("[data-inn]");if(n){INM=new Date(INM.getFullYear(),INM.getMonth()+ +n.dataset.inn,1);incPinta(genDias());$("aInc").querySelector(`[data-inn="${n.dataset.inn}"]`).focus({preventScroll:true});return}
+  const b=e.target.closest("[data-inc]");if(!b||b.classList.contains("cx"))return;const d=b.dataset.inc;incMuda([d],b.getAttribute("aria-pressed")!=="true");$("aInc").querySelector(`[data-inc="${d}"]`)?.focus({preventScroll:true})});
+/* arrastar com o mouse: o primeiro dia decide se liga ou desliga; no celular, um toque por dia */
+$("aInc").addEventListener("pointerdown",e=>{const b=e.target.closest("[data-inc]");INP=b&&e.pointerType==="mouse"&&e.button===0&&!b.classList.contains("cx")?{a:b.dataset.inc,b:b.dataset.inc,on:b.getAttribute("aria-pressed")!=="true"}:null});
+$("aInc").addEventListener("pointerover",e=>{const b=e.target.closest("[data-inc]");if(!INP||!b)return;INP.b=b.dataset.inc;const l=INP.a===INP.b?[]:incEntre(INP.a,INP.b);$("aInc").querySelectorAll("[data-inc]").forEach(x=>x.classList.toggle("pv",l.includes(x.dataset.inc)))});
+document.addEventListener("pointerup",()=>{const q=INP;INP=null;if(q&&q.a!==q.b)incMuda(incEntre(q.a,q.b),q.on)});
+/* a caixa manda em todos os sábados (ou domingos, feriados e pontes) do intervalo */
+$("aSab").addEventListener("change",()=>{for(const s of[INC,EXC])for(const d of[...s])if(pd(d).getDay()===6&&!isHol(d))s.delete(d)});
+$("aDom").addEventListener("change",()=>{for(const s of[INC,EXC])for(const d of[...s])if(pd(d).getDay()===0||isHol(d))s.delete(d)});
 let CXS=new Set(),COM={},SPD={},ATS=new Set(),REC={},EXE={};
 function recPinta(ds,self){const og=l=>l.map(a=>chipTxt(a)).join(", ");
   $("aRec").innerHTML=RECS.map(x=>{const on=!!REC[x.id],ch=ds.filter(d=>recCheio(x.id,d,self)),bat=on?ch.filter(d=>!REC[x.id].includes(d)):ch;
@@ -2505,10 +2538,10 @@ function supRow(d,sel,ssel){const nm=id=>(MO.find(m=>m.id===id)||{}).curto||id,o
   const ops=MO.filter(m=>m.ativo&&!sel.has(m.id)&&!(l||[]).includes(m.id)).sort((a,b)=>a.curto.localeCompare(b.curto));
   return `<div class="cxs"><span>Suporte:</span>${l?(l.length?l.map(id=>`<button type="button" data-rs="${d}|${esc(id)}" title="Tirar ${esc(nm(id))} deste dia">${esc(nm(id))} ✕</button>`).join(""):"<b>sem suporte neste dia</b>"):`<span>${g.length?esc(g.map(nm).join(", "))+" (geral)":"nenhum"}</span>`}<select data-sd="${d}" aria-label="Suporte de ${br(d)}"><option value="">${l&&l.length?"+ outro suporte…":"+ suporte só deste dia…"}</option>${ops.map(m=>`<option value="${esc(m.id)}">${esc(m.curto)}</option>`).join("")}${l&&!l.length?"":`<option value="0">— sem suporte neste dia</option>`}${l?`<option value="=">↺ voltar ao suporte geral</option>`:""}</select></div>`}
 function dlgMo(){
-  const all=genDias(),ds=all.filter(d=>!CXS.has(d)),sel=new Set([...document.querySelectorAll("#aMo input.exk:checked")].map(i=>i.value).concat(S.edit?._mo||[])),ssel=new Set([...document.querySelectorAll("#aMo input.spk:checked")].map(i=>i.value).concat(S.edit?._sup||[]));S.edit&&(S.edit._mo=null,S.edit._sup=null);
+  const all=genDias();incPinta(all);const ds=all.filter(d=>!CXS.has(d)),sel=new Set([...document.querySelectorAll("#aMo input.exk:checked")].map(i=>i.value).concat(S.edit?._mo||[])),ssel=new Set([...document.querySelectorAll("#aMo input.spk:checked")].map(i=>i.value).concat(S.edit?._sup||[]));S.edit&&(S.edit._mo=null,S.edit._sup=null);
   const self=S.edit?.id;
   {const i=$("aIni").value,f=$("aFim").value||i,l=[];if(i&&f>=i)for(let d=pd(i);ymd(d)<=f&&l.length<40;d=add(d,1)){const k=ymd(d);if(isHol(k)&&!isPonte(k))l.push(k)}
-    const n=l.length>1,on=$("aDom").checked;$("aFer").hidden=!l.length;$("aFer").textContent=l.length?`⚠ ${l.map(d=>br(d)+" ("+dcFer(d)+")").join(", ")} ${n?"são feriados":"é feriado"}${on?(n?" e vão":" e vai")+" aparecer em Conflitos.":(n?" e ficaram":" e ficou")+" fora da programação. Para trabalhar no feriado, marque “incluir domingos, feriados e pontes”."}`:""}
+    const fr=(l,on)=>{const n=l.length>1;return l.length?`<div>${esc(`⚠ ${l.map(d=>br(d)+" ("+dcFer(d)+")").join(", ")} ${n?"são feriados":"é feriado"}${on?(n?" e vão":" e vai")+" aparecer em Conflitos.":(n?" e ficaram":" e ficou")+" fora da programação. Para trabalhar no feriado, clique nele no calendário acima."}`)}</div>`:""};$("aFer").hidden=!l.length;$("aFer").innerHTML=fr(l.filter(d=>all.includes(d)),true)+fr(l.filter(d=>!all.includes(d)),false)}
   {const nc=all.length-ds.length;$("aDias").textContent=all.length?`${ds.length} dia(s)${ds.length?": "+ds.slice(0,8).map(br).join(", "):""}${ds.length>8?"…":""}${nc?` · ${nc} cancelado(s)`:""}${ds.filter(d=>ATS.has(d)).length?` · ${ds.filter(d=>ATS.has(d)).length} atrasado(s)`:""}`:"Defina início e fim";
   $("aCx").innerHTML=all.map(d=>`<div class="cxr${CXS.has(d)?" on":ATS.has(d)?" lt":""}"><b>${WD[pd(d).getDay()]} ${br(d)}</b><label><input type="checkbox" value="${d}"${CXS.has(d)?" checked":""}> cancelado</label>${CXS.has(d)?"":`<label class="${ATS.has(d)?"lt":""}"><input type="checkbox" data-at="${d}"${ATS.has(d)?" checked":""}> atrasado</label><select data-ex="${d}" class="${EXE[d]==="nao"?"nao":EXE[d]||d<today?"ok":""}" aria-label="Execução de ${br(d)}"><option value="">${d<today?"✓ executado (automático)":"a executar"}</option><option value="sim"${EXE[d]==="sim"?" selected":""}>✓ executado (confirmado)</option><option value="ate"${EXE[d]==="ate"?" selected":""}>! executado com atenção</option><option value="nao"${EXE[d]==="nao"?" selected":""}>✗ não executado</option></select>`}<input type="text" data-cm="${d}" maxlength="300" placeholder="${EXE[d]==="nao"&&!CXS.has(d)?"Por que não foi executado?":EXE[d]==="ate"&&!CXS.has(d)?"O que aconteceu?":"Anotação do dia"}" aria-label="Anotação de ${br(d)}" value="${esc(COM[d]||"")}"></div>${CXS.has(d)?"":supRow(d,sel,ssel)}`).join("");}
   const hrs=+$("aHrs").value||0;
@@ -2554,8 +2587,7 @@ function openDlg(a,pre){if(!ED){if(OPE&&a)veAt(a);return}ntForm(a?.id);
   $("aDesc").value=a?.desc||"";$("aTipo").innerHTML=TIPOS.map(t=>`<option${t===(a?.tipo||"Preventiva")?" selected":""}>${t}</option>`).join("");
   $("aOrd").placeholder=a||ADM?"3210…":"Obrigatória";$("aOrd").value=a?.ordem||"";$("aHrs").value=a?.horas??CFG.horas;$("aSt").value=a?.status||"Programada";$("aExt").value=a?.ext||"";$("aObs").value=a?.obs||"";
   CNM={};CNB={};CNT=null;CNOK=false;CXS=new Set(a?.canc||[]);ATS=new Set(a?.atr||[]);COM={...(a?.com||{})};SPD=JSON.parse(JSON.stringify(a?.supd||{}));REC=JSON.parse(JSON.stringify(a?.rec||{}));EXE={};for(const d of a?.exe||[])EXE[d]="sim";for(const d of a?.ate||[])EXE[d]="ate";for(const d of a?.nex||[])EXE[d]="nao";$("aCanA").hidden=!a;$("aCanA").textContent=a?.status==="Cancelada"?"↺ Reativar atividade":"✕ Cancelar atividade";const du=[...new Set([...(a?.dias||[]),...CXS])].sort(),dd=du.length?du:[d0];$("aIni").value=dd[0];$("aFim").value=dd[dd.length-1];
-  $("aSab").checked=dd.some(d=>pd(d).getDay()===6);$("aDom").checked=dd.some(d=>pd(d).getDay()===0||isHol(d));
-  if(a&&du.length)S.edit._g={i:dd[0],f:dd[dd.length-1],s:$("aSab").checked,d:$("aDom").checked,dias:du};
+  incAbre(dd);
   if(!a&&pre?.d){const w=pd(pre.d).getDay();$("aSab").checked=w===6;$("aDom").checked=w===0||isHol(pre.d)}
   if(!$("aBu").value)autoBu();
   document.querySelectorAll("#aMo input").forEach(i=>i.checked=false);dlgMo();dlgMo();$("dlg").showModal();
@@ -2645,15 +2677,15 @@ function mvAvisos(a,n){const w=[],nv=n.dias.filter(d=>!a.dias.includes(d)),q=d=>
     const p=prodOf(n.sap,n.linha,d);if(p&&p.on)w.push(`${q(d)}: a célula estará produzindo (${p.v}).`);
     if(n.sap){const o=AT.filter(x=>x.id!==a.id&&x.sap===n.sap&&atDias(x).includes(d));if(o.length)w.push(`${q(d)}: o equipamento já tem ${o.map(x=>x.desc).join("; ")}.`)}}
   return w}
-function mvPinta(){const{a,g,t}=MVP,tudo=!document.querySelector('#mvOp input[value="um"]:checked'),mapa=tudo?moveDias(a.dias,g,t):{[g]:t};MVP.mapa=mapa;MVP.n=mvNova(a,mapa);
+function mvPinta(){const{a,g,t}=MVP,q=document.querySelector("#mvOp input:checked")?.value||"tudo",mapa=q==="mais"?{}:q==="tudo"?moveDias(a.dias,g,t):{[g]:t};MVP.mapa=mapa;MVP.mais=q==="mais";MVP.n=mvNova(a,mapa);if(MVP.mais){MVP.n.dias=[...new Set([...a.dias,t])].sort();MVP.n.canc=(a.canc||[]).filter(d=>d!==t)}
   $("mvDs").textContent="Fica em: "+MVP.n.dias.map(br).join(", ");const w=mvAvisos(a,MVP.n);$("mvWarn").textContent=w.length?"Atenção:\n"+w.slice(0,8).join("\n")+(w.length>8?`\n… e mais ${w.length-8}`:""):""}
 function mvAbre(a,g,t,outra){MVP={a,g,t};const n=a.dias.length;
   $("mvTx").innerHTML=`<b>${esc(chipTxt(a))}</b> — ${esc(a.desc)}<br>De <b>${WD[pd(g).getDay()]} ${br(g)}</b> para <b>${WD[pd(t).getDay()]} ${br(t)}</b>?${outra?`<div class="dias" style="margin-top:6px">Só a data muda. Para trocar a pessoa ou o equipamento, abra a atividade.</div>`:""}`;
-  $("mvOp").innerHTML=n>1?`<label><input type="radio" name="mvq" value="tudo" checked> Mover a atividade inteira (${n} dias)</label><label><input type="radio" name="mvq" value="um"> Mover só este dia</label>`:"";mvPinta();$("dlgMv").showModal()}
+  $("mvOp").innerHTML=n>1?`<label><input type="radio" name="mvq" value="tudo" checked> Mover a atividade inteira (${n} dias)</label><label><input type="radio" name="mvq" value="um"> Mover só este dia</label>`:`<label><input type="radio" name="mvq" value="tudo" checked> Mover para esse dia</label>`;if(!a.dias.includes(t))$("mvOp").innerHTML+=`<label><input type="radio" name="mvq" value="mais"> <span>Acrescentar ${br(t)} e manter os dias atuais</span></label>`;mvPinta();$("dlgMv").showModal()}
 $("mvOp").addEventListener("change",mvPinta);$("mvX").onclick=$("mvCan").onclick=()=>$("dlgMv").close();
-$("fmMv").addEventListener("submit",e=>{e.preventDefault();const{a,n,mapa}=MVP,i=AT.findIndex(x=>x.id===a.id);$("dlgMv").close();if(i<0){flash("Essa atividade não existe mais");return}
+$("fmMv").addEventListener("submit",e=>{e.preventDefault();const{a,n,mapa,mais}=MVP,i=AT.findIndex(x=>x.id===a.id);$("dlgMv").close();if(i<0){flash("Essa atividade não existe mais");return}
   if(AT[i].atualizado!==a.atualizado){flash("A atividade foi alterada por outra pessoa. Tente mover de novo.");return}
-  const old=JSON.parse(JSON.stringify(a));AT[i]=n;putAt(n);const nv=ntDe(a.id).map(x=>[x.id,x.dia]);ntMove(a.id,mapa);render();flash("Atividade movida",()=>{for(const[id,d]of nv){const x=NOTAS.find(y=>y.id===id);if(x&&x.dia!==d){x.dia=d;putNt(x)}}const j=AT.findIndex(x=>x.id===old.id);if(j>=0)AT[j]=old;else AT.push(old);putAt(old);render()})});
+  const old=JSON.parse(JSON.stringify(a));AT[i]=n;putAt(n);const nv=ntDe(a.id).map(x=>[x.id,x.dia]);ntMove(a.id,mapa);render();flash(mais?"Dia incluído na atividade":"Atividade movida",()=>{for(const[id,d]of nv){const x=NOTAS.find(y=>y.id===id);if(x&&x.dia!==d){x.dia=d;putNt(x)}}const j=AT.findIndex(x=>x.id===old.id);if(j>=0)AT[j]=old;else AT.push(old);putAt(old);render()})});
 const semDz=()=>document.querySelectorAll(".c.dz").forEach(c=>c.classList.remove("dz"));
 $("view").addEventListener("dragstart",e=>{const c=e.target.closest?.(".chip[draggable=true]"),d=c&&celDia(c.closest(".c"));if(!d)return;DRG={id:c.dataset.ed,d,row:c.closest("tr")};e.dataTransfer.effectAllowed="move";e.dataTransfer.setData("text/plain",c.dataset.ed);c.classList.add("dgg")});
 $("view").addEventListener("dragover",e=>{if(!DRG)return;const c=e.target.closest(".c"),d=celDia(c);semDz();if(!d||d===DRG.d)return;e.preventDefault();e.dataTransfer.dropEffect="move";c.classList.add("dz")});
