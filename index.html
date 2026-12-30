@@ -6,6 +6,7 @@
 <meta name="robots" content="noindex,nofollow,noarchive,nosnippet,noai,noimageai">
 <meta name="tdm-reservation" content="1">
 <title>Programação da manutenção SRC2</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='135 135 297 297'%3E%3Cpath fill='%230057B7' d='M425.2 283.5C425.2 205.2 361.7 141.8 283.5 141.8 205.2 141.8 141.8 205.3 141.8 283.5 141.8 361.8 205.3 425.2 283.5 425.2 361.7 425.2 425.2 361.7 425.2 283.5M171.3 221.8 240.3 221.8 183.4 362.5 384.1 362.5C360.7 392.3 324.3 411.4 283.4 411.4 212.7 411.4 155.4 354.1 155.4 283.4 155.5 261.1 161.2 240.1 171.3 221.8M365.5 283 365.5 265.7 330.8 265.7 330.8 221.9 395.5 221.9C405.6 240.2 411.3 261.2 411.3 283.6 411.3 306 405.6 327 395.5 345.3L231.7 345.3 288.5 204.6 182.8 204.6C206.2 174.8 242.6 155.7 283.5 155.7 324.3 155.7 360.7 174.8 384.2 204.6L292.7 204.6 292.7 332.6 330.9 332.6 330.9 283 365.5 283Z'/%3E%3C/svg%3E">
 <meta name="claude:search" content="Quadro de programação da manutenção: um calendário por técnico e por equipamento onde o programador lança atividades com linha, equipamento, ordem e mão de obra. Mostra a carga disponível de cada pessoa e de cada turno, aponta conflitos de mão de obra, de escala e de equipamento, controla escalas por período (como um shutdown), aponta mão de obra ociosa como oportunidade, registra ausências como treinamento e férias, mostra os calendários de escala 5x2, 6x1 e 4x2, mostra a carga de cada pessoa e permite filtrar e trocar técnicos de turno e de escala. Parece um quadro magnético de planejamento de oficina, em azul, com chips coloridos por tipo de atividade.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Sora:wght@500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
@@ -1234,7 +1235,7 @@ let g="pt";try{g=localStorage.getItem("idiomaSRC2")}catch(_){}if(g==="en")idioma
 
 <style>
 .top{background:var(--zfd);color:#fff;padding:12px max(3vw,14px);display:flex;flex-wrap:wrap;gap:12px 20px;align-items:center;border-bottom:4px solid var(--cy);background-image:linear-gradient(90deg,#00549f33,transparent 55%)}
-.brand{display:flex;align-items:center;gap:14px}.brand img{width:46px;height:46px;border-radius:4px;display:block;box-shadow:0 0 0 2px #ffffff22}.brand .sep{width:1px;align-self:stretch;background:#ffffff33}
+.brand{display:flex;align-items:center;gap:14px}.brand img{width:46px;height:46px;border-radius:4px;display:block;box-shadow:0 0 0 2px #ffffff22}.brand .sep{width:1px;align-self:stretch;background:#ffffff33}.brand .voltar{display:inline-flex;align-items:center;gap:6px;min-height:38px;padding:0 12px;border-radius:999px;background:#ffffff14;border:1px solid #ffffff38;color:#fff;text-decoration:none;font-size:14px;font-weight:600;white-space:nowrap;transition:background .15s,border-color .15s}.brand .voltar:hover{background:#ffffff28;border-color:#ffffff66}
 .top h1{margin:0;font-size:29px;line-height:1.05;font-weight:700;text-transform:uppercase;letter-spacing:.03em}
 .top h1 small{display:block;font:500 13px Manrope,sans-serif;opacity:.75;letter-spacing:0;text-transform:none}
 .per{display:flex;gap:6px;align-items:center;margin-left:auto;flex-wrap:wrap}
@@ -1255,7 +1256,7 @@ button.kpi{border:0;text-align:left}
 @media(max-width:600px){.kpis{grid-template-columns:repeat(2,minmax(0,1fr))}}
 </style>
 <header class="top">
-  <div class="brand"><svg class="zflogo" role="img" aria-label="ZF" xmlns="http://www.w3.org/2000/svg" viewBox="695 30 65 65"><path fill-rule="nonzero" fill="#fff" fill-opacity="1" d="M 760 62.5 C 760 44.550781 745.449219 30 727.496094 30 C 709.546875 30 695 44.550781 695 62.5 C 695 80.449219 709.546875 95 727.496094 95 C 745.449219 95 760 80.449219 760 62.5 M 701.785156 48.351562 L 717.605469 48.351562 L 704.566406 80.621094 L 750.578125 80.621094 C 745.203125 87.453125 736.863281 91.84375 727.496094 91.84375 C 711.289062 91.84375 698.15625 78.707031 698.15625 62.5 C 698.15625 57.367188 699.472656 52.550781 701.785156 48.351562 M 746.320312 62.382812 L 746.320312 58.40625 L 738.367188 58.40625 L 738.367188 48.351562 L 753.210938 48.351562 C 755.523438 52.550781 756.839844 57.367188 756.839844 62.5 C 756.839844 67.632812 755.527344 72.449219 753.210938 76.648438 L 715.628906 76.648438 L 728.667969 44.378906 L 704.417969 44.378906 C 709.789062 37.546875 718.132812 33.15625 727.496094 33.15625 C 736.863281 33.15625 745.203125 37.546875 750.578125 44.378906 L 729.597656 44.378906 L 729.605469 73.722656 L 738.367188 73.722656 L 738.367188 62.382812 Z M 746.320312 62.382812 "/></svg><span class="sep"></span><h1>PlanBoard SRC2 <small>Maintenance scheduling, workload &amp; production availability · ZF Sorocaba 2</small></h1></div>
+  <div class="brand"><a class="voltar" href="https://manutsrc2.github.io/manutencao-src2/" title="Voltar ao Portal da Manutenção"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M12 19l-7-7 7-7"/></svg>Voltar</a><svg class="zflogo" role="img" aria-label="ZF" xmlns="http://www.w3.org/2000/svg" viewBox="695 30 65 65"><path fill-rule="nonzero" fill="#fff" fill-opacity="1" d="M 760 62.5 C 760 44.550781 745.449219 30 727.496094 30 C 709.546875 30 695 44.550781 695 62.5 C 695 80.449219 709.546875 95 727.496094 95 C 745.449219 95 760 80.449219 760 62.5 M 701.785156 48.351562 L 717.605469 48.351562 L 704.566406 80.621094 L 750.578125 80.621094 C 745.203125 87.453125 736.863281 91.84375 727.496094 91.84375 C 711.289062 91.84375 698.15625 78.707031 698.15625 62.5 C 698.15625 57.367188 699.472656 52.550781 701.785156 48.351562 M 746.320312 62.382812 L 746.320312 58.40625 L 738.367188 58.40625 L 738.367188 48.351562 L 753.210938 48.351562 C 755.523438 52.550781 756.839844 57.367188 756.839844 62.5 C 756.839844 67.632812 755.527344 72.449219 753.210938 76.648438 L 715.628906 76.648438 L 728.667969 44.378906 L 704.417969 44.378906 C 709.789062 37.546875 718.132812 33.15625 727.496094 33.15625 C 736.863281 33.15625 745.203125 37.546875 750.578125 44.378906 L 729.597656 44.378906 L 729.605469 73.722656 L 738.367188 73.722656 L 738.367188 62.382812 Z M 746.320312 62.382812 "/></svg><span class="sep"></span><h1>PlanBoard SRC2 <small>Maintenance scheduling, workload &amp; production availability · ZF Sorocaba 2</small></h1></div>
   <div class="per">
     <button type="button" class="lbl" id="perLbl" aria-haspopup="dialog" aria-expanded="false" title="Escolher a data inicial e final"><svg width="17" height="17" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><rect x="1.5" y="3" width="13" height="11.5" rx="2"/><path d="M1.5 6.5h13M5 1v3.5M11 1v3.5"/></svg><span id="perTx">—</span></button>
     <button id="hoje" title="Mostrar só o dia de hoje">Hoje</button>
@@ -1643,7 +1644,7 @@ dialog{border-radius:18px!important}
 #login{position:fixed;inset:0;z-index:1000;display:grid;place-items:center;background:var(--bg);padding:16px}
 #login[hidden]{display:none}
 #login form{background:var(--pn);border:1px solid var(--ln);border-top:3px solid var(--zf);border-radius:6px;padding:24px;width:min(360px,100%);display:grid;gap:12px}
-#login h2{margin:0;font-size:22px}
+#login h2{margin:0;font-size:22px;display:flex;align-items:center;gap:10px}
 #login p{margin:0;color:var(--mut);font-size:14px}
 #login label{display:grid;gap:4px;font-size:12px;color:var(--mut);text-transform:uppercase;letter-spacing:.05em;font-weight:600}
 #login input{min-height:44px;border:1px solid var(--ln);border-radius:4px;background:var(--pn);padding:0 10px;font-size:16px;text-transform:none;letter-spacing:0;font-weight:400}
@@ -1705,7 +1706,7 @@ body.prtad{background:#fff;color-scheme:light;-webkit-print-color-adjust:exact;p
 <div id="login" class="esp">
   <p id="lgEsp" role="status">Abrindo o PlanBoard…</p>
   <form id="fmLogin" autocomplete="on">
-    <h2>PlanBoard SRC2</h2>
+    <h2><svg width="32" height="32" viewBox="135 135 297 297" role="img" aria-label="ZF" style="flex:none"><path fill="var(--zf)" d="M425.2 283.5C425.2 205.2 361.7 141.8 283.5 141.8 205.2 141.8 141.8 205.3 141.8 283.5 141.8 361.8 205.3 425.2 283.5 425.2 361.7 425.2 425.2 361.7 425.2 283.5M171.3 221.8 240.3 221.8 183.4 362.5 384.1 362.5C360.7 392.3 324.3 411.4 283.4 411.4 212.7 411.4 155.4 354.1 155.4 283.4 155.5 261.1 161.2 240.1 171.3 221.8M365.5 283 365.5 265.7 330.8 265.7 330.8 221.9 395.5 221.9C405.6 240.2 411.3 261.2 411.3 283.6 411.3 306 405.6 327 395.5 345.3L231.7 345.3 288.5 204.6 182.8 204.6C206.2 174.8 242.6 155.7 283.5 155.7 324.3 155.7 360.7 174.8 384.2 204.6L292.7 204.6 292.7 332.6 330.9 332.6 330.9 283 365.5 283Z"/></svg>PlanBoard SRC2</h2>
     <p id="lgTxt">Programação da manutenção. Entre com seu código Z e senha.</p>
     <label>Código Z<input id="lgUser" name="username" autocomplete="username" required autocapitalize="none" spellcheck="false" placeholder="Z0000000"></label>
     <label>Senha<input id="lgPass" name="password" type="password" autocomplete="current-password" required minlength="6"></label>
@@ -1927,6 +1928,9 @@ function fillSelects(){
 }
 function header(ds){return ds.map(d=>{const w=pd(d).getDay();return `<th class="${w===0||w===6?"we":""} ${isHol(d)?"hd":""} ${d===today?"td":""}" data-dd="${d}"${isHol(d)?` title="${isPonte(d)?"Ponte — não trabalhado (só em caso muito necessário)":dcFer(d)==="Feriado"?"Feriado":"Feriado: "+dcFer(d)}"`:""}>${WD[w]}<br>${br(d)}${isPonte(d)?"<br><small>ponte</small>":isHol(d)?"<br><small>feriado</small>":""}</th>`}).join("")}
 function chipTxt(a){return (a.linha||"")+(a.sap?" "+a.sap:"")}
+/* render recria o quadro: guarda a rolagem de cada aba e devolve; outro período ou filtro começa do início */
+const ROL={};let ROLK="";
+function rolGuarda(v){const l=[...v.querySelectorAll(".scroll")];if(ROLK&&l.length)ROL[ROLK]=l.map(e=>[e.scrollLeft,e.scrollTop])}
 function render(){
   document.body.classList.toggle("prod",PRODU);document.body.classList.toggle("ope",OPE);if(!vePagina(S.view))S.view=PRODU?"sg":"mo";document.querySelectorAll(".tabs button").forEach(b=>b.hidden=!vePagina(b.dataset.v));
   compute();cfIds.clear();
@@ -1952,9 +1956,10 @@ function render(){
   document.querySelectorAll(".tabs button").forEach(b=>b.setAttribute("aria-selected",b.dataset.v===S.view));
   const v=$("view");
   if(!live&&!MO.length){v.innerHTML=`<div class="empty">${db?"Carregando programação…":"Sem conexão com o banco compartilhado."}</div>`;return}
-  const VW={lp:vLp,lt:vLt,ad:vAd,an:vAn,sg:vSg,mo:vMo,eq:vEq,pe:vPe,tu:vTu,cf:vCf,op:vOp,bl:vBl,au:vAu,ca:vCal,eqp:vEqp,pr:vPr},rol=v.querySelector(".pl .scroll")?.scrollLeft||0;
+  const VW={lp:vLp,lt:vLt,ad:vAd,an:vAn,sg:vSg,mo:vMo,eq:vEq,pe:vPe,tu:vTu,cf:vCf,op:vOp,bl:vBl,au:vAu,ca:vCal,eqp:vEqp,pr:vPr};
+  rolGuarda(v);ROLK=JSON.stringify([S.view,!!S.sgc,!!S.pl,S.pl?0:[ds[0],ds.length,S.f]]);
   v.innerHTML=S.view==="sg"?sgSw()+(S.sgc?vSgC(ds,mv,av,cfP):PLT&&S.pl?vPl(VW,ds,mv,av,cfP):vSg(ds,mv,av,cfP)):PLT&&PLV[S.view]?plSw()+(S.pl?vPl(VW,ds,mv,av,cfP):VW[S.view](ds,mv,av,cfP)):VW[S.view](ds,mv,av,cfP);
-  if(rol){const x=v.querySelector(".pl .scroll");if(x)x.scrollLeft=rol}
+  (ROL[ROLK]||[]).forEach(([x,y],i)=>{const e=v.querySelectorAll(".scroll")[i];if(e){e.scrollLeft=x;e.scrollTop=y}});
   if(!ED){v.querySelectorAll("[data-esc],#addMo,#addRec,[data-rcx],#addBl,[data-blp]").forEach(x=>x.remove());if(S.view==="eqp")v.querySelectorAll("input,select").forEach(x=>x.disabled=true);v.querySelectorAll("tr[data-bl]").forEach(x=>x.style.cursor="default")}else if(!ADM)v.querySelectorAll("[data-rcx]").forEach(x=>x.remove());
   markSel();if(ED)document.querySelectorAll("#view table.board td .chip[data-ed]:not(.cx)").forEach(c=>c.draggable=true);
 }
