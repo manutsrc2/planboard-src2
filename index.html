@@ -1924,6 +1924,9 @@ function fillSelects(){
 }
 function header(ds){return ds.map(d=>{const w=pd(d).getDay();return `<th class="${w===0||w===6?"we":""} ${isHol(d)?"hd":""} ${d===today?"td":""}" data-dd="${d}"${isHol(d)?` title="${isPonte(d)?"Ponte — não trabalhado (só em caso muito necessário)":dcFer(d)==="Feriado"?"Feriado":"Feriado: "+dcFer(d)}"`:""}>${WD[w]}<br>${br(d)}${isPonte(d)?"<br><small>ponte</small>":isHol(d)?"<br><small>feriado</small>":""}</th>`}).join("")}
 function chipTxt(a){return (a.linha||"")+(a.sap?" "+a.sap:"")}
+/* render recria o quadro: guarda a rolagem de cada aba e devolve; outro período ou filtro começa do início */
+const ROL={};let ROLK="";
+function rolGuarda(v){const l=[...v.querySelectorAll(".scroll")];if(ROLK&&l.length)ROL[ROLK]=l.map(e=>[e.scrollLeft,e.scrollTop])}
 function render(){
   document.body.classList.toggle("prod",PRODU);document.body.classList.toggle("ope",OPE);if(!vePagina(S.view))S.view=PRODU?"sg":"mo";document.querySelectorAll(".tabs button").forEach(b=>b.hidden=!vePagina(b.dataset.v));
   compute();cfIds.clear();
@@ -1949,9 +1952,10 @@ function render(){
   document.querySelectorAll(".tabs button").forEach(b=>b.setAttribute("aria-selected",b.dataset.v===S.view));
   const v=$("view");
   if(!live&&!MO.length){v.innerHTML=`<div class="empty">${db?"Carregando programação…":"Sem conexão com o banco compartilhado."}</div>`;return}
-  const VW={lp:vLp,lt:vLt,ad:vAd,an:vAn,sg:vSg,mo:vMo,eq:vEq,pe:vPe,tu:vTu,cf:vCf,op:vOp,bl:vBl,au:vAu,ca:vCal,eqp:vEqp,pr:vPr},rol=v.querySelector(".pl .scroll")?.scrollLeft||0;
+  const VW={lp:vLp,lt:vLt,ad:vAd,an:vAn,sg:vSg,mo:vMo,eq:vEq,pe:vPe,tu:vTu,cf:vCf,op:vOp,bl:vBl,au:vAu,ca:vCal,eqp:vEqp,pr:vPr};
+  rolGuarda(v);ROLK=JSON.stringify([S.view,!!S.sgc,!!S.pl,S.pl?0:[ds[0],ds.length,S.f]]);
   v.innerHTML=S.view==="sg"?sgSw()+(S.sgc?vSgC(ds,mv,av,cfP):PLT&&S.pl?vPl(VW,ds,mv,av,cfP):vSg(ds,mv,av,cfP)):PLT&&PLV[S.view]?plSw()+(S.pl?vPl(VW,ds,mv,av,cfP):VW[S.view](ds,mv,av,cfP)):VW[S.view](ds,mv,av,cfP);
-  if(rol){const x=v.querySelector(".pl .scroll");if(x)x.scrollLeft=rol}
+  (ROL[ROLK]||[]).forEach(([x,y],i)=>{const e=v.querySelectorAll(".scroll")[i];if(e){e.scrollLeft=x;e.scrollTop=y}});
   if(!ED){v.querySelectorAll("[data-esc],#addMo,#addRec,[data-rcx],#addBl,[data-blp]").forEach(x=>x.remove());if(S.view==="eqp")v.querySelectorAll("input,select").forEach(x=>x.disabled=true);v.querySelectorAll("tr[data-bl]").forEach(x=>x.style.cursor="default")}else if(!ADM)v.querySelectorAll("[data-rcx]").forEach(x=>x.remove());
   markSel();if(ED)document.querySelectorAll("#view table.board td .chip[data-ed]:not(.cx)").forEach(c=>c.draggable=true);
 }
